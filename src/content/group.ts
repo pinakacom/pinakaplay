@@ -11,7 +11,7 @@ export const group: SiteContent = {
       eyebrow: "Pinaka Play",
       titleA: "Build. Sell. Grow. Run.",
       titleB: "One partner for your whole business.",
-      intro: "Tech and AI, a commerce platform, AI-native marketing and finance — four businesses, one team that already knows how the pieces fit together.",
+      intro: "Tech and AI, commerce, marketing and finance — four businesses, one team that already knows how the pieces fit together.",
       card: {
         kind: "tiles",
         title: "Where do you want to start?",

@@ -73,7 +73,7 @@ function PlatformStack() {
 function FeatureCard({ icon, title, text, points, dark = false }: { icon: string; title: string; text: string; points: readonly string[]; dark?: boolean }) {
   return (
     <article className={`rounded-2xl p-5 ${dark ? "bg-night text-white" : "border border-line bg-white"}`}>
-      <span className={`inline-flex size-9 items-center justify-center rounded-lg ${dark ? "bg-white/10 text-ice" : "bg-ice text-night"}`}><Icon name={icon} className="size-4" /></span>
+      <span className={`inline-flex size-12 items-center justify-center rounded-xl ${dark ? "bg-white/10 text-ice" : "bg-ice text-night"}`}><Icon name={icon} className="size-6" /></span>
       <h3 className={`mt-4 text-[18px] ${dark ? "text-white" : "text-night"}`}>{title}</h3>
       <p className={`mt-1.5 text-[13.5px] ${dark ? "text-haze" : "text-slate"}`}>{text}</p>
       <ul className="mt-4 flex flex-col gap-2">
@@ -90,7 +90,7 @@ function FeatureCard({ icon, title, text, points, dark = false }: { icon: string
 function AudienceCard({ audience }: { audience: (typeof S.audiences)[number] }) {
   return (
     <article id={audience.id} className="flex flex-col rounded-2xl border border-line bg-white p-6">
-      <span className="inline-flex size-10 items-center justify-center rounded-xl bg-ice text-night"><Icon name={audience.icon} className="size-5" /></span>
+      <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name={audience.icon} className="size-6" /></span>
       <h3 className="mt-5 text-[22px] leading-7 text-night">{audience.title}</h3>
       <p className="mt-2 text-[14px] font-medium text-slate">{audience.subtitle}</p>
       <p className="mt-5 text-[10.5px] font-bold uppercase tracking-[0.06em] text-down">Sound familiar?</p>
@@ -173,7 +173,7 @@ function ShopHomeContent() {
           <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
             <FeatureCard {...S.platform.features[3]} dark />
             <div id="integrations" className="rounded-2xl border border-line bg-white p-5">
-              <span className="inline-flex size-9 items-center justify-center rounded-lg bg-ice text-night"><Icon name="plug" className="size-4" /></span>
+              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name="plug" className="size-6" /></span>
               <h3 className="mt-4 text-[18px] text-night">{S.platform.features[4].title}</h3>
               <p className="mt-1.5 text-[13.5px] text-slate">{S.platform.features[4].text}</p>
               <ul className="mt-4 flex flex-col gap-2">

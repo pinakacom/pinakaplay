@@ -41,8 +41,8 @@ export function CategoryBands({ site }: { site: BusinessSite }) {
             <div className="border-t border-line bg-paper">
               <div className="container-x grid gap-6 py-12 md:grid-cols-[220px_1fr] md:gap-12 md:py-16">
                 <div>
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl" style={{ backgroundColor: accent.bg, color: accent.ink }}>
-                    <Icon name={ICON[page.slug] ?? "sparkles"} className="size-5" />
+                  <span className="inline-flex size-12 items-center justify-center rounded-xl" style={{ backgroundColor: accent.bg, color: accent.ink }}>
+                    <Icon name={ICON[page.slug] ?? "sparkles"} className="size-6" />
                   </span>
                   <p className="mt-4 text-xs font-bold" style={{ color: accent.ink }}>{String(i + 1).padStart(2, "0")}</p>
                   <h2 id={`${id}-title`} className="mt-1 text-[26px] leading-tight text-night">{label}</h2>

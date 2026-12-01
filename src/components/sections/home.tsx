@@ -60,10 +60,10 @@ export function NotchedCards({ items, tone, site }: { items: Feature[]; tone: "i
       {items.map((f, i) => {
         const inner = (
           <>
-            <span className={`inline-flex size-8 items-center justify-center rounded-md ${site === "group" ? ice ? "bg-night text-ice" : "bg-ice text-night" : ""}`} style={site === "group" ? undefined : { background: detailAccent(i).bg, color: detailAccent(i).ink }}>
-              <Icon name={f.icon} className="size-[17px]" />
+            <span className={`inline-flex size-11 items-center justify-center rounded-lg ${site === "group" ? ice ? "bg-night text-ice" : "bg-ice text-night" : ""}`} style={site === "group" ? undefined : { background: detailAccent(i).bg, color: detailAccent(i).ink }}>
+              <Icon name={f.icon} className="size-[22px]" />
             </span>
-            <h3 className={`mt-8 text-[18px] leading-6 ${ice ? "text-night" : "text-white"}`}>{f.title}</h3>
+            <h3 className={`mt-6 text-[18px] leading-6 ${ice ? "text-night" : "text-white"}`}>{f.title}</h3>
             <p className={`mt-2 text-[14px] leading-[22px] ${ice ? "text-night/75" : "text-haze"}`}>{f.text}</p>
           </>
         );
