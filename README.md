@@ -18,7 +18,7 @@ One Next.js app serves five sites:
 - Tailwind CSS 4 — design tokens live in `src/app/globals.css` (`@theme`)
 - Fonts: Geist (headings, UI, numbers) and Inter (body), self-hosted via npm
 - Icons: Lucide
-- Photos: free Pexels photos (Pexels licence), loaded from the Pexels CDN — IDs in `src/content/images.ts`
+- Photos: Pexels (Pexels licence), stored in `public/media/pexels/` as WebP at 600/1200/1800 px — IDs in `src/content/images.ts`, attribution in `CREDITS.md`, `npm run media:fetch` re-downloads them
 
 ## Run locally
 
