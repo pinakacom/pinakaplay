@@ -48,7 +48,7 @@ const HERO: Record<Site, Hero> = {
     titleA: "Put AI to work.",
     titleB: "ERP, products and your AI team.",
     sub: "AI infrastructure, ERP and an AI team in India.",
-    cta: "Consult now",
+    cta: "Talk to an engineer",
     chips: [
       { icon: "cpu", label: "AI agents" },
       { icon: "database", label: "ERP" },
@@ -108,7 +108,7 @@ const HERO: Record<Site, Hero> = {
     titleA: "Books you can trust.",
     titleB: "Numbers you can steer by.",
     sub: "Bookkeeping to virtual CFO.",
-    cta: "Book a consult",
+    cta: "Free health check",
     chips: [
       { icon: "file", label: "Bookkeeping" },
       { icon: "file-bar-chart", label: "FP&A" },

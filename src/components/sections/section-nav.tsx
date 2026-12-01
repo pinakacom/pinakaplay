@@ -12,7 +12,15 @@ import type { SiteKey } from "@/lib/sites";
 
 export type Section = { id: string; label: string; href?: string };
 
-export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
+export const SECTIONS: Record<SiteKey, Section[]> = {
+  group: [
+    { id: "overview", label: "Overview" },
+    { id: "services", label: "Businesses" },
+    { id: "process", label: "How we work" },
+    { id: "proof", label: "Playbooks" },
+    { id: "trust", label: "Trust" },
+    { id: "questions", label: "Questions" },
+  ],
   labs: [
     { id: "overview", label: "Overview" },
     { id: "services", label: "Services" },
@@ -51,7 +59,7 @@ export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
   ],
 };
 
-export function SectionNav({ site }: { site: Exclude<SiteKey, "group"> }) {
+export function SectionNav({ site }: { site: SiteKey }) {
   // Only four entries in the menu; Trust and Questions stay in the scroll without one.
   const all = SECTIONS[site];
   const items = all.filter((s) => !s.href).slice(0, 4).concat(all.filter((s) => s.href));
