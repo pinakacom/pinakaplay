@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: "Pinaka Play", type: "website", locale: "en_IN" },
 };
 
-export const viewport: Viewport = { themeColor: "#0A1554" };
+export const viewport: Viewport = { themeColor: "#033855" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

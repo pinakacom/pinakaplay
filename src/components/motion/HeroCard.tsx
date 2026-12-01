@@ -149,7 +149,7 @@ function CreativesCard({ card, s }: { card: Extract<HeroCardData, { kind: "creat
   const best = card.variants.reduce((b, v, i) => (v.ctr > card.variants[b].ctr ? i : b), 0);
   const grown = s >= card.variants.length;
   const max = Math.max(...card.variants.map((v) => v.ctr));
-  const tints = ["#FBE6F1", "#EEF0FF", "#FDEBE5", "#E3F4EC"];
+  const tints = ["#FBE6F1", "#E8FFFF", "#FDEBE5", "#E3F4EC"];
   return (
     <div className="flex min-h-[380px] flex-col gap-3 pt-8">
       <div className="ui-card p-4">

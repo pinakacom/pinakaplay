@@ -58,7 +58,7 @@ export function LeadForm({ fields, submit, subject }: { fields: FormField[]; sub
       {fields.map((f) => {
         const id = `f-${f.name}`;
         const wide = f.type === "textarea" || fields.length % 2 === 1 && f === fields[fields.length - 1];
-        const base = "w-full rounded-md border border-line bg-white px-3 text-[15px] text-night placeholder:text-mute focus:border-blue focus:outline-none focus:ring-2 focus:ring-blue/25";
+        const base = "w-full rounded-md border border-line bg-white px-3 text-[15px] text-night placeholder:text-mute focus:border-ocean focus:outline-none focus:ring-2 focus:ring-ocean/25";
         return (
           <div key={f.name} className={wide ? "md:col-span-2" : ""}>
             <label htmlFor={id} className="mb-1.5 block font-sans text-[13px] font-semibold text-night">

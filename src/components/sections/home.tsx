@@ -15,7 +15,7 @@ export function Hero({ data, site, image, chips }: { data: HomeContent["hero"]; 
     <section className="bg-sand">
       <div className="container-x grid items-center gap-12 pb-24 pt-16 md:pt-24 lg:grid-cols-[0.95fr_1.05fr] lg:pb-32">
         <div>
-          {data.eyebrow && <p className="eyebrow" style={{ color: site === "group" ? "var(--color-blue)" : meta.accent }}>{data.eyebrow}</p>}
+          {data.eyebrow && <p className="eyebrow" style={{ color: site === "group" ? "var(--color-ocean)" : meta.accent }}>{data.eyebrow}</p>}
           <h1 className="h-display mt-3 text-night">
             {data.titleA} <span className="text-mute">{data.titleB}</span>
           </h1>
@@ -147,7 +147,7 @@ function Dial({ center, inputs }: { center: string; inputs: string[] }) {
       <div className="absolute inset-[30%] rounded-full border border-line" />
       <svg className="absolute inset-0 size-full" viewBox="0 0 100 100" aria-hidden="true">
         {[[50, 8], [84, 64], [16, 64]].map(([x, y]) => (
-          <line key={x} x1={x} y1={y} x2="50" y2="50" stroke="#C9D1FF" strokeWidth="0.5" strokeDasharray="1.5 1.5" />
+          <line key={x} x1={x} y1={y} x2="50" y2="50" stroke="#99E5F0" strokeWidth="0.5" strokeDasharray="1.5 1.5" />
         ))}
       </svg>
       <div className="absolute left-1/2 top-1/2 flex size-[28%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-night text-center">
@@ -244,7 +244,7 @@ export function Faq({ items, title = "Questions, answered." }: { items: { q: str
   );
 }
 
-const TILE_BG = ["#C9D1FF", "#FDE2D9", "#E4F5C6"];
+const TILE_BG = ["#C7FFFF", "#FFDEDF", "#E4F5C6"];
 
 export function Trust({ items }: { items: Feature[] }) {
   return (
@@ -268,7 +268,7 @@ export function Trust({ items }: { items: Feature[] }) {
 export function CtaBand({ title, sub, site }: { title: string; sub: string; site: SiteKey }) {
   const meta = SITES[site];
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0A1554_0%,#2A3DFF_100%)] text-white">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#03293E_0%,#033855_45%,#2E6E8E_100%)] text-white">
       <svg className="absolute bottom-0 left-1/2 h-5 w-24 -translate-x-1/2 text-night-deep" viewBox="0 0 96 20" aria-hidden="true">
         <path d="M0 20h96L52 2a6 6 0 0 0-8 0Z" fill="currentColor" />
       </svg>

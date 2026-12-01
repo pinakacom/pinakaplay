@@ -9,7 +9,7 @@ import { resolve, href, SITES, type SiteKey } from "@/lib/sites";
 
 export function PageHero({ data, site, image, chips }: { data: PageContent["hero"]; site: SiteKey; image: ImgKey; chips: Chip[] }) {
   const meta = SITES[site];
-  const accent = site === "group" ? "var(--color-blue)" : meta.accent;
+  const accent = site === "group" ? "var(--color-ocean)" : meta.accent;
   return (
     <section className="bg-sand">
       <div className="container-x grid items-center gap-12 py-16 md:py-20 lg:grid-cols-[1.05fr_0.95fr]">
@@ -63,7 +63,7 @@ export function Blocks({ blocks, site, offset = 0 }: { blocks: Block[]; site: Si
 
 function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: string }) {
   const meta = SITES[site];
-  const tint = site === "group" ? "#C9D1FF" : meta.accentTint;
+  const tint = site === "group" ? "#C7FFFF" : meta.accentTint;
   switch (b.type) {
     case "features": {
       const cols = b.cols ?? 3;
@@ -112,7 +112,7 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
             <Head title={b.title} intro={b.intro} />
             <ol className="notch-chevron mt-10 grid gap-2 md:grid-cols-4 md:gap-0">
               {b.items.map((s, i) => {
-                const bgs = ["#E9ECFF", "#C9D1FF", "#2A3DFF", "#0A1554"];
+                const bgs = ["#E8FFFF", "#C7FFFF", "#007ABD", "#033855"];
                 const light = i < 2;
                 return (
                   <li key={s.title} className="reveal rounded-xl p-6 md:rounded-none md:px-9 md:py-7" style={{ background: bgs[Math.min(i, 3)], transitionDelay: `${i * 100}ms` }}>
@@ -250,7 +250,7 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
                 <article
                   key={s.name}
                   className="reveal flex flex-col rounded-xl p-7 md:rounded-none md:px-10"
-                  style={{ background: ["#E9ECFF", "#C9D1FF", "#0A1554"][i], color: i === 2 ? "#fff" : "#0A1554", transitionDelay: `${i * 100}ms` }}
+                  style={{ background: ["#E8FFFF", "#C7FFFF", "#033855"][i], color: i === 2 ? "#fff" : "#033855", transitionDelay: `${i * 100}ms` }}
                 >
                   <span className={`pill self-start ${i === 2 ? "bg-ice text-night" : "bg-white text-night"}`}>{s.message}</span>
                   <h3 className={`mt-4 text-[24px] ${i === 2 ? "text-white" : "text-night"}`}>{s.name}</h3>

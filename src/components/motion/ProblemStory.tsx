@@ -110,7 +110,7 @@ function Visual({ v, active }: { v: ProblemVisual; active: boolean }) {
         <svg viewBox="0 0 300 110" className="mt-2 w-full" aria-hidden="true">
           {[20, 50, 80].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="#E3E5F0" />)}
           <polyline
-            fill="none" stroke="#0A1554" strokeWidth="2" strokeLinejoin="round"
+            fill="none" stroke="#033855" strokeWidth="2" strokeLinejoin="round"
             points="0,40 30,30 55,42 80,28 110,36 140,34 165,52 190,48 215,66 240,72 270,90 295,100"
             strokeDasharray="420" strokeDashoffset={active ? 0 : 420}
             style={{ transition: "stroke-dashoffset 1.2s ease-out" }}
