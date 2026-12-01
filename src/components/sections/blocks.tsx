@@ -237,7 +237,7 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
                 ))}
               </ul>
             </div>
-            <LeadForm fields={b.fields} submit={b.submit} subject={b.subject} />
+            <LeadForm fields={b.fields} submit={b.submit} subject={b.subject} site={site} />
           </div>
         </section>
       );
