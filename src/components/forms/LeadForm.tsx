@@ -13,7 +13,7 @@ const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
  */
 export function LeadForm({ fields, submit, subject }: { fields: FormField[]; submit: string; subject: string }) {
   const formRef = useRef<HTMLFormElement>(null);
-  const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [state, setState] = useState<"idle" | "sending" | "mailto" | "sent" | "error">("idle");
 
   useEffect(() => {
     const email = new URLSearchParams(window.location.search).get("email");
@@ -27,7 +27,8 @@ export function LeadForm({ fields, submit, subject }: { fields: FormField[]; sub
     if (!ENDPOINT) {
       const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n");
       window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      setState("sent");
+      // Nothing has been sent yet — the visitor still has to press send in their mail app.
+      setState("mailto");
       return;
     }
     setState("sending");
@@ -43,12 +44,25 @@ export function LeadForm({ fields, submit, subject }: { fields: FormField[]; sub
     }
   }
 
+  if (state === "mailto") {
+    return (
+      <div className="ui-card flex flex-col items-start gap-3 p-8" role="status">
+        <p className="font-sans text-[20px] font-semibold text-night">One more step — press send.</p>
+        <p className="text-slate">
+          We&apos;ve opened your email app with these details filled in. Your enquiry reaches us when you send that
+          email.
+        </p>
+        <a href={`mailto:${CONTACT_EMAIL}`} className="link-arrow text-night">Or email {CONTACT_EMAIL}</a>
+      </div>
+    );
+  }
+
   if (state === "sent") {
     return (
       <div className="ui-card flex flex-col items-start gap-3 p-8" role="status">
         <span className="inline-flex size-9 items-center justify-center rounded-full bg-up text-white"><Check className="size-5" /></span>
         <p className="font-sans text-[20px] font-semibold text-night">Thanks — we&apos;ve got it.</p>
-        <p className="text-slate">We reply within one working day. {ENDPOINT ? "" : "If your email app didn't open, write to us at " + CONTACT_EMAIL + "."}</p>
+        <p className="text-slate">We reply within one working day.</p>
       </div>
     );
   }

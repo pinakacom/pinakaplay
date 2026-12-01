@@ -1,4 +1,5 @@
 import { Logo } from "./Logo";
+import { SiteLink } from "../SiteLink";
 import { href, SITES, CONTACT_EMAIL, PARENT, type SiteKey } from "@/lib/sites";
 
 const COLUMNS: { site: SiteKey; links: { label: string; path: string }[] }[] = [
@@ -39,33 +40,35 @@ export function Footer() {
           </div>
           {COLUMNS.map((c) => (
             <div key={c.site}>
-              <a href={href(c.site, "/")} className="font-sans text-sm font-semibold text-white hover:text-ice">{SITES[c.site].name}</a>
+              <SiteLink href={href(c.site, "/")} className="font-sans text-sm font-semibold text-white hover:text-ice">{SITES[c.site].name}</SiteLink>
               <ul className="mt-4 flex flex-col gap-2.5">
                 {c.links.map((l) => (
-                  <li key={l.label}><a href={href(c.site, l.path)} className="text-sm text-haze hover:text-white">{l.label}</a></li>
+                  <li key={l.label}><SiteLink href={href(c.site, l.path)} className="text-sm text-haze hover:text-white">{l.label}</SiteLink></li>
                 ))}
               </ul>
             </div>
           ))}
           <div>
-            <a href={href("group", "/")} className="font-sans text-sm font-semibold text-white hover:text-ice">Company</a>
+            <SiteLink href={href("group", "/")} className="font-sans text-sm font-semibold text-white hover:text-ice">Company</SiteLink>
             <ul className="mt-4 flex flex-col gap-2.5">
               {COMPANY.map((l) => (
-                <li key={l.label}><a href={href("group", l.path)} className="text-sm text-haze hover:text-white">{l.label}</a></li>
+                <li key={l.label}><SiteLink href={href("group", l.path)} className="text-sm text-haze hover:text-white">{l.label}</SiteLink></li>
               ))}
             </ul>
           </div>
         </div>
-        <div className="mt-14 grid gap-6 rounded-2xl border border-night-line p-6 text-sm md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className={`mt-14 grid gap-6 rounded-2xl border border-night-line p-6 text-sm ${PARENT.address ? "md:grid-cols-[1.4fr_1fr_1fr]" : "md:grid-cols-[1.4fr_1fr]"}`}>
           <div>
             <p className="eyebrow text-ice">Parent company</p>
             <p className="mt-2 text-white">Pinaka Play is a brand of <a href={PARENT.site} className="underline underline-offset-2 hover:text-ice">{PARENT.legalName}</a>.</p>
             <p className="mt-1 text-haze">{PARENT.tagline}</p>
           </div>
-          <div>
-            <p className="eyebrow text-ice">Registered office</p>
-            <address className="mt-2 not-italic text-haze">{PARENT.address || "Address to be published"}</address>
-          </div>
+          {PARENT.address && (
+            <div>
+              <p className="eyebrow text-ice">Registered office</p>
+              <address className="mt-2 not-italic text-haze">{PARENT.address}</address>
+            </div>
+          )}
           <div>
             <p className="eyebrow text-ice">Contact</p>
             <p className="mt-2 text-haze"><a href={PARENT.phoneHref} className="hover:text-white">{PARENT.phone}</a> · <a href={PARENT.whatsapp} className="hover:text-white">WhatsApp</a></p>
@@ -75,8 +78,8 @@ export function Footer() {
         <div className="mt-8 flex flex-col justify-between gap-4 border-t border-night-line pt-6 text-xs text-haze md:flex-row">
           <span>© {new Date().getFullYear()} {PARENT.legalName}. All rights reserved. Pinaka Play, Pinaka Labs, Pinaka Shop, Pinaka Studio and Pinaka Books are brands of {PARENT.name}.</span>
           <span className="flex shrink-0 gap-5">
-            <a href={href("group", "/privacy")} className="hover:text-white">Privacy</a>
-            <a href={href("group", "/terms")} className="hover:text-white">Terms</a>
+            <SiteLink href={href("group", "/privacy")} className="hover:text-white">Privacy</SiteLink>
+            <SiteLink href={href("group", "/terms")} className="hover:text-white">Terms</SiteLink>
           </span>
         </div>
       </div>

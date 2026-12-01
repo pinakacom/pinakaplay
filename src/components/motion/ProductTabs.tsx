@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Check, MessageCircle, X, Sparkles } from "lucide-react";
 import type { HomeContent } from "@/content/types";
 import { IconTile } from "../Icon";
+import { SiteLink } from "../SiteLink";
 import { resolve, type SiteKey } from "@/lib/sites";
 import { useInView, usePrefersReducedMotion } from "./useInView";
 
@@ -73,7 +74,7 @@ export function ProductTabs({ data, site }: { data: HomeContent["tabs"]; site: S
               <IconTile name={item.icon} />
               <h3 className="mt-6 text-[28px] leading-[34px] text-night md:text-[32px] md:leading-[38px]">{item.title}</h3>
               <p className="mt-4 max-w-[440px] text-slate">{item.text}</p>
-              <a href={resolve(item.link.path, site)} className="btn-dark mt-6">{item.link.label} <ArrowRight className="size-4" /></a>
+              <SiteLink href={resolve(item.link.path, site)} className="btn-dark mt-6">{item.link.label} <ArrowRight className="size-4" /></SiteLink>
             </div>
             <Rec rec={item.rec} />
           </div>

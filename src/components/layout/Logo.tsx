@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { href, SITES, type SiteKey } from "@/lib/sites";
 import { asset } from "@/lib/sites";
+import { SiteLink } from "../SiteLink";
 
 export function Logo({ site, invert = false }: { site: SiteKey; invert?: boolean }) {
   const meta = SITES[site];
   const isGroup = site === "group";
   return (
-    <a href={href(site, "/")} className="flex items-center gap-2.5" aria-label={`${meta.name} home`}>
+    <SiteLink href={href(site, "/")} className="flex items-center gap-2.5" aria-label={`${meta.name} home`}>
       <Image src={asset("/brand/pinaka-mark.png")} alt="" width={30} height={29} priority className={invert ? "brightness-0 invert" : ""} />
       <span className="flex flex-col leading-none">
         <span className={`font-sans text-[17px] font-semibold tracking-[-0.02em] ${invert ? "text-white" : "text-night"}`}>
@@ -20,6 +21,6 @@ export function Logo({ site, invert = false }: { site: SiteKey; invert?: boolean
           <span className={`mt-1 text-[10px] font-medium tracking-wide ${invert ? "text-haze" : "text-mute"}`}>by Pinaka Play</span>
         )}
       </span>
-    </a>
+    </SiteLink>
   );
 }

@@ -3,6 +3,7 @@ import { ArrowRight, Check } from "lucide-react";
 import type { Chip, SiteExtras, Spotlight as SpotlightData } from "@/content/types";
 import { IMG, px, type ImgKey } from "@/content/images";
 import { Icon } from "../Icon";
+import { SiteLink } from "../SiteLink";
 import { href, resolve, SITES, type SiteKey } from "@/lib/sites";
 
 /** Open-source photo (Pexels CDN) with responsive sizes. */
@@ -75,7 +76,7 @@ export function BusinessBento({ data }: { data: NonNullable<SiteExtras["showcase
             const accent = it.title.includes("Launchpad") ? "var(--color-launchpad)" : meta.accent;
             const wide = i < 2;
             return (
-              <a
+              <SiteLink
                 key={it.title}
                 href={href(it.site, it.path)}
                 className={`reveal group relative flex min-h-[420px] flex-col overflow-hidden rounded-3xl bg-night text-white ${wide ? "md:col-span-3" : "md:col-span-2"}`}
@@ -94,7 +95,7 @@ export function BusinessBento({ data }: { data: NonNullable<SiteExtras["showcase
                   <p className="mt-2 max-w-[420px] text-[15px] text-white/80">{it.text}</p>
                   <span className="link-arrow mt-5 text-white">Explore <ArrowRight className="size-4" /></span>
                 </div>
-              </a>
+              </SiteLink>
             );
           })}
         </div>
@@ -162,7 +163,7 @@ export function IndustriesGrid({ data, site }: { data: SiteExtras["industries"];
               </>
             );
             return it.path ? (
-              <a key={it.title} href={resolve(it.path, site)} className="reveal group block" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>{body}</a>
+              <SiteLink key={it.title} href={resolve(it.path, site)} className="reveal group block" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>{body}</SiteLink>
             ) : (
               <div key={it.title} className="reveal group" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>{body}</div>
             );
@@ -199,7 +200,7 @@ export function Spotlight({ data, site, flip = false, tone = "sand" }: { data: S
               </li>
             ))}
           </ul>
-          <a href={resolve(data.cta.path, site)} className={`${dark ? "btn-ice" : "btn-dark"} mt-8 h-11 px-5`}>{data.cta.label} <ArrowRight className="size-4" /></a>
+          <SiteLink href={resolve(data.cta.path, site)} className={`${dark ? "btn-ice" : "btn-dark"} mt-8 h-11 px-5`}>{data.cta.label} <ArrowRight className="size-4" /></SiteLink>
         </div>
       </div>
     </section>
@@ -224,7 +225,7 @@ export function AlsoFromPinaka({ site }: { site: SiteKey }) {
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {items.map((it, i) => (
-            <a key={it.site} href={href(it.site, it.path)} className="reveal group overflow-hidden rounded-3xl border border-line bg-white" style={{ transitionDelay: `${i * 90}ms` }}>
+            <SiteLink key={it.site} href={href(it.site, it.path)} className="reveal group overflow-hidden rounded-3xl border border-line bg-white" style={{ transitionDelay: `${i * 90}ms` }}>
               <div className="aspect-[16/9] overflow-hidden"><Photo k={it.img} className="transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 768px) 33vw, 100vw" /></div>
               <div className="p-6">
                 <span className="block h-1.5 w-10 rounded-full" style={{ background: SITES[it.site].accent }} />
@@ -232,7 +233,7 @@ export function AlsoFromPinaka({ site }: { site: SiteKey }) {
                 <p className="mt-1.5 text-[15px] text-slate">{it.text}</p>
                 <span className="link-arrow mt-4 text-night">Explore <ArrowRight className="size-4" /></span>
               </div>
-            </a>
+            </SiteLink>
           ))}
         </div>
       </div>

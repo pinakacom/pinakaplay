@@ -21,7 +21,7 @@ export function proxy(request: NextRequest) {
   // Only act on the production domain; localhost and preview URLs use /labs, /shop… paths directly.
   if (!host.endsWith(BASE)) return NextResponse.next();
 
-  const sub = host === BASE || host === `www.${BASE}` ? "" : host.slice(0, -(BASE.length + 1));
+  const sub = host === BASE ? "" : host.slice(0, -(BASE.length + 1));
 
   if (sub === "www") return NextResponse.redirect(`https://${BASE}${url.pathname}${url.search}`, 301);
 

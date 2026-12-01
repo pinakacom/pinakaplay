@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import { href, SITES, PARENT, type SiteKey } from "@/lib/sites";
+import { SiteLink } from "../SiteLink";
 
 const SWITCH: { key: SiteKey; label: string }[] = [
   { key: "group", label: "Pinaka Play" },
@@ -17,7 +18,7 @@ export function GroupSwitcher({ site }: { site: SiteKey }) {
           {SWITCH.map((s) => {
             const active = s.key === site;
             return (
-              <a
+              <SiteLink
                 key={s.key}
                 href={href(s.key, "/")}
                 aria-current={active ? "page" : undefined}
@@ -25,7 +26,7 @@ export function GroupSwitcher({ site }: { site: SiteKey }) {
                 style={active ? { borderColor: s.key === "group" ? "var(--color-ice)" : SITES[s.key].accent } : undefined}
               >
                 {s.label}
-              </a>
+              </SiteLink>
             );
           })}
         </nav>
@@ -41,9 +42,9 @@ export function AnnouncementBar({ site }: { site: SiteKey }) {
     <div className="bg-ice text-night">
       <div className="container-x flex min-h-9 flex-wrap items-center justify-center gap-x-3 gap-y-1 py-1.5 text-center text-[13px]">
         <span>{a.text}</span>
-        <a href={href(a.site, a.path)} className="link-arrow text-[13px] underline-offset-2 hover:underline">
+        <SiteLink href={href(a.site, a.path)} className="link-arrow text-[13px] underline-offset-2 hover:underline">
           {a.label} <ArrowRight className="size-3.5" aria-hidden="true" />
-        </a>
+        </SiteLink>
       </div>
     </div>
   );

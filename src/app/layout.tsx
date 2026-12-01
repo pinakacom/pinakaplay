@@ -17,7 +17,12 @@ export const viewport: Viewport = { themeColor: "#033855" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {/* Photos are served from the Pexels CDN; warm the connection before the hero image is discovered. */}
+        <link rel="preconnect" href="https://images.pexels.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://images.pexels.com" />
+        {children}
+      </body>
     </html>
   );
 }

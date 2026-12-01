@@ -1,0 +1,41 @@
+name: CI
+
+# Type-check and build every PR, and re-check main before it is deployed.
+# `npm run build` catches more than `tsc` alone (App Router route config, metadata, static export).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Type-check
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Build the static (GitHub Pages) output
+        run: npm run build:static
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
