@@ -48,7 +48,7 @@ const HERO: Record<Site, Hero> = {
     titleA: "Put AI to work.",
     titleB: "ERP, products and your AI team.",
     sub: "AI infrastructure, ERP and an AI team in India.",
-    cta: "Talk to Labs",
+    cta: "Consult now",
     chips: [
       { icon: "cpu", label: "AI agents" },
       { icon: "database", label: "ERP" },
@@ -68,7 +68,7 @@ const HERO: Record<Site, Hero> = {
     titleA: "Sell everywhere.",
     titleB: "One commerce platform.",
     sub: "Commerce for D2C, retail and F&B.",
-    cta: "Talk to Shop",
+    cta: "Free demo",
     chips: [
       { icon: "store", label: "D2C" },
       { icon: "boxes", label: "Retail" },
@@ -88,7 +88,7 @@ const HERO: Record<Site, Hero> = {
     titleA: "Content that sells.",
     titleB: "Campaigns that scale.",
     sub: "AI content and performance marketing.",
-    cta: "Talk to Studio",
+    cta: "Free strategy audit",
     chips: [
       { icon: "sparkles", label: "AI content" },
       { icon: "image", label: "Media" },
@@ -108,7 +108,7 @@ const HERO: Record<Site, Hero> = {
     titleA: "Books you can trust.",
     titleB: "Numbers you can steer by.",
     sub: "Bookkeeping to virtual CFO.",
-    cta: "Talk to Books",
+    cta: "Book a consult",
     chips: [
       { icon: "file", label: "Bookkeeping" },
       { icon: "file-bar-chart", label: "FP&A" },

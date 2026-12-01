@@ -38,7 +38,7 @@ export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
     { id: "proof", label: "Samples" },
     { id: "trust", label: "Trust" },
     { id: "questions", label: "Questions" },
-    { id: "audit", label: "Strategy audit", href: "/audit" },
+    { id: "audit", label: "Free audit", href: "/audit" },
   ],
   books: [
     { id: "overview", label: "Overview" },
@@ -47,7 +47,7 @@ export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
     { id: "proof", label: "Samples" },
     { id: "trust", label: "Trust" },
     { id: "questions", label: "Questions" },
-    { id: "health-check", label: "Health audit", href: "/health-check" },
+    { id: "health-check", label: "Free health check", href: "/health-check" },
   ],
 };
 
