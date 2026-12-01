@@ -1,0 +1,262 @@
+[
+    {
+        "key":  "teamStanding",
+        "file":  "team-standing",
+        "pexelsId":  7581127,
+        "photographer":  "RDNE Stock project",
+        "photographerUrl":  "https://www.pexels.com/@rdne",
+        "page":  "https://www.pexels.com/photo/group-of-people-standing-inside-an-office-7581127/",
+        "license":  "Pexels License",
+        "alt":  "A business team talking in a bright modern office"
+    },
+    {
+        "key":  "teamMeeting",
+        "file":  "team-meeting",
+        "pexelsId":  7580644,
+        "photographer":  "RDNE Stock project",
+        "photographerUrl":  "https://www.pexels.com/@rdne",
+        "page":  "https://www.pexels.com/photo/people-talking-in-the-office-7580644/",
+        "license":  "Pexels License",
+        "alt":  "Colleagues discussing documents in a meeting room"
+    },
+    {
+        "key":  "teamDesk",
+        "file":  "team-desk",
+        "pexelsId":  7693692,
+        "photographer":  "Yan Krukau",
+        "photographerUrl":  "https://www.pexels.com/@yankrukov",
+        "page":  "https://www.pexels.com/photo/businesspeople-brainstorming-in-a-meeting-7693692/",
+        "license":  "Pexels License",
+        "alt":  "A team reviewing printed plans at a desk"
+    },
+    {
+        "key":  "leader",
+        "file":  "leader",
+        "pexelsId":  7581111,
+        "photographer":  "RDNE Stock project",
+        "photographerUrl":  "https://www.pexels.com/@rdne",
+        "page":  "https://www.pexels.com/photo/man-in-black-dress-shirt-smiling-7581111/",
+        "license":  "Pexels License",
+        "alt":  "A confident young professional with colleagues behind him"
+    },
+    {
+        "key":  "officeFloor",
+        "file":  "office-floor",
+        "pexelsId":  6804612,
+        "photographer":  "cottonbro studio",
+        "photographerUrl":  "https://www.pexels.com/@cottonbro",
+        "page":  "https://www.pexels.com/photo/workstations-of-a-startup-software-company-6804612/",
+        "license":  "Pexels License",
+        "alt":  "Engineers working at computers in an open office"
+    },
+    {
+        "key":  "devTeam",
+        "file":  "dev-team",
+        "pexelsId":  6804068,
+        "photographer":  "cottonbro studio",
+        "photographerUrl":  "https://www.pexels.com/@cottonbro",
+        "page":  "https://www.pexels.com/photo/men-sitting-at-the-desks-in-an-office-and-using-computers-6804068/",
+        "license":  "Pexels License",
+        "alt":  "Software developers working side by side"
+    },
+    {
+        "key":  "code",
+        "file":  "code",
+        "pexelsId":  9553905,
+        "photographer":  "Mikhail Fesenko",
+        "photographerUrl":  "https://www.pexels.com/@usehex",
+        "page":  "https://www.pexels.com/photo/man-writing-a-code-on-a-computer-and-laptop-9553905/",
+        "license":  "Pexels License",
+        "alt":  "Code on a developer\u0027s monitor"
+    },
+    {
+        "key":  "servers",
+        "file":  "servers",
+        "pexelsId":  17489151,
+        "photographer":  "panumas nikhomkhai",
+        "photographerUrl":  "https://www.pexels.com/@cookiecutter",
+        "page":  "https://www.pexels.com/photo/line-of-pc-towers-17489151/",
+        "license":  "Pexels License",
+        "alt":  "Server racks in a data centre"
+    },
+    {
+        "key":  "serverAisle",
+        "file":  "server-aisle",
+        "pexelsId":  4508751,
+        "photographer":  "Brett Sayles",
+        "photographerUrl":  "https://www.pexels.com/@brett-sayles",
+        "page":  "https://www.pexels.com/photo/server-racks-on-data-center-4508751/",
+        "license":  "Pexels License",
+        "alt":  "An aisle of server cabinets"
+    },
+    {
+        "key":  "shopkeeper",
+        "file":  "shopkeeper",
+        "pexelsId":  26861411,
+        "photographer":  "Pexels User",
+        "photographerUrl":  "https://www.pexels.com/@pexels-user-1476227307",
+        "page":  "https://www.pexels.com/photo/man-working-in-store-26861411/",
+        "license":  "Pexels License",
+        "alt":  "A shopkeeper in a well-stocked Indian store"
+    },
+    {
+        "key":  "grocery",
+        "file":  "grocery",
+        "pexelsId":  4177709,
+        "photographer":  "R F",
+        "photographerUrl":  "https://www.pexels.com/@rfstudio",
+        "page":  "https://www.pexels.com/photo/woman-buying-groceries-in-a-convenience-store-4177709/",
+        "license":  "Pexels License",
+        "alt":  "A shopper picking products from supermarket shelves"
+    },
+    {
+        "key":  "market",
+        "file":  "market",
+        "pexelsId":  40004835,
+        "photographer":  "Aditya Oberai",
+        "photographerUrl":  "https://www.pexels.com/@oberai",
+        "page":  "https://www.pexels.com/photo/bengaluru-street-market-vibrant-day-scene-40004835/",
+        "license":  "Pexels License",
+        "alt":  "A busy Indian market with shoppers"
+    },
+    {
+        "key":  "cafeCounter",
+        "file":  "cafe-counter",
+        "pexelsId":  39784928,
+        "photographer":  "Iryna Varanovich",
+        "photographerUrl":  "https://www.pexels.com/@luchik",
+        "page":  "https://www.pexels.com/photo/cozy-cafe-entrance-with-warm-lighting-and-barista-39784928/",
+        "license":  "Pexels License",
+        "alt":  "A warmly lit coffee shop counter"
+    },
+    {
+        "key":  "kitchen",
+        "file":  "kitchen",
+        "pexelsId":  27685507,
+        "photographer":  "神尾之風",
+        "photographerUrl":  "https://www.pexels.com/@1643213270",
+        "page":  "https://www.pexels.com/photo/two-chefs-in-a-kitchen-preparing-food-in-a-small-room-27685507/",
+        "license":  "Pexels License",
+        "alt":  "Chefs preparing food in a restaurant kitchen"
+    },
+    {
+        "key":  "packing",
+        "file":  "packing",
+        "pexelsId":  7679686,
+        "photographer":  "MART  PRODUCTION",
+        "photographerUrl":  "https://www.pexels.com/@mart-production",
+        "page":  "https://www.pexels.com/photo/a-woman-boxing-ceramics-earthenware-7679686/",
+        "license":  "Pexels License",
+        "alt":  "A small business owner packing online orders"
+    },
+    {
+        "key":  "warehouse",
+        "file":  "warehouse",
+        "pexelsId":  4487383,
+        "photographer":  "Tiger Lily",
+        "photographerUrl":  "https://www.pexels.com/@tiger-lily",
+        "page":  "https://www.pexels.com/photo/workers-walking-along-aisle-in-warehouse-4487383/",
+        "license":  "Pexels License",
+        "alt":  "Workers walking through a warehouse with stacked boxes"
+    },
+    {
+        "key":  "mobilePay",
+        "file":  "mobile-pay",
+        "pexelsId":  6205512,
+        "photographer":  "Tim Douglas",
+        "photographerUrl":  "https://www.pexels.com/@tim-douglas",
+        "page":  "https://www.pexels.com/photo/crop-cafe-coworkers-using-app-on-smartphone-at-work-6205512/",
+        "license":  "Pexels License",
+        "alt":  "A customer paying with a phone at a counter"
+    },
+    {
+        "key":  "checkout",
+        "file":  "checkout",
+        "pexelsId":  4173320,
+        "photographer":  "Gustavo Fring",
+        "photographerUrl":  "https://www.pexels.com/@gustavo-fring",
+        "page":  "https://www.pexels.com/photo/cheerful-woman-using-electronic-scales-in-supermarket-4173320/",
+        "license":  "Pexels License",
+        "alt":  "A shopper at a supermarket self-checkout"
+    },
+    {
+        "key":  "creator",
+        "file":  "creator",
+        "pexelsId":  8360497,
+        "photographer":  "Ron Lach",
+        "photographerUrl":  "https://www.pexels.com/@ron-lach",
+        "page":  "https://www.pexels.com/photo/man-filming-himself-using-a-smartphone-8360497/",
+        "license":  "Pexels License",
+        "alt":  "A creator filming a product video on a phone"
+    },
+    {
+        "key":  "ringLight",
+        "file":  "ring-light",
+        "pexelsId":  12673799,
+        "photographer":  "Anna Shvets",
+        "photographerUrl":  "https://www.pexels.com/@shvetsa",
+        "page":  "https://www.pexels.com/photo/woman-in-white-shirt-standing-in-front-of-kitchen-island-12673799/",
+        "license":  "Pexels License",
+        "alt":  "A content creator recording with a ring light"
+    },
+    {
+        "key":  "cameraShoot",
+        "file":  "camera-shoot",
+        "pexelsId":  18880006,
+        "photographer":  "Amar  Preciado",
+        "photographerUrl":  "https://www.pexels.com/@amar",
+        "page":  "https://www.pexels.com/photo/cameras-and-lenses-on-table-18880006/",
+        "license":  "Pexels License",
+        "alt":  "A camera set up for a product photo shoot"
+    },
+    {
+        "key":  "calculator",
+        "file":  "calculator",
+        "pexelsId":  7688524,
+        "photographer":  "Kindel Media",
+        "photographerUrl":  "https://www.pexels.com/@kindelmedia",
+        "page":  "https://www.pexels.com/photo/close-up-shot-of-a-person-using-calculator-7688524/",
+        "license":  "Pexels License",
+        "alt":  "Hands using a calculator over invoices"
+    },
+    {
+        "key":  "financeDocs",
+        "file":  "finance-docs",
+        "pexelsId":  7793118,
+        "photographer":  "Yan Krukau",
+        "photographerUrl":  "https://www.pexels.com/@yankrukov",
+        "page":  "https://www.pexels.com/photo/a-person-holding-white-printer-paper-7793118/",
+        "license":  "Pexels License",
+        "alt":  "Financial reports and a laptop on a desk"
+    },
+    {
+        "key":  "laptopWork",
+        "file":  "laptop-work",
+        "pexelsId":  6893890,
+        "photographer":  "Mikhail Nilov",
+        "photographerUrl":  "https://www.pexels.com/@mikhail-nilov",
+        "page":  "https://www.pexels.com/photo/person-typing-on-a-laptop-6893890/",
+        "license":  "Pexels License",
+        "alt":  "Working on a laptop at a clean desk"
+    },
+    {
+        "key":  "factory",
+        "file":  "factory",
+        "pexelsId":  31212954,
+        "photographer":  "EqualStock IN",
+        "photographerUrl":  "https://www.pexels.com/@equalstock",
+        "page":  "https://www.pexels.com/photo/indian-factory-worker-operating-sewing-machine-in-textile-industry-31212954/",
+        "license":  "Pexels License",
+        "alt":  "A worker in a textile factory in India"
+    },
+    {
+        "key":  "factoryFloor",
+        "file":  "factory-floor",
+        "pexelsId":  31091544,
+        "photographer":  "EqualStock IN",
+        "photographerUrl":  "https://www.pexels.com/@equalstock",
+        "page":  "https://www.pexels.com/photo/textile-factory-worker-in-manufacturing-facility-31091544/",
+        "license":  "Pexels License",
+        "alt":  "A worker on a busy manufacturing floor"
+    }
+]
