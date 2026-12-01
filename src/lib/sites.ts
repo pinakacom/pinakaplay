@@ -50,8 +50,8 @@ export const PARENT = {
 
 /**
  * Build a link to a page on one of the sites.
- * Production (NEXT_PUBLIC_SUBDOMAINS=true): https://labs.pinakaplay.cloud/erp
- * Local / preview: /labs/erp
+ * Business detail paths resolve to their home-page anchors. Other paths (such as
+ * group/company pages) keep their original URL in both subdomain and path mode.
  */
 export function href(site: SiteKey, path = "/"): string {
   const p = path.startsWith("/") ? path : `/${path}`;

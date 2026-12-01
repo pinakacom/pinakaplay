@@ -8,7 +8,8 @@ import { SITES, type SiteKey } from "@/lib/sites";
  * stranger in an office.
  */
 export function HeroGraphic({ site, className = "" }: { site: SiteKey; className?: string }) {
-  const accent = site === "group" ? "#0E5A85" : SITES[site].accent;
+  // The group-home hero artwork keeps its previously approved blue treatment.
+  const accent = site === "group" ? "#0019FF" : SITES[site].accent;
   const id = `chev-${site}`;
 
   return (

@@ -41,7 +41,7 @@ test("assets stay at the apex root", () => {
 
 test("root files stay at the apex root", () => {
   assert.deepEqual(mapPath(labs, "/robots.txt").path, "/robots.txt");
-  assert.deepEqual(mapPath(labs, "/icon.svg").path, "/icon.svg");
+  assert.deepEqual(mapPath(labs, "/icon.png").path, "/icon.png");
 });
 
 test("sitemap is per site, so each host lists only its own URLs", () => {

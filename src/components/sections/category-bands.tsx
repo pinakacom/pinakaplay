@@ -23,8 +23,11 @@ export function CategoryBands({ site }: { site: BusinessSite }) {
       {pages.map((page, i) => {
         const id = sectionId(page.slug);
         const label = navLabels.get(page.slug) ?? page.hero.eyebrow;
+        // Shop's nested solutions belong under the Solutions menu item. Other unlisted
+        // sections (contact, demos, audits and reports) remain in the scroll with no active tab.
+        const menuId = navLabels.has(page.slug) ? id : page.slug.startsWith("solutions/") ? "solutions" : "";
         return (
-          <div key={id} id={id} className="scroll-mt-32" aria-labelledby={`${id}-title`}>
+          <div key={id} id={id} data-nav-section={menuId} className="scroll-mt-32" aria-labelledby={`${id}-title`}>
             <div className="border-t border-line bg-paper">
               <div className="container-x grid gap-6 py-12 md:grid-cols-[220px_1fr] md:gap-12 md:py-16">
                 <div>

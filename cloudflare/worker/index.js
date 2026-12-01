@@ -1,7 +1,8 @@
 // Cloudflare Worker: serves the four business sites on their own subdomains while the one
 // GitHub Pages deployment keeps the path-based layout.
 //
-// labs.pinakaplay.cloud/erp        -> pinakaplay.cloud/labs/erp/
+// labs.pinakaplay.cloud/erp        -> 301 labs.pinakaplay.cloud/#erp
+// labs.pinakaplay.cloud/           -> pinakaplay.cloud/labs/
 // labs.pinakaplay.cloud/_next/x.js -> pinakaplay.cloud/_next/x.js   (assets live at the root)
 //
 // GitHub Pages can only hold one custom domain, so the subdomain has to be resolved here.
@@ -24,7 +25,7 @@ export function retiredSection(site, pathname) {
 const ROOT_PREFIXES = ["/_next/", "/media/", "/brand/"];
 // /sitemap.xml is per site (labs.pinakaplay.cloud/sitemap.xml -> pinakaplay.cloud/labs/sitemap.xml),
 // because a sitemap may only list URLs on its own host.
-const ROOT_FILES = new Set(["/icon.svg", "/favicon.ico", "/robots.txt"]);
+const ROOT_FILES = new Set(["/icon.png", "/favicon.ico", "/robots.txt"]);
 
 /** Routes that are files, so they must not gain a trailing slash. */
 const NO_TRAILING_SLASH = new Set(["/opengraph-image"]);

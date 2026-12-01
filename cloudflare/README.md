@@ -129,11 +129,13 @@ custom domain on the same site. `cloudflare/worker/` solves that on the free pla
 (100k requests/day): it rewrites host → path at the edge.
 
 ```
-labs.pinakaplay.cloud/erp         -> pinakaplay.cloud/labs/erp/
+labs.pinakaplay.cloud/erp         -> 301 labs.pinakaplay.cloud/#erp
+labs.pinakaplay.cloud/            -> pinakaplay.cloud/labs/
 labs.pinakaplay.cloud/_next/x.js  -> pinakaplay.cloud/_next/x.js
 ```
 
-The mapping is a pure function (`mapPath`) covered by 11 tests — `npm test` in that directory,
+The origin mapping is a pure function (`mapPath`), while `retiredSection` identifies
+consolidated pages for an early 301. Both are covered by `npm test` in that directory,
 no Cloudflare account needed. The cases that actually bite:
 
 | Request | Mapped |
