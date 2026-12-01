@@ -7,6 +7,7 @@ import { Icon, IconTile } from "../Icon";
 import { HeroCard } from "../motion/HeroCard";
 import { LeadInline } from "../forms/LeadInline";
 import { resolve, SITES, type SiteKey } from "@/lib/sites";
+import { asset } from "@/lib/sites";
 
 export function Hero({ data, site, image, chips }: { data: HomeContent["hero"]; site: SiteKey; image: ImgKey; chips: Chip[] }) {
   const meta = SITES[site];
@@ -98,8 +99,8 @@ export function Pillars({ data, site }: { data: HomeContent["pillars"]; site: Si
 export function ChevronGraphic() {
   return (
     <div className="relative mt-14 hidden h-[220px] overflow-hidden rounded-3xl bg-night-deep md:block" aria-hidden="true">
-      <Image src="/brand/pinaka-mark.png" alt="" width={420} height={408} className="absolute -right-10 top-1/2 w-[420px] -translate-y-1/2 opacity-90" />
-      <Image src="/brand/pinaka-mark.png" alt="" width={420} height={408} className="absolute right-[260px] top-1/2 w-[300px] -translate-y-1/2 opacity-30" />
+      <Image src={asset("/brand/pinaka-mark.png")} alt="" width={420} height={408} className="absolute -right-10 top-1/2 w-[420px] -translate-y-1/2 opacity-90" />
+      <Image src={asset("/brand/pinaka-mark.png")} alt="" width={420} height={408} className="absolute right-[260px] top-1/2 w-[300px] -translate-y-1/2 opacity-30" />
       <div className="absolute left-10 top-1/2 max-w-[420px] -translate-y-1/2">
         <p className="eyebrow text-ice">Pinaka Play</p>
         <p className="mt-3 font-sans text-[26px] font-semibold leading-8 tracking-[-0.02em] text-white">Build. Sell. Grow. Run. <span className="text-glow">One partner.</span></p>
@@ -150,7 +151,7 @@ function Dial({ center, inputs }: { center: string; inputs: string[] }) {
         ))}
       </svg>
       <div className="absolute left-1/2 top-1/2 flex size-[28%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-night text-center">
-        <Image src="/brand/pinaka-mark.png" alt="" width={32} height={31} className="size-8 brightness-0 invert" />
+        <Image src={asset("/brand/pinaka-mark.png")} alt="" width={32} height={31} className="size-8 brightness-0 invert" />
         <span className="mt-1 px-2 font-sans text-[11px] font-semibold leading-tight text-white">{center}</span>
       </div>
       {inputs.map((label, i) => (
@@ -271,7 +272,7 @@ export function CtaBand({ title, sub, site }: { title: string; sub: string; site
       <svg className="absolute bottom-0 left-1/2 h-5 w-24 -translate-x-1/2 text-night-deep" viewBox="0 0 96 20" aria-hidden="true">
         <path d="M0 20h96L52 2a6 6 0 0 0-8 0Z" fill="currentColor" />
       </svg>
-      <Image src="/brand/pinaka-mark.png" alt="" width={360} height={350} className="pointer-events-none absolute -right-16 bottom-[-60px] w-[360px] opacity-25 brightness-0 invert" aria-hidden="true" />
+      <Image src={asset("/brand/pinaka-mark.png")} alt="" width={360} height={350} className="pointer-events-none absolute -right-16 bottom-[-60px] w-[360px] opacity-25 brightness-0 invert" aria-hidden="true" />
       <div className="container-x relative py-20 text-center md:py-28">
         <h2 className="h-section mx-auto max-w-[720px] text-white">{title}</h2>
         <p className="mx-auto mt-4 max-w-[520px] text-ice">{sub}</p>

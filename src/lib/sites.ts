@@ -5,6 +5,11 @@ export type BusinessSite = (typeof BUSINESS_SITES)[number];
 
 export const BASE_DOMAIN = process.env.NEXT_PUBLIC_BASE_DOMAIN || "pinakaplay.cloud";
 export const USE_SUBDOMAINS = process.env.NEXT_PUBLIC_SUBDOMAINS === "true";
+/** Set when the site is served from a sub-path, e.g. GitHub Pages at /pinakaplay. */
+export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+/** Path to a file in /public, with the base path applied. */
+export const asset = (p: string) => `${BASE_PATH}${p}`;
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pinakaplay.cloud";
 
 /** Parent company details (from pinakaintelligence.com). Fill the address and legal name before launch. */
@@ -31,8 +36,8 @@ export function href(site: SiteKey, path = "/"): string {
     const host = site === "group" ? BASE_DOMAIN : `${site}.${BASE_DOMAIN}`;
     return `https://${host}${p === "/" ? "" : p}`;
   }
-  if (site === "group") return p;
-  return p === "/" ? `/${site}` : `/${site}${p}`;
+  if (site === "group") return `${BASE_PATH}${p}` || "/";
+  return `${BASE_PATH}${p === "/" ? `/${site}` : `/${site}${p}`}`;
 }
 
 export type SiteMeta = {
