@@ -23,7 +23,8 @@ for (const [site, menu] of Object.entries(sections)) {
   }
   assert.ok(html.includes("data-nav-section=\"\""), `${site}: no unlisted scroll markers`);
   assert.ok(html.includes("<form"), `${site}: missing lead form`);
-  assert.ok(!html.includes('aria-label="Main"'), `${site}: duplicate header section menu`);
+  assert.ok(html.includes('aria-label="Main"'), `${site}: missing header section menu`);
+  assert.ok(!html.includes('aria-label="On this page"'), `${site}: floating section menu still present`);
   assert.ok(html.includes('aria-label="City and work photography"'), `${site}: missing two-photo interlude`);
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 1, `${site}: retired detail URLs in sitemap`);
 }
@@ -46,6 +47,11 @@ assert.ok(!labsHtml.includes("Industries and what matters to them"), "labs: ERP 
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");
 assert.ok(!booksHtml.includes("Finance operations, handled."), "books: removed F&A offering copy still present");
+for (const text of ["Free consultation", "₹7,999", "$249", "₹14,999", "$499", "₹39,999", "$1,299", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team"]) {
+  assert.ok(booksHtml.includes(text), `books: missing pricing content: ${text}`);
+}
+assert.ok(booksHtml.includes("excludes 18% GST"), "books: GST note missing");
+assert.ok(!booksHtml.includes("Custom quote"), "books: old custom-quote pricing still present");
 
 const groupHtml = readFileSync("out/index.html", "utf8");
 for (const id of ["overview", "services", "trust", "questions"]) {

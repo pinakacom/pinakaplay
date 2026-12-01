@@ -11,7 +11,11 @@ export function Nav({ site }: { site: SiteKey }) {
   const meta = SITES[site];
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+
+  // The group page keeps its in-page SectionNav. Business pages carry their
+  // section links in the header, so the header tracks the same scroll markers.
   useEffect(() => {
+    if (site !== "group") return;
     const onSectionChange = (event: Event) => {
       const detail = (event as CustomEvent<{ site: SiteKey; active: string | null }>).detail;
       if (detail.site === site) setActive(detail.active);
@@ -19,49 +23,82 @@ export function Nav({ site }: { site: SiteKey }) {
     window.addEventListener(SECTION_CHANGE_EVENT, onSectionChange);
     return () => window.removeEventListener(SECTION_CHANGE_EVENT, onSectionChange);
   }, [site]);
+
+  useEffect(() => {
+    if (site === "group") return;
+    const markers = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-section]"));
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const header = document.querySelector<HTMLElement>("header");
+      const edge = (header?.getBoundingClientRect().height ?? 64) + 16;
+      let current: string | null = null;
+      for (const marker of markers) {
+        if (marker.getBoundingClientRect().top > edge) break;
+        current = marker.dataset.navSection || null;
+      }
+      setActive(current);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("hashchange", schedule);
+    window.addEventListener("pageshow", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("hashchange", schedule);
+      window.removeEventListener("pageshow", schedule);
+    };
+  }, [site]);
+
+  const isActive = (path: string) => resolve(path, site) === `#${active}`;
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur">
-      <div className="container-x flex h-16 items-center justify-between gap-6">
+      <div className="container-x flex h-16 items-center justify-between gap-4">
         <Logo site={site} />
-        {site === "group" ? (
-          <>
-            <nav aria-label="Main" className="hidden items-center gap-5 xl:flex">
-              {meta.nav.map((n) => (
-                <SiteLink key={n.label} href={resolve(n.path, site)}
-                  aria-current={resolve(n.path, site) === `#${active}` ? "location" : undefined}
-                  className={`whitespace-nowrap font-sans text-sm font-medium hover:text-night ${resolve(n.path, site) === `#${active}` ? "text-night underline underline-offset-8" : "text-night/80"}`}>
-                  {n.label}
-                </SiteLink>
-              ))}
-            </nav>
-            <div className="hidden items-center gap-2 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
+          {meta.nav.map((n) => (
+            <SiteLink key={n.label} href={resolve(n.path, site)}
+              aria-current={isActive(n.path) ? "location" : undefined}
+              className={`whitespace-nowrap font-sans text-sm font-medium hover:text-night ${isActive(n.path) ? "text-night underline underline-offset-8" : "text-night/80"}`}>
+              {n.label}
+            </SiteLink>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          {site === "group" ? (
+            <div className="hidden xl:block">
               <SiteLink href={resolve(meta.primaryCta.path, site)} className="btn-dark">{meta.primaryCta.label}</SiteLink>
             </div>
-            <button
-              type="button"
-              className="inline-flex size-11 items-center justify-center rounded-md text-night xl:hidden"
-              aria-expanded={open}
-              aria-controls="mobile-nav"
-              aria-label={open ? "Close menu" : "Open menu"}
-              onClick={() => setOpen((v) => !v)}
-            >
-              {open ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
-          </>
-        ) : (
-          <SiteLink href={resolve(meta.primaryCta.path, site)} className="btn-dark ml-auto">
-            <span className="hidden sm:inline">{meta.primaryCta.label}</span>
-            <span className="sm:hidden">Contact</span>
-          </SiteLink>
-        )}
+          ) : (
+            <SiteLink href={resolve(meta.primaryCta.path, site)} className="btn-dark">
+              <span className="hidden sm:inline">{meta.primaryCta.label}</span>
+              <span className="sm:hidden">Book</span>
+            </SiteLink>
+          )}
+          <button
+            type="button"
+            className="inline-flex size-11 items-center justify-center rounded-md text-night xl:hidden"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          </button>
+        </div>
       </div>
-      {site === "group" && open && (
+      {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-white xl:hidden">
           <div className="container-x flex flex-col py-3">
             {meta.nav.map((n) => (
               <SiteLink key={n.label} href={resolve(n.path, site)} onClick={() => setOpen(false)}
-                aria-current={resolve(n.path, site) === `#${active}` ? "location" : undefined}
-                className={`py-3 font-sans text-base font-medium ${resolve(n.path, site) === `#${active}` ? "text-night underline" : "text-night/80"}`}>
+                aria-current={isActive(n.path) ? "location" : undefined}
+                className={`py-3 font-sans text-base font-medium ${isActive(n.path) ? "text-night underline" : "text-night/80"}`}>
                 {n.label}
               </SiteLink>
             ))}
