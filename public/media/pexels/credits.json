@@ -258,5 +258,59 @@
         "page":  "https://www.pexels.com/photo/textile-factory-worker-in-manufacturing-facility-31091544/",
         "license":  "Pexels License",
         "alt":  "A worker on a busy manufacturing floor"
+    },
+    {
+        "key": "bengaluruSkyline",
+        "file": "bengaluru-skyline",
+        "pexelsId": 36397550,
+        "photographer": "Aditya Oberai",
+        "page": "https://www.pexels.com/photo/36397550",
+        "license": "Pexels License",
+        "alt": "Modern Bengaluru skyline with high-rise buildings"
+    },
+    {
+        "key": "dubaiSkyline",
+        "file": "dubai-skyline",
+        "pexelsId": 37172827,
+        "photographer": "Ilana Gurshman",
+        "page": "https://www.pexels.com/photo/skyline-of-dubai-featuring-the-burj-khalifa-37172827",
+        "license": "Pexels License",
+        "alt": "Dubai skyline with the Burj Khalifa"
+    },
+    {
+        "key": "singaporeSkyline",
+        "file": "singapore-skyline",
+        "pexelsId": 38283961,
+        "photographer": "Christian Alemu",
+        "page": "https://www.pexels.com/photo/aerial-view-of-singapore-skyline-with-marina-bay-38283961",
+        "license": "Pexels License",
+        "alt": "Singapore skyline and Marina Bay"
+    },
+    {
+        "key": "newYorkSkyline",
+        "file": "new-york-skyline",
+        "pexelsId": 32715525,
+        "photographer": "Willian Justen de Vasconcellos",
+        "page": "https://www.pexels.com/photo/iconic-new-york-city-skyline-with-empire-state-building-32715525",
+        "license": "Pexels License",
+        "alt": "New York skyline with the Empire State Building"
+    },
+    {
+        "key": "warehouseBoxes",
+        "file": "warehouse-boxes",
+        "pexelsId": 27111449,
+        "photographer": "Ryan Klaus",
+        "page": "https://www.pexels.com/photo/low-angle-shot-of-boxes-standing-on-the-shelves-in-a-warehouse-27111449",
+        "license": "Pexels License",
+        "alt": "Cardboard boxes on shelves in a warehouse"
+    },
+    {
+        "key": "financeDesk",
+        "file": "finance-desk",
+        "pexelsId": 33175669,
+        "photographer": "Bia Limova",
+        "page": "https://www.pexels.com/photo/office-desk-with-calculator-and-financial-report-33175669",
+        "license": "Pexels License",
+        "alt": "Calculator, pen and financial report on an empty desk"
     }
 ]

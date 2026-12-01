@@ -4,7 +4,7 @@ import {
   Megaphone, PenLine, Play, Rocket, Search, Settings2, ShoppingBag, Tag, UserRound,
 } from "lucide-react";
 import type { HomeContent } from "@/content/types";
-import { asset, href, resolve } from "@/lib/sites";
+import { asset, href } from "@/lib/sites";
 import { SiteLink } from "../SiteLink";
 import { LeadInline } from "../forms/LeadInline";
 
@@ -133,10 +133,7 @@ export function GroupHero({ data }: { data: HomeContent["hero"] }) {
             <LeadInline site="group" buttonLabel="Talk to us" mobileButtonLabel="Talk to us" />
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <SiteLink href={resolve(data.secondary?.path ?? "/founding-clients", "group")} className="font-semibold text-night underline underline-offset-2 hover:text-ocean">
-              {data.secondary?.label ?? "Become a founding client"} <span aria-hidden="true">→</span>
-            </SiteLink>
-            <SiteLink href="https://wa.me/919664369464" className="text-slate hover:text-night">or WhatsApp +91 96643 69464</SiteLink>
+            <SiteLink href="https://wa.me/919664369464" className="font-semibold text-night underline underline-offset-2 hover:text-ocean">WhatsApp +91 96643 69464</SiteLink>
           </div>
         </div>
         <ConnectedHub />

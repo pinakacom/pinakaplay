@@ -19,7 +19,7 @@ export const EXTRAS: Record<SiteKey, SiteExtras> = {
         { site: "labs", img: "leader", icon: "rocket", title: "Launchpad", text: "Your AI team and Global Capability Centre in India: pod → team → GCC.", path: "/launchpad" },
         { site: "shop", img: "shopkeeper", icon: "shopping-bag", title: "Pinaka Shop", text: "Commerce for D2C, retail and F&B — online, in-store and at the counter.", path: "/" },
         { site: "studio", img: "creator", icon: "sparkles", title: "Pinaka Studio", text: "AI-native content and performance marketing.", path: "/" },
-        { site: "books", img: "financeDocs", icon: "calculator", title: "Pinaka Books", text: "Bookkeeping, F&A, FP&A and a virtual CFO.", path: "/" },
+        { site: "books", img: "financeDocs", icon: "calculator", title: "Pinaka Books", text: "Bookkeeping, FP&A and a virtual CFO.", path: "/" },
       ],
     },
     flow: {

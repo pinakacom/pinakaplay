@@ -48,7 +48,7 @@ export const group: SiteContent = {
         { icon: "cpu", title: "Build", text: "Pinaka Labs: AI infrastructure, ERP and products — plus Launchpad for AI teams and GCCs.", path: "labs:/" },
         { icon: "shopping-bag", title: "Sell", text: "Pinaka Shop: one platform for online, in-store and at the counter.", path: "shop:/" },
         { icon: "trending-up", title: "Grow", text: "Pinaka Studio: AI-native creative and performance marketing.", path: "studio:/" },
-        { icon: "calculator", title: "Run", text: "Pinaka Books: bookkeeping, F&A, FP&A and a virtual CFO.", path: "books:/" },
+        { icon: "calculator", title: "Run", text: "Pinaka Books: bookkeeping, FP&A and a virtual CFO.", path: "books:/" },
       ],
     },
     tabs: {
@@ -119,7 +119,7 @@ export const group: SiteContent = {
           { icon: "cpu", title: "Pinaka Labs", text: "AI infrastructure, ERP, product engineering and Launchpad.", path: "labs:/" },
           { icon: "shopping-bag", title: "Pinaka Shop", text: "The commerce platform for D2C, retail and F&B.", path: "shop:/" },
           { icon: "trending-up", title: "Pinaka Studio", text: "AI-native content and performance marketing.", path: "studio:/" },
-          { icon: "calculator", title: "Pinaka Books", text: "Bookkeeping, F&A, FP&A and virtual CFO.", path: "books:/" },
+          { icon: "calculator", title: "Pinaka Books", text: "Bookkeeping, FP&A and virtual CFO.", path: "books:/" },
         ] },
         { type: "features", title: "What we believe", cols: 3, items: [
           { icon: "sparkles", title: "AI-native, human-accountable", text: "AI does the heavy lifting. A named person signs off on every output." },

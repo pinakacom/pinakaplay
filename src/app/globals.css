@@ -36,6 +36,11 @@
   --color-shop: #f2552c;
   --color-studio: #d61f86;
   --color-books: #0e8f63;
+  /* Small accents in the business-page icons; do not replace site backgrounds. */
+  --color-whale-violet: #4f46e5;
+  --color-whale-lilac: #e8e5ff;
+  --color-whale-coral: #b83d24;
+  --color-whale-peach: #ffe9e1;
 
   --font-sans: var(--font-geist-sans), "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;

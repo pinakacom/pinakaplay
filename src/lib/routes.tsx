@@ -22,10 +22,21 @@ type SlugParams = { params: Promise<{ slug: string[] }> };
 
 export function siteSlugPages(site: SiteKey) {
   const find = (slug: string[]) => CONTENT[site].pages.find((p) => p.slug === slug.join("/"));
+  // Preserve a static, noindex fallback until the Worker 301 for this retired URL is live.
+  const retiredBooksSlug = "finance-accounting";
+  const isRetiredBooksSlug = (slug: string[]) => site === "books" && slug.join("/") === retiredBooksSlug;
   return {
-    generateStaticParams: () => CONTENT[site].pages.map((p) => ({ slug: p.slug.split("/") })),
+    generateStaticParams: () => [
+      ...CONTENT[site].pages.map((p) => ({ slug: p.slug.split("/") })),
+      ...(site === "books" ? [{ slug: [retiredBooksSlug] }] : []),
+    ],
     generateMetadata: async ({ params }: SlugParams): Promise<Metadata> => {
-      const page = find((await params).slug);
+      const slug = (await params).slug;
+      if (isRetiredBooksSlug(slug)) {
+        return { title: "Pinaka Books — Bookkeeping", robots: { index: false, follow: true },
+          alternates: { canonical: productionUrl("books", "/") } };
+      }
+      const page = find(slug);
       if (!page) return {};
       return site === "group"
         ? pageMeta(site, `/${page.slug}`, page.meta)
@@ -33,7 +44,11 @@ export function siteSlugPages(site: SiteKey) {
             alternates: { canonical: productionUrl(site, "/") } };
     },
     Page: async function SlugPage({ params }: SlugParams) {
-      const page = find((await params).slug);
+      const slug = (await params).slug;
+      if (isRetiredBooksSlug(slug)) {
+        return <LegacySectionRedirect destination={href("books", `/${retiredBooksSlug}`)} />;
+      }
+      const page = find(slug);
       if (!page) notFound();
       if (site !== "group") {
         const destination = href(site, `/${page.slug}`);
