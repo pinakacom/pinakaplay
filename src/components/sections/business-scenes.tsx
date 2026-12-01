@@ -2,39 +2,23 @@ import type { ImgKey } from "@/content/images";
 import type { BusinessSite } from "@/lib/sites";
 import { Photo } from "./visuals";
 
-/** Two non-human, locally hosted Pexels photos per business page; cities are editorial, not office claims. */
-const SCENES: Record<BusinessSite, [{ image: ImgKey; caption: string }, { image: ImgKey; caption: string }]> = {
-  labs: [
-    { image: "bengaluruSkyline", caption: "Bengaluru architecture" },
-    { image: "serverAisle", caption: "Infrastructure and systems" },
-  ],
-  shop: [
-    { image: "dubaiSkyline", caption: "Dubai skyline" },
-    { image: "warehouseBoxes", caption: "Inventory and fulfilment" },
-  ],
-  studio: [
-    { image: "singaporeSkyline", caption: "Singapore skyline" },
-    { image: "cameraShoot", caption: "Content production" },
-  ],
-  books: [
-    { image: "newYorkSkyline", caption: "New York skyline" },
-    { image: "financeDesk", caption: "Financial planning" },
-  ],
+/**
+ * One non-human photo per business page, used as quiet background texture
+ * between the hero and the main content. Deliberately uncaptioned: the image
+ * sets a mood, it is not a claim about offices or cities.
+ */
+const SCENES: Record<BusinessSite, ImgKey> = {
+  labs: "serverAisle",
+  shop: "warehouseBoxes",
+  studio: "cameraShoot",
+  books: "financeDesk",
 };
 
 export function BusinessScenes({ site }: { site: BusinessSite }) {
   return (
-    <section aria-label="City and work photography" className="border-y border-line bg-paper py-10 md:py-14">
-      <div className="container-x grid gap-4 sm:grid-cols-2">
-        {SCENES[site].map((scene) => (
-          <figure key={scene.image} className="overflow-hidden rounded-2xl border border-line bg-white">
-            <div className="h-[180px] overflow-hidden md:h-[220px]">
-              <Photo k={scene.image} sizes="(min-width: 640px) 50vw, 100vw" />
-            </div>
-            <figcaption className="px-4 py-2.5 text-xs font-semibold text-slate">{scene.caption}</figcaption>
-          </figure>
-        ))}
-      </div>
-    </section>
+    <div aria-hidden="true" data-scene-band="" className="relative h-[140px] overflow-hidden bg-paper md:h-[180px]">
+      <Photo k={SCENES[site]} sizes="100vw" className="opacity-40 saturate-[0.65] [mask-image:linear-gradient(to_bottom,transparent,black_30%,black_70%,transparent)]" />
+      <div className="absolute inset-0 bg-gradient-to-r from-paper/50 via-transparent to-paper/50" />
+    </div>
   );
 }
