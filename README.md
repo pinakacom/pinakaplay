@@ -55,20 +55,23 @@ To change words, edit `src/content/<site>.ts`. To add an inner page, add an entr
 
 Production is GitHub Pages. `.github/workflows/pages.yml` builds the static export and publishes it on every push to `main`.
 
-**One-time setup** — do steps 1–2 *before* the first deploy, so the build runs with an empty base path:
+**One-time setup** — order matters: the Worker and the proxied subdomain records must exist **before**
+the first deploy, because the build links every business site to its subdomain. Merging first leaves
+every internal link pointing at a host that does not answer yet.
 
+0. **Deploy the Worker**: `cd cloudflare/worker && npx wrangler deploy`, then add the four proxied
+   records from `cloudflare/README.md` and import `cloudflare/redirects.csv`.
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 2. **Settings → Pages → Custom domain: `pinakaplay.cloud`**, then tick *Enforce HTTPS*. GitHub provisions the certificate; it can take a few minutes to an hour.
-3. **DNS at your registrar** — verify the current values in GitHub's docs before pasting, they occasionally change:
+3. **DNS in Cloudflare** — the zone is already there (`jillian.ns` / `odin.ns`). Point the apex at GitHub Pages and keep the records **DNS only** for the first deploy; the certificate is more reliable that way. Full runbook, including the proxied setup, short redirects and headers: `cloudflare/README.md`.
 
    | Type | Name | Value |
    |---|---|---|
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | AAAA | `@` | `2606:50c0:8000::153` |
-   | CNAME | `www` | `pinakacom.github.io` |
+   | A | `@` | `185.199.108.153` · `.109.153` · `.110.153` · `.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153` (through `::8003::153`) |
+
+   Remove the old `A @ → 2.57.91.91` (a Hostinger parked page) and leave `www` unset until the
+   apex works.
 
    `public/CNAME` pins the domain inside the build, so a deploy cannot silently fall back to `pinakacom.github.io`.
 
@@ -76,23 +79,29 @@ Production is GitHub Pages. `.github/workflows/pages.yml` builds the static expo
 
 **Preview the exact production output locally:** `npm run build:static && npx serve out` — no `NEXT_PUBLIC_BASE_PATH`, because the custom domain serves from the root.
 
-### What GitHub Pages cannot do
+### How the subdomains work
 
-Pages serves static files from a single host, so parts of the original architecture are not available and the site is built path-based instead:
+GitHub Pages serves one domain per repository, so `labs.` / `shop.` / `studio.` / `books.` are
+served by the Cloudflare Worker in `cloudflare/worker/`. It rewrites the host to the matching path
+on the apex (`labs.pinakaplay.cloud/erp` → `pinakaplay.cloud/labs/erp/`) and rewrites redirects
+back onto the subdomain. The apex paths 301 to the subdomains, so each page has one canonical URL.
+
+Still not available on this host:
 
 | Not available | Instead |
 |---|---|
-| `labs.pinakaplay.cloud`, `shop.` … | `pinakaplay.cloud/labs`, `/shop`, `/studio`, `/books` |
-| `gcc.` / `cfo.` / `tech.` short redirects | link to the full path |
-| `src/proxy.ts` middleware | never executed; the build sets `NEXT_PUBLIC_SUBDOMAINS=false` |
-| Custom response headers (HSTS, `nosniff`, CSP) | GitHub owns headers on this host |
 | `app.shop.`, `docs.shop.`, `*.store.` | separate applications, separate deployments |
+| Custom response headers (HSTS, `nosniff`, CSP) | set them at Cloudflare — `cloudflare/README.md` |
+| `src/proxy.ts` middleware | never executed; the Worker does the routing |
 
-If subdomains are needed later, the two options are Cloudflare in front of Pages (free, and you can map `labs.` onto the same project) or moving to Vercel. Both are hosting decisions, not code changes — the code supports either through `NEXT_PUBLIC_SUBDOMAINS`.
+The zone is already on Cloudflare (`jillian.ns` / `odin.ns`). `cloudflare/README.md` has the
+records, the redirect rules and the order to do them in.
 
-### Branding on one domain
+### Branding across five domains
 
-The root is branded **Pinaka Play**. Every other path keeps its own brand — `/labs` is **Pinaka Labs**, `/shop` **Pinaka Shop**, `/studio` **Pinaka Studio**, `/books` **Pinaka Books** — with its own nav, accent colour, page titles, social card and a "by Pinaka Play" line under the wordmark. Sharing one domain does not merge the brands.
+The apex is branded **Pinaka Play**. Each subdomain keeps its own brand — `labs.` is **Pinaka Labs**, `shop.` **Pinaka Shop**, `studio.` **Pinaka Studio**, `books.` **Pinaka Books** — with its own nav, accent colour, page titles, social card, sitemap, and a "by Pinaka Intelligence" line under the shared mark.
+
+Each site publishes its own `sitemap.xml` because a sitemap may only list URLs on its own host; `robots.txt` lists all five.
 
 Do **not** host merchant storefronts on this project — they belong on a separate `*.store.pinakaplay.cloud` setup.
 
@@ -102,7 +111,7 @@ Do **not** host merchant storefronts on this project — they belong on a separa
 
 There is no ESLint config. `eslint-config-next` pulls in `typescript-eslint`, which **throws on import for TypeScript 7** (its peer range stops at `<6.1.0`), and the plugin set that would work with ESLint 10 caps at ESLint 9. Linting is blocked until typescript-eslint supports TS 7; `npm run typecheck` plus the build are the safety net until then.
 
-## Alternative: Vercel (only if you want subdomains)
+## Alternative: Vercel
 
 The code still supports the subdomain architecture, but nothing here needs it to launch:
 
