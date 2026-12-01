@@ -23,19 +23,34 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
       ) : (
         <BusinessHero site={site} />
       )}
-      <Marquee data={data.marquee} />
-      {x.showcase && <BusinessBento data={x.showcase} />}
-      <ProblemStory {...data.problem} />
-      <Pillars data={data.pillars} site={site} />
-      <FlowDiagram data={x.flow} site={site} />
-      <Spotlight data={x.spotlights[0]} site={site} tone="paper" />
-      <ProductTabs data={data.tabs} site={site} />
-      <IndustriesGrid data={x.industries} site={site} />
-      <Spotlight data={x.spotlights[1]} site={site} tone="night" flip />
-      <Diagram data={data.diagram} site={site} />
-      <Steps {...data.steps} />
-      <Spotlight data={x.spotlights[2]} site={site} tone="sand" />
-      <Proof data={data.proof} site={site} />
+      {site === "group" ? (
+        <>
+          <Marquee data={data.marquee} />
+          {x.showcase && <BusinessBento data={x.showcase} />}
+          <ProblemStory {...data.problem} />
+          <Pillars data={data.pillars} site={site} />
+          <FlowDiagram data={x.flow} site={site} />
+          <Spotlight data={x.spotlights[0]} site={site} tone="paper" />
+          <ProductTabs data={data.tabs} site={site} />
+          <IndustriesGrid data={x.industries} site={site} />
+          <Spotlight data={x.spotlights[1]} site={site} tone="night" flip />
+          <Diagram data={data.diagram} site={site} />
+          <Steps {...data.steps} />
+          <Spotlight data={x.spotlights[2]} site={site} tone="sand" />
+          <Proof data={data.proof} site={site} />
+        </>
+      ) : (
+        <>
+          {/* Business pages: fewer bands, one idea each, no photography.
+              tools -> four pillars -> product tabs -> one flow -> how we work -> proof */}
+          <Marquee data={data.marquee} />
+          <Pillars data={data.pillars} site={site} />
+          <ProductTabs data={data.tabs} site={site} />
+          <FlowDiagram data={x.flow} site={site} />
+          <Steps {...data.steps} />
+          <Proof data={data.proof} site={site} />
+        </>
+      )}
       <Trust items={data.trust} />
       <Faq items={data.faq} />
       <CtaBand title={data.cta.title} sub={data.cta.sub} site={site} />

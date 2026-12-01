@@ -122,7 +122,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     ],
     primaryCta: { label: "Book a demo", path: "shop:/demo" },
     secondaryCta: { label: "Start free trial", path: "shop:/early-access" },
-    announcement: { text: "Founding merchants get launch pricing locked for 12 months.", label: "Apply for early access", site: "shop", path: "/early-access" },
+    announcement: { text: "Launch pricing locked for 12 months.", label: "Apply for early access", site: "shop", path: "/early-access" },
   },
   studio: {
     key: "studio",
