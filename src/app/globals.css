@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand */
+  --color-blue: #0019ff;
+  --color-blue-deep: #0012b8;
+  --color-blue-mid: #6b79ff;
+  --color-night: #0a1554;
+  --color-night-deep: #070e3d;
+  --color-night-raised: #10152e;
+  --color-night-line: #232a4d;
+  --color-ice: #c9d1ff;
+  --color-glow: #8c9bff;
+
+  /* Neutrals */
+  --color-sand: #f5f2ec;
+  --color-shell: #ece7de;
+  --color-paper: #ffffff;
+  --color-frame: #f3f3f3;
+  --color-slate: #4a4f6a;
+  --color-mute: #767c95;
+  --color-haze: #7f87b0;
+  --color-line: #e3e5f0;
+
+  /* Data */
+  --color-up: #0e8f63;
+  --color-down: #e5484d;
+  --color-watch: #f59e0b;
+
+  /* Business accents */
+  --color-labs: #6c3bff;
+  --color-launchpad: #0095e6;
+  --color-shop: #f2552c;
+  --color-studio: #d61f86;
+  --color-books: #0e8f63;
+
+  --font-sans: var(--font-geist-sans), "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-spin-slow: spin 60s linear infinite;
+  --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
+  --animate-blink: blink 1s step-end infinite;
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
+  body { @apply bg-paper text-night font-body; font-size: 16px; line-height: 1.625; }
+  h1, h2, h3, h4 { @apply font-sans; font-weight: 650; letter-spacing: -0.02em; }
+  ::selection { background: var(--color-ice); color: var(--color-night); }
+  :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; border-radius: 4px; }
+}
+
+@utility container-x { @apply mx-auto w-full max-w-[1120px] px-5 md:px-10; }
+@utility section { @apply py-[72px] md:py-[120px]; }
+@utility eyebrow { @apply font-sans text-[11px] font-semibold uppercase tracking-[0.06em]; }
+@utility h-display { @apply text-[34px] leading-[40px] md:text-[48px] md:leading-[54px]; }
+@utility h-section { @apply text-[30px] leading-[36px] md:text-[40px] md:leading-[46px]; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-[6px] px-4 py-2.5 font-sans text-sm font-semibold whitespace-nowrap transition-colors duration-150; }
+@utility btn-primary { @apply btn bg-blue text-white hover:bg-night; }
+@utility btn-dark { @apply btn bg-night text-white hover:bg-blue; }
+@utility btn-ice { @apply btn bg-ice text-night hover:bg-white; }
+@utility btn-ghost { @apply btn border border-line bg-white text-night hover:border-night; }
+@utility link-arrow { @apply inline-flex items-center gap-1.5 font-sans text-sm font-semibold; }
+@utility ui-card { @apply rounded-xl border border-line bg-white; }
+@utility frame { @apply rounded-3xl bg-frame p-4 md:p-6; }
+@utility pill { @apply inline-flex items-center rounded px-1.5 py-0.5 font-sans text-[11px] font-semibold uppercase tracking-[0.06em]; }
+
+.link-arrow svg { transition: transform 150ms; }
+.link-arrow:hover svg { transform: translateX(3px); }
+
+/* Chevron-notched card rows: each card points right into the next, echoing the logo. */
+.notch-chevron > * + * { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 14px 50%); }
+.notch-chevron > *:not(:last-child) { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 14px 50%); }
+.notch-chevron > *:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
+@media (max-width: 767px) {
+  .notch-chevron > * { clip-path: none !important; }
+}
+
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
+.reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
