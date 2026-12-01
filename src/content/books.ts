@@ -3,11 +3,11 @@ import { F, TRUST } from "./shared";
 
 const healthForm = {
   type: "form" as const,
-  title: "Get your free books health-check",
-  intro: "Tell us about your business. We'll review your books and send a written health-check.",
-  subject: "Pinaka Books health-check",
-  submit: "Request my health-check",
-  aside: ["Written report on gaps and risks", "Compliance check: GST and TDS", "What a clean monthly close would take", "Strictly confidential, NDA on request"],
+  title: "Book your free consultation",
+  intro: "A 30-minute call with a finance expert. We'll review your books and processes, then recommend the right plan.",
+  subject: "Pinaka Books free consultation",
+  submit: "Book my free call",
+  aside: ["30-minute call with a finance expert", "Review of your current books and processes", "A recommendation for the right plan", "Strictly confidential, NDA on request"],
   fields: [F.name, F.email, F.company, F.phone,
     { name: "business_type", label: "Business type", type: "select" as const, options: ["D2C", "Retail", "F&B", "Startup / SaaS", "Services", "GCC / subsidiary", "Other"], required: true },
     { name: "revenue", label: "Annual revenue", type: "select" as const, options: ["Under ₹1 Cr", "₹1–10 Cr", "₹10–50 Cr", "₹50 Cr+"] },
@@ -17,7 +17,7 @@ const healthForm = {
 
 export const books: SiteContent = {
   home: {
-    meta: { title: "Pinaka Books: Bookkeeping, FP&A & Virtual CFO", description: "Monthly bookkeeping, FP&A and a virtual CFO for growing Indian businesses. Books closed on time, every month." },
+    meta: { title: "Pinaka Books: Bookkeeping, FP&A & Virtual CFO", description: "Monthly bookkeeping from ₹7,999, compliance from ₹14,999, and FP&A plus CFO advisory from ₹39,999. Start with a free consultation." },
     hero: {
       eyebrow: "Pinaka Books",
       titleA: "Clean books, clear numbers,",
@@ -71,7 +71,7 @@ export const books: SiteContent = {
         { icon: "file-bar-chart", title: "Monthly MIS", text: "P&L, cash and unit economics on a few pages.", path: "/sample-reports" },
         { icon: "compass", title: "Decisions, not data", text: "A CFO view on what the numbers mean for you.", path: "/virtual-cfo" },
       ],
-      primary: { label: "Get a free health-check", path: "/health-check" },
+      primary: { label: "Book a free call", path: "/health-check" },
       secondary: { label: "See sample reports", path: "/sample-reports" },
     },
     steps: {
@@ -100,16 +100,16 @@ export const books: SiteContent = {
       { q: "Which accounting software do you use?", a: "Yours. We work in Tally, Zoho Books, QuickBooks and Xero, and can help you move if needed." },
       { q: "Do you file GST and TDS returns?", a: "We prepare and check everything for filing. Where a qualified professional must sign or file, we coordinate with your CA or ours." },
       { q: "How do you keep our data confidential?", a: "NDA by default, named access only, and your data deleted when we part ways." },
-      { q: "How is pricing set?", a: "By monthly transaction volume or revenue band, agreed upfront. Your first month is a paid pilot." },
+      { q: "How is pricing set?", a: "Fixed monthly plans: bookkeeping from ₹7,999, bookkeeping with compliance from ₹14,999, and bookkeeping with FP&A and CFO advisory from ₹39,999. India pricing excludes 18% GST; international pricing is in USD." },
     ],
     trust: TRUST,
-    cta: { title: "Close your books on time, every month.", sub: "Start with a free books health-check. Strictly confidential." },
+    cta: { title: "Close your books on time, every month.", sub: "Start with a free consultation. Strictly confidential." },
   },
   pages: [
     {
       slug: "bookkeeping",
       meta: { title: "Bookkeeping — Pinaka Books", description: "Monthly bookkeeping: entries, reconciliation, payables, receivables and payroll entries, closed by a fixed date." },
-      hero: { eyebrow: "Bookkeeping", titleA: "Books closed on time,", titleB: "every month.", intro: "Every transaction recorded, every account reconciled, and your books closed by a fixed date.", primary: { label: "Get a free books health-check", path: "/health-check" } },
+      hero: { eyebrow: "Bookkeeping", titleA: "Books closed on time,", titleB: "every month.", intro: "Every transaction recorded, every account reconciled, and your books closed by a fixed date.", primary: { label: "Book a free call", path: "/health-check" } },
       blocks: [
         { type: "checklist", title: "Included every month", items: ["Sales, purchase and expense entries", "Bank and card reconciliation", "Payment gateway and marketplace settlements", "Payables and receivables ledgers", "Payroll entries", "Fixed assets and depreciation"], aside: { title: "Fixed close date", text: "Documents in by day 2, books closed by day 5 — agreed in writing." } },
         { type: "features", title: "Monthly deliverables", cols: 3, items: [
@@ -164,18 +164,19 @@ export const books: SiteContent = {
     },
     {
       slug: "pricing",
-      meta: { title: "Pricing — Pinaka Books", description: "Essentials, Growth and Scale packages by monthly transactions or revenue, plus a virtual CFO add-on." },
-      hero: { eyebrow: "Pricing", titleA: "Priced by size,", titleB: "agreed upfront.", intro: "Packages by monthly transaction volume or revenue band. Founding clients get launch pricing and a paid first-month pilot.", primary: { label: "Get a free books health-check", path: "/health-check" } },
+      meta: { title: "Pricing — Pinaka Books", description: "Bookkeeping from ₹7,999/month, compliance from ₹14,999/month, and FP&A plus CFO advisory from ₹39,999/month. Start with a free consultation." },
+      hero: { eyebrow: "Pricing", titleA: "Simple monthly plans.", titleB: "Start with a free call.", intro: "Bookkeeping, compliance, FP&A and CFO advisory — priced monthly. India in INR excluding 18% GST; international in USD.", primary: { label: "Book a free call", path: "/health-check" } },
       blocks: [
-        { type: "pricing", title: "Packages", note: "Your price is confirmed after the free health-check. Taxes extra.", plans: [
-          { name: "Essentials", price: "Custom quote", note: "Bookkeeping", features: ["Monthly bookkeeping", "Bank and card reconciliation", "P&L, balance sheet, cash flow", "Fixed close date"], cta: { label: "Get a health-check", path: "/health-check" } },
-          { name: "Growth", price: "Custom quote", note: "Bookkeeping with compliance support", features: ["Everything in Essentials", "GST and TDS support", "Payables and collections", "Monthly MIS pack"], cta: { label: "Get a health-check", path: "/health-check" }, featured: true },
-          { name: "Scale", price: "Custom quote", note: "Growth plus FP&A", features: ["Everything in Growth", "Budgets and forecasts", "Unit economics", "Investor reporting"], cta: { label: "Get a health-check", path: "/health-check" } },
-          { name: "Virtual CFO", price: "Add-on", note: "On any package", features: ["2–6 days a month", "Strategy and cash", "Fundraising support", "Board decks"], cta: { label: "Book a CFO call", path: "/virtual-cfo" } },
+        { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then choose the level of support you need.", note: "India pricing is in INR and excludes 18% GST. International pricing is in USD.", custom: { title: "Custom pack", text: "Need a different scope? Choose a shared finance pod or a dedicated team, priced by the number of hours after the free consultation.", cta: { label: "Book a free call", path: "/health-check" } }, plans: [
+          { name: "Free consultation", price: "₹0", priceUsd: "$0", note: "No commitment", features: ["30-minute call with a finance expert", "Review of your current books and processes", "Recommendation on the right plan"], cta: { label: "Book a free call", path: "/health-check" } },
+          { name: "Bookkeeping", price: "₹7,999", priceUsd: "$249", period: "/month", note: "For clean, current books", features: ["Monthly bookkeeping", "Bank reconciliation", "Monthly P&L and Balance Sheet"], cta: { label: "Book a free call", path: "/health-check" } },
+          { name: "Bookkeeping + Compliance", price: "₹14,999", priceUsd: "$499", period: "/month", note: "For businesses that need to file", features: ["Everything in Bookkeeping", "GST and TDS filings (India) or sales tax filings (International)", "Compliance calendar and reminders"], cta: { label: "Book a free call", path: "/health-check" }, featured: true, badge: "Most Popular" },
+          { name: "Bookkeeping + Compliance + FP&A + CFO Advisory", price: "₹39,999", priceUsd: "$1,299", period: "/month", note: "For a full finance function", features: ["Everything in Bookkeeping and Compliance", "Budgeting and forecasting", "Monthly MIS and KPI dashboard", "Monthly CFO advisory call"], cta: { label: "Book a free call", path: "/health-check" } },
         ] },
         { type: "faq", items: [
-          { q: "How is the price decided?", a: "By monthly transaction volume or revenue band, and the services you choose. It's fixed for the year." },
-          { q: "What's the paid pilot?", a: "Your first month at the agreed price, with no commitment beyond it." },
+          { q: "What is included in the free consultation?", a: "A 30-minute call with a finance expert, a review of your current books and processes, and a recommendation for the right plan. No obligation." },
+          { q: "How does billing work?", a: "Plans are billed monthly. India pricing excludes 18% GST; international pricing is charged in USD. Your first month is a paid pilot." },
+          { q: "Can we start with a smaller scope?", a: "Yes. We can scope a custom pack with a shared finance pod or a dedicated team, priced by the number of hours after the free consultation." },
         ] },
       ],
     },
@@ -207,13 +208,13 @@ export const books: SiteContent = {
           { tag: "Quarterly", title: "Board pack", text: "Performance, cash, risks and decisions needed.", lines: ["Quarter revenue|₹3.7 Cr", "vs plan|+4%", "Cash runway|14 months", "Decisions|3"] },
           { tag: "Compliance", title: "Compliance tracker", text: "Every filing, due date and status for the month.", lines: ["GSTR-1|Ready", "GSTR-3B|Ready", "TDS|Paid", "PF / ESI|Paid"] },
         ] },
-        { type: "callout", title: "Get these for your business", text: "Start with a free books health-check.", cta: { label: "Get a free health-check", path: "/health-check" } },
+        { type: "callout", title: "Get these for your business", text: "Start with a free consultation.", cta: { label: "Book a free call", path: "/health-check" } },
       ],
     },
     {
       slug: "health-check",
-      meta: { title: "Free books health-check — Pinaka Books", description: "A free, confidential review of your books, compliance and monthly close." },
-      hero: { eyebrow: "Free health-check", titleA: "How healthy are your books?", titleB: "Find out for free.", intro: "We review your books and compliance, and send a written report on gaps, risks and what a clean monthly close would take." },
+      meta: { title: "Free consultation — Pinaka Books", description: "Book a free 30-minute consultation with a finance expert. Review your books, compliance and reporting, and get a recommendation." },
+      hero: { eyebrow: "Free consultation", titleA: "Talk to a finance expert.", titleB: "Start with a free call.", intro: "Thirty minutes on your books, compliance and reporting. We'll recommend the right plan — no obligation." },
       blocks: [healthForm],
     },
   ],

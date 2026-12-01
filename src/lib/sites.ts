@@ -171,7 +171,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     accent: "#1D4ED8",
     accentLight: "#5B7FE8",
     accentTint: "#E6EBF5",
-    description: "Clean books, clear numbers, CFO-level decisions — from bookkeeping to virtual CFO.",
+    description: "Bookkeeping, compliance, FP&A and CFO advisory — from clean monthly books to a full finance function.",
     nav: [
       { label: "Bookkeeping", path: "books:/bookkeeping" },
       { label: "FP&A", path: "books:/fpa" },
@@ -179,7 +179,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
       { label: "Pricing", path: "books:/pricing" },
       { label: "Industries", path: "books:/industries" },
     ],
-    primaryCta: { label: "Free health check", path: "books:/health-check" },
+    primaryCta: { label: "Book a free call", path: "books:/health-check" },
     secondaryCta: { label: "See sample reports", path: "books:/sample-reports" },
     announcement: { text: "See exactly what you get each month before you sign.", label: "View sample reports", site: "books", path: "/sample-reports" },
   },
