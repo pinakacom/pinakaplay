@@ -248,11 +248,11 @@ export function Faq({ items, title = "Questions, answered." }: { items: { q: str
 
 const TILE_BG = ["#C7FFFF", "#FFDEDF", "#E4F5C6"];
 
-export function Trust({ items }: { items: Feature[] }) {
+export function Trust({ items, title = "Safe, private, and", highlight = "built to be trusted." }: { items: Feature[]; title?: string; highlight?: string }) {
   return (
     <section className="section bg-sand">
       <div className="container-x">
-        <h2 className="h-section reveal text-night">Safe, private, and <span className="text-mute">built to be trusted.</span></h2>
+        <h2 className="h-section reveal text-night">{title} <span className="text-mute">{highlight}</span></h2>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {items.map((t, i) => (
             <div key={t.title} className="reveal rounded-2xl bg-shell p-6" style={{ transitionDelay: `${i * 80}ms` }}>

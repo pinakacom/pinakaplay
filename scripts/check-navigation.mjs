@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 const sections = {
   labs: ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"],
-  shop: ["features", "solutions", "pricing", "integrations", "early-access"],
+  shop: ["why-switch", "platform", "who-its-for", "compare", "pricing"],
   studio: ["ai-content", "performance", "samples", "pricing"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries"],
 };
@@ -17,7 +17,7 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes(`href="#${id}"`), `${site}: missing #${id} navigation`);
     assert.ok(html.includes(`data-nav-section="${id}"`), `${site}: missing #${id} scroll marker`);
   }
-  const unlisted = site === "labs" ? ["process", "trust", "questions"] : ["overview", "process", "proof", "trust", "questions"];
+  const unlisted = site === "labs" ? ["process", "trust", "questions"] : site === "shop" ? ["switching", "trust", "faq", "demo"] : ["overview", "process", "proof", "trust", "questions"];
   for (const id of unlisted) {
     assert.ok(html.includes(`id="${id}"`), `${site}: missing unlisted #${id} content`);
   }
@@ -25,7 +25,7 @@ for (const [site, menu] of Object.entries(sections)) {
   assert.ok(html.includes("<form"), `${site}: missing lead form`);
   assert.ok(html.includes('aria-label="Main"'), `${site}: missing header section menu`);
   assert.ok(!html.includes('aria-label="On this page"'), `${site}: floating section menu still present`);
-  assert.ok(html.includes('aria-label="City and work photography"'), `${site}: missing two-photo interlude`);
+  if (site !== "shop") assert.ok(html.includes('aria-label="City and work photography"'), `${site}: missing two-photo interlude`);
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 1, `${site}: retired detail URLs in sitemap`);
 }
 
@@ -43,6 +43,16 @@ for (const vendor of ["Odoo", "NetSuite", "SAP Business One", "Zoho", "Dynamics"
   assert.ok(!labsHtml.includes(vendor), `labs: ERP vendor name still present: ${vendor}`);
 }
 assert.ok(!labsHtml.includes("Industries and what matters to them"), "labs: ERP industry table still present");
+
+const shopHtml = readFileSync("out/shop/index.html", "utf8");
+for (const text of ["Your store, apps, landing pages and operations.", "On global platforms, every prepaid order costs you twice.", "₹1,799", "₹4,999", "₹14,999", "Book a free 30-min demo", "Questions merchants ask us", "Book my demo", "0% platform fee"]) {
+  assert.ok(shopHtml.includes(text), `shop: missing page content: ${text}`);
+}
+for (const id of ["features", "solutions", "solutions-d2c", "solutions-retail", "solutions-food-and-beverage", "integrations", "early-access", "demo"]) {
+  assert.ok(shopHtml.includes(`id="${id}"`), `shop: missing legacy anchor #${id}`);
+}
+const shopNavOrder = ["why-switch", "platform", "who-its-for", "compare", "pricing"].map((id) => shopHtml.indexOf(`href="#${id}"`));
+assert.ok(shopNavOrder.every((at, i) => at > -1 && (i === 0 || at > shopNavOrder[i - 1])), "shop: header sections out of order");
 
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");
