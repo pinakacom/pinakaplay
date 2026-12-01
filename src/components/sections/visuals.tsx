@@ -25,7 +25,7 @@ export function Photo({ k, className = "", sizes = "(min-width: 1024px) 50vw, 10
 export function FloatChip({ chip, className = "", delay = 0, accent }: { chip: Chip; className?: string; delay?: number; accent?: string }) {
   return (
     <div
-      className={`pointer-events-none flex animate-float items-center gap-3 rounded-xl border border-line bg-white/95 px-3.5 py-2.5 shadow-[0_8px_24px_-12px_rgba(10,21,84,0.35)] backdrop-blur ${className}`}
+      className={`pointer-events-none flex animate-float items-center gap-3 rounded-xl border border-line bg-white/95 px-3.5 py-2.5 shadow-[0_8px_24px_-12px_rgba(3,56,85,0.35)] backdrop-blur ${className}`}
       style={{ animationDelay: `${delay}s` }}
       aria-hidden="true"
     >
@@ -42,12 +42,12 @@ export function FloatChip({ chip, className = "", delay = 0, accent }: { chip: C
 
 /** Hero visual: lifestyle photo with the animated product object and floating chips over it. */
 export function HeroCollage({ image, chips, site, children }: { image: ImgKey; chips: Chip[]; site: SiteKey; children?: ReactNode }) {
-  const accent = site === "group" ? "var(--color-blue)" : SITES[site].accent;
+  const accent = site === "group" ? "var(--color-ocean)" : SITES[site].accent;
   return (
     <div className="relative">
       <div className="relative ml-auto aspect-[4/5] w-full overflow-hidden rounded-[28px] sm:aspect-[5/4] lg:aspect-[4/5] lg:w-[82%]">
         <Photo k={image} eager sizes="(min-width: 1024px) 40vw, 100vw" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(10,21,84,0.35))]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(3,56,85,0.35))]" />
       </div>
       {chips[0] && <FloatChip chip={chips[0]} accent={accent} className="absolute right-3 top-5 sm:right-[-12px]" />}
       {chips[1] && <FloatChip chip={chips[1]} delay={1.2} className="absolute left-3 top-[38%] hidden sm:flex lg:left-[4%]" />}
@@ -64,7 +64,7 @@ export function BusinessBento({ data }: { data: NonNullable<SiteExtras["showcase
       <div className="container-x">
         <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-[640px]">
-            <p className="eyebrow text-blue">{data.eyebrow}</p>
+            <p className="eyebrow text-ocean">{data.eyebrow}</p>
             <h2 className="h-section mt-3 text-night">{data.title}</h2>
             <p className="mt-4 text-slate">{data.intro}</p>
           </div>
@@ -84,7 +84,7 @@ export function BusinessBento({ data }: { data: NonNullable<SiteExtras["showcase
                 <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
                   <Photo k={it.img} sizes="(min-width: 768px) 50vw, 100vw" />
                 </div>
-                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(10,21,84,0.05)_20%,rgba(10,21,84,0.92)_78%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(3,56,85,0.05)_20%,rgba(3,56,85,0.92)_78%)]" />
                 <div className="relative mt-auto p-7">
                   <span className="inline-flex size-10 items-center justify-center rounded-xl text-white" style={{ background: accent }}>
                     <Icon name={it.icon} className="size-5" />
@@ -105,7 +105,7 @@ export function BusinessBento({ data }: { data: NonNullable<SiteExtras["showcase
 
 /** Animated pipeline: nodes joined by tracks with moving dots. */
 export function FlowDiagram({ data, site }: { data: SiteExtras["flow"]; site: SiteKey }) {
-  const accent = site === "group" ? "var(--color-blue)" : SITES[site].accent;
+  const accent = site === "group" ? "var(--color-ocean)" : SITES[site].accent;
   return (
     <section className="section bg-sand">
       <div className="container-x">
@@ -122,7 +122,7 @@ export function FlowDiagram({ data, site }: { data: SiteExtras["flow"]; site: Si
                   <span className="flow-dot" style={{ background: accent, animationDelay: `${i * 0.6}s` }} />
                 </span>
               )}
-              <div className="relative z-10 flex size-[56px] shrink-0 items-center justify-center rounded-2xl border border-line bg-white text-night shadow-[0_6px_20px_-12px_rgba(10,21,84,0.4)] md:size-[88px] md:rounded-3xl">
+              <div className="relative z-10 flex size-[56px] shrink-0 items-center justify-center rounded-2xl border border-line bg-white text-night shadow-[0_6px_20px_-12px_rgba(3,56,85,0.4)] md:size-[88px] md:rounded-3xl">
                 <Icon name={n.icon} className="size-6 md:size-8" />
                 <span className="absolute -right-1.5 -top-1.5 inline-flex size-6 items-center justify-center rounded-full font-sans text-[11px] font-semibold text-white" style={{ background: accent }}>{i + 1}</span>
               </div>
@@ -176,7 +176,7 @@ export function IndustriesGrid({ data, site }: { data: SiteExtras["industries"];
 /** Image + text split with a floating object, Shopify-style supporting graphic. */
 export function Spotlight({ data, site, flip = false, tone = "sand" }: { data: SpotlightData; site: SiteKey; flip?: boolean; tone?: "sand" | "paper" | "night" }) {
   const dark = tone === "night";
-  const accent = site === "group" ? "var(--color-blue)" : SITES[site].accent;
+  const accent = site === "group" ? "var(--color-ocean)" : SITES[site].accent;
   return (
     <section className={`section ${dark ? "bg-night" : tone === "paper" ? "bg-paper" : "bg-sand"}`}>
       <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">

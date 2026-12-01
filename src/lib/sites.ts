@@ -62,8 +62,8 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     key: "group",
     name: "Pinaka Play",
     short: "Play",
-    accent: "#0019FF",
-    accentTint: "#EEF0FF",
+    accent: "#007ABD",
+    accentTint: "#E8FFFF",
     description: "Build. Sell. Grow. Run. One partner for your tech, commerce, marketing and finance.",
     nav: [
       { label: "Labs", path: "labs:/" },
