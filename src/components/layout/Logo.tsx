@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { href, SITES, type SiteKey } from "@/lib/sites";
+import { href, SITES, PARENT, type SiteKey } from "@/lib/sites";
 import { asset } from "@/lib/sites";
 import { SiteLink } from "../SiteLink";
 
@@ -18,7 +18,7 @@ export function Logo({ site, invert = false }: { site: SiteKey; invert?: boolean
           )}
         </span>
         {!isGroup && (
-          <span className={`mt-1 text-[10px] font-medium tracking-wide ${invert ? "text-haze" : "text-mute"}`}>by Pinaka Play</span>
+          <span className={`mt-1 text-[10px] font-medium tracking-wide ${invert ? "text-haze" : "text-mute"}`}>by {PARENT.legalName}</span>
         )}
       </span>
     </SiteLink>

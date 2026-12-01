@@ -1,0 +1,15 @@
+source,target,status,note
+https://www.pinakaplay.cloud/*,https://pinakaplay.cloud/$1,301,www to apex
+https://pinakaplay.cloud/labs,https://labs.pinakaplay.cloud/,301,apex path (guard: x-pinaka-origin)
+https://pinakaplay.cloud/labs/*,https://labs.pinakaplay.cloud/$1,301,apex path (guard: x-pinaka-origin)
+https://pinakaplay.cloud/shop,https://shop.pinakaplay.cloud/,301,apex path (guard: x-pinaka-origin)
+https://pinakaplay.cloud/shop/*,https://shop.pinakaplay.cloud/$1,301,apex path (guard: x-pinaka-origin)
+https://pinakaplay.cloud/studio,https://studio.pinakaplay.cloud/,301,apex path (guard: x-pinaka-origin)
+https://pinakaplay.cloud/studio/*,https://studio.pinakaplay.cloud/$1,301,apex path (guard: x-pinaka-origin)
+https://pinakaplay.cloud/books,https://books.pinakaplay.cloud/,301,apex path (guard: x-pinaka-origin)
+https://pinakaplay.cloud/books/*,https://books.pinakaplay.cloud/$1,301,apex path (guard: x-pinaka-origin)
+https://gcc.pinakaplay.cloud/*,https://labs.pinakaplay.cloud/launchpad/,301,short address
+https://tech.pinakaplay.cloud/*,https://labs.pinakaplay.cloud/,301,short address
+https://commerce.pinakaplay.cloud/*,https://shop.pinakaplay.cloud/,301,short address
+https://marketing.pinakaplay.cloud/*,https://studio.pinakaplay.cloud/,301,short address
+https://cfo.pinakaplay.cloud/*,https://books.pinakaplay.cloud/virtual-cfo/,301,short address

@@ -36,13 +36,20 @@ jobs:
 
       - run: npm ci
 
-      # base_path is "/pinakaplay" on pinakacom.github.io, or "" once a custom domain is set in Settings → Pages.
+      # public/CNAME pins the custom domain, which makes base_path "". Without a custom domain the
+      # site is served from /pinakaplay and this becomes "/pinakaplay".
       - run: npm run build:static
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          NEXT_PUBLIC_BASE_DOMAIN: pinakaplay.cloud
+          # The four business sites are served on their own subdomains by the Cloudflare Worker
+          # in cloudflare/worker. Requires that Worker and the proxied DNS records to exist first:
+          # with this true and no Worker, every internal link points at a host that does not answer.
+          NEXT_PUBLIC_SUBDOMAINS: "true"
           NEXT_PUBLIC_CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
           NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
           NEXT_PUBLIC_LEGAL_NAME: ${{ vars.LEGAL_NAME }}
+          NEXT_PUBLIC_REGISTERED_ADDRESS: ${{ vars.REGISTERED_ADDRESS }}
           NEXT_TELEMETRY_DISABLED: 1
 
       - uses: actions/upload-pages-artifact@v3

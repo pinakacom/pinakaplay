@@ -1,0 +1,2 @@
+GitHub Pages runs Jekyll by default, which ignores directories starting with an underscore.
+The Next.js static build puts everything in /_next, so this file disables that processing.

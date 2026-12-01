@@ -1,8 +1,17 @@
 /**
- * Open-source photos from Pexels (free to use under the Pexels licence, no attribution required).
- * Served from the Pexels CDN. Each entry is a Pexels photo ID; the photo page is https://www.pexels.com/photo/<id>/
+ * Photography from Pexels (free to use under the Pexels licence, no attribution required).
+ *
+ * Files live in `public/media/pexels/` as WebP at 600 / 1200 / 1800 px, so the page never depends on
+ * a third-party CDN at runtime. `credits.json` beside them records the photographer and Pexels page
+ * for every file; `npm run media:fetch` regenerates them.
  */
+import { asset } from "@/lib/sites";
+
 export type Photo = { id: number; alt: string };
+
+/** Widths that exist on disk. Adding one here means re-running `npm run media:fetch`. */
+export const WIDTHS = [600, 1200, 1800] as const;
+export type Width = (typeof WIDTHS)[number];
 
 export const IMG = {
   teamStanding: { id: 7581127, alt: "A business team talking in a bright modern office" },
@@ -35,7 +44,9 @@ export const IMG = {
 
 export type ImgKey = keyof typeof IMG;
 
-export function px(key: ImgKey, w = 1200) {
-  const { id } = IMG[key];
-  return `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`;
+/** teamStanding -> team-standing, matching the file names in public/media/pexels. */
+const slug = (key: string) => key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+
+export function px(key: ImgKey, w: Width = 1200) {
+  return asset(`/media/pexels/${slug(key)}-${w}.webp`);
 }

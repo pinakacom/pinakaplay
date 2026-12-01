@@ -1,0 +1,11 @@
+name = "pinaka-subdomains"
+main = "index.js"
+compatibility_date = "2026-11-01"
+
+# One Worker, four routes. The apex stays on GitHub Pages.
+routes = [
+  { pattern = "labs.pinakaplay.cloud/*", zone_name = "pinakaplay.cloud" },
+  { pattern = "shop.pinakaplay.cloud/*", zone_name = "pinakaplay.cloud" },
+  { pattern = "studio.pinakaplay.cloud/*", zone_name = "pinakaplay.cloud" },
+  { pattern = "books.pinakaplay.cloud/*", zone_name = "pinakaplay.cloud" },
+]
