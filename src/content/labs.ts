@@ -105,17 +105,17 @@ export const labs: SiteContent = {
     {
       slug: "ai-infrastructure",
       meta: { title: "AI Infrastructure — Pinaka Labs", description: "LLM deployment, RAG and data pipelines, MLOps, cloud and GPU setup, AI security and governance." },
-      hero: { eyebrow: "AI Infrastructure", titleA: "Take AI from pilot", titleB: "to production.", intro: "We build the data, model and cloud foundations that let AI work reliably for real users — secure, observable and affordable.", primary: { label: "Book an AI infra assessment", path: "/contact" }, secondary: { label: "See the 8-week playbook", path: "/playbooks" } },
+      hero: { eyebrow: "AI Infrastructure", titleA: "Take AI from pilot", titleB: "to production.", intro: "Data, models and cloud, built to run in production.", primary: { label: "Book an AI infra assessment", path: "/contact" }, secondary: { label: "See the 8-week playbook", path: "/playbooks" } },
       blocks: [
         { type: "features", title: "What we build", cols: 4, items: [
-          { icon: "zap", title: "Autonomous AI agents", text: "Agents that reason, decide and act across your systems — with governed actions and approvals." },
-          { icon: "line-chart", title: "Data and intelligence", text: "Connect your data sources into insights, forecasts and recommendations." },
-          { icon: "sparkles", title: "LLM and GenAI deployment", text: "Choose, host and integrate models — hosted APIs or open models in your cloud." },
-          { icon: "database", title: "RAG and data pipelines", text: "Connect AI to your documents and systems with retrieval that stays accurate." },
-          { icon: "workflow", title: "MLOps", text: "Versioning, evaluation, deployment and monitoring for every model." },
-          { icon: "cloud", title: "GPU and cloud setup", text: "Right-sized infrastructure on AWS, Azure or GCP, with cost controls." },
-          { icon: "shield", title: "Security and governance", text: "Access control, audit logs, data residency and usage policies." },
-          { icon: "gauge", title: "Evaluation and guardrails", text: "Automated tests and safety checks before anything reaches users." },
+          { icon: "zap", title: "Autonomous AI agents", text: "Agents that act across your systems, with approvals." },
+          { icon: "line-chart", title: "Data and intelligence", text: "Your data, turned into forecasts and recommendations." },
+          { icon: "sparkles", title: "LLM and GenAI deployment", text: "Hosted or open models, running in your cloud." },
+          { icon: "database", title: "RAG and data pipelines", text: "Accurate retrieval from your documents and systems." },
+          { icon: "workflow", title: "MLOps", text: "Version, evaluate, deploy and monitor every model." },
+          { icon: "cloud", title: "GPU and cloud setup", text: "Right-sized cloud and GPU, with cost controls." },
+          { icon: "shield", title: "Security and governance", text: "Access, audit logs, residency and usage policies." },
+          { icon: "gauge", title: "Evaluation and guardrails", text: "Automated tests and safety checks before launch." },
         ] },
         { type: "pillars", title: "Assess → Design → Deploy → Operate", intro: "The same four steps for every AI system we build.", items: [
           { icon: "search", title: "Assess", text: "Use cases, data readiness, risks and cost." },
@@ -135,29 +135,29 @@ export const labs: SiteContent = {
     {
       slug: "erp",
       meta: { title: "AI-Native ERP Data Platform — Pinaka Labs", description: "ERP selection, implementation, data migration, integrations and AI add-ons on open-source or enterprise platforms — scalable to your processes and budget." },
-      hero: { eyebrow: "AI-Native ERP Data Platform", titleA: "AI-Native ERP Data Platform.", titleB: "Open-source. Scalable.", intro: "We select, implement and support an ERP data platform around your processes — with AI built in, not bolted on.", primary: { label: "Get an ERP fit check", path: "/contact" }, secondary: { label: "See the F&B rollout playbook", path: "/playbooks" } },
+      hero: { eyebrow: "AI-Native ERP Data Platform", titleA: "AI-Native ERP Data Platform.", titleB: "Open-source. Scalable.", intro: "ERP selection and rollout around your processes, with AI built in.", primary: { label: "Get an ERP fit check", path: "/contact" }, secondary: { label: "See the F&B rollout playbook", path: "/playbooks" } },
       blocks: [
-        { type: "features", eyebrow: "Platform choices", title: "Open-source or enterprise.", intro: "We compare the realistic options for your processes, budget and growth — then implement the one that fits. No lock-in.", cols: 4, items: [
+        { type: "features", eyebrow: "Platform choices", title: "Open-source or enterprise.", intro: "We compare the realistic options, then implement the one that fits.", cols: 4, items: [
           { icon: "boxes", title: "Open-source core", text: "Own the licence, data and code." },
           { icon: "building", title: "Enterprise suite", text: "For complex, multi-entity operations." },
           { icon: "cloud", title: "Cloud or on-premise", text: "Run where your security requires." },
           { icon: "trending-up", title: "Scales with you", text: "From one company to a group." },
         ] },
-        { type: "features", title: "What we do", intro: "Six workstreams, one accountable team. Each starts with a fixed scope.", cols: 3, items: [
-          { icon: "compass", title: "Selection", text: "Compare options against your processes, budget and growth." },
-          { icon: "rocket", title: "Implementation", text: "Phased rollout with training and adoption tracking." },
-          { icon: "arrow-right-left", title: "Data migration", text: "Clean, reconcile and move masters and history." },
-          { icon: "plug", title: "Integrations", text: "Store, POS, payments, shipping and Books, connected." },
-          { icon: "sparkles", title: "AI add-ons", text: "Forecasting, document capture and assistants on your ERP data." },
-          { icon: "wrench", title: "Support", text: "Fixes, changes and upgrades on a monthly retainer." },
+        { type: "features", title: "What we do", intro: "Six workstreams, one team, a fixed scope.", cols: 3, items: [
+          { icon: "compass", title: "Selection", text: "Compare options against your process and budget." },
+          { icon: "rocket", title: "Implementation", text: "Phased rollout, training and adoption." },
+          { icon: "arrow-right-left", title: "Data migration", text: "Clean, reconcile and move your masters." },
+          { icon: "plug", title: "Integrations", text: "Store, POS, payments, shipping and Books." },
+          { icon: "sparkles", title: "AI add-ons", text: "Forecasting, document capture and assistants." },
+          { icon: "wrench", title: "Support", text: "Fixes, changes and upgrades, monthly." },
         ] },
-        { type: "industries", title: "Industries we know", intro: "The same ERP patterns, applied to how your business actually runs.", items: [
-          { img: "packing", title: "D2C & e-commerce", text: "Marketplace orders, returns and multi-warehouse stock." },
-          { img: "grocery", title: "Retail & FMCG", text: "Store-wise stock, transfers, POS and GST billing." },
-          { img: "kitchen", title: "Food & beverage", text: "Central kitchen, recipe costing and outlet-wise P&L." },
-          { img: "factoryFloor", title: "Manufacturing", text: "BOMs, production planning and quality." },
-          { img: "warehouseBoxes", title: "Distribution", text: "Purchase, pricing tiers, credit control and routes." },
-          { img: "laptopWork", title: "Professional services", text: "Project costing, timesheets and billing." },
+        { type: "industries", title: "Industries we know", intro: "One ERP, shaped to how your business runs.", items: [
+          { icon: "package", title: "D2C & e-commerce", text: "Marketplace orders, returns and multi-warehouse stock." },
+          { icon: "store", title: "Retail & FMCG", text: "Store-wise stock, POS and GST billing." },
+          { icon: "utensils", title: "Food & beverage", text: "Central kitchen, recipes and outlet P&L." },
+          { icon: "boxes", title: "Manufacturing", text: "BOMs, production planning and quality." },
+          { icon: "truck", title: "Distribution", text: "Purchase, pricing tiers and credit control." },
+          { icon: "briefcase", title: "Professional services", text: "Project costing, timesheets and billing." },
         ] },
         { type: "faq", items: [
           { q: "We already have an ERP. Can you fix it?", a: "Yes. Many projects are rescues: we audit what's there, fix the biggest gaps and get the team using it." },
@@ -169,7 +169,7 @@ export const labs: SiteContent = {
     {
       slug: "product",
       meta: { title: "Product — Pinaka Labs", description: "Product strategy, UX/UI, MVP builds, AI features and scale-up engineering." },
-      hero: { eyebrow: "Product", titleA: "From idea", titleB: "to shipped product.", intro: "Strategy, design and engineering in one team — so the product you launch is the product your users need.", primary: { label: "Book a discovery sprint", path: "/contact" } },
+      hero: { eyebrow: "Product", titleA: "From idea", titleB: "to shipped product.", intro: "Strategy, design and engineering in one team.", primary: { label: "Book a discovery sprint", path: "/contact" } },
       blocks: [
         { type: "features", title: "Product services", cols: 3, items: [
           { icon: "compass", title: "Product strategy", text: "Who it's for, what job it does and what to build first." },
@@ -191,7 +191,7 @@ export const labs: SiteContent = {
     {
       slug: "launchpad",
       meta: { title: "Launchpad: AI Team & GCC Setup in India — Pinaka Labs", description: "Start with AI pods, grow into a nano GCC, then into your own GCC in India. Build, operate, transfer." },
-      hero: { eyebrow: "Pinaka Launchpad", titleA: "Your AI capability in India —", titleB: "pods, nano GCCs, GCCs.", intro: "We hire, set up and run your team, then transfer it to you when you're ready. One partner from your first AI engineer to your own Global Capability Centre.", primary: { label: "Find your starting point", path: "/contact" }, secondary: { label: "How the handover works", path: "/how-we-work" } },
+      hero: { eyebrow: "Pinaka Launchpad", titleA: "Your AI capability in India —", titleB: "pods, nano GCCs, GCCs.", intro: "We hire, run and transfer your India team — from one AI pod to a full GCC.", primary: { label: "Find your starting point", path: "/contact" }, secondary: { label: "How the handover works", path: "/how-we-work" } },
       blocks: [
         { type: "stages", title: "Pick your stage", intro: "Most companies start small and grow. You can move up a stage without re-hiring.", items: [
           { name: "AI Pods", size: "3–5 people", time: "A few weeks", message: "Test it", who: "For companies trying their first AI use cases.", includes: ["ML / LLM engineers", "Use-case audit", "First pilot in production"] },
@@ -230,7 +230,7 @@ export const labs: SiteContent = {
     {
       slug: "playbooks",
       meta: { title: "Playbooks — Pinaka Labs", description: "Sample plans showing how Pinaka Labs approaches AI, ERP, product and GCC projects." },
-      hero: { eyebrow: "Playbooks", titleA: "How we'd solve it.", titleB: "Step by step.", intro: "We're a new team, so instead of case studies we publish how we'd approach common problems. Every plan here is a sample." },
+      hero: { eyebrow: "Playbooks", titleA: "How we'd solve it.", titleB: "Step by step.", intro: "We publish how we'd solve common problems. Every plan is a sample." },
       blocks: [
         { type: "samples", title: "Sample plans", intro: "Real plans depend on your systems. Each sample shows the approach, timeline and team.", items: [
           { tag: "AI Infrastructure", title: "AI pilot → production", text: "8 weeks · 3 engineers · evaluation, guardrails, rollout.", lines: ["Data audit|Wk 1–2", "Retrieval pipeline|Wk 2–3", "Guardrails|Wk 3–5", "Rollout|Wk 8"] },

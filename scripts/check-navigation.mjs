@@ -41,8 +41,11 @@ assert.ok(!labsHtml.includes('id="overview"') && !labsHtml.includes('id="proof"'
 assert.ok(labsHtml.includes("AI-Native ERP Data Platform"), "labs: ERP platform label missing");
 assert.ok(labsHtml.includes("Custom quote"), "labs: custom engagement pricing missing");
 assert.ok(labsHtml.includes("Open-source core") && labsHtml.includes("Scales with you"), "labs: ERP platform choices missing");
-assert.ok(labsHtml.includes("Industries we know"), "labs: ERP industry photos missing");
-assert.ok(labsHtml.includes("media/pexels/packing-") && labsHtml.includes("media/pexels/kitchen-"), "labs: ERP industry images missing");
+assert.ok(labsHtml.includes("Industries we know"), "labs: ERP industry section missing");
+assert.ok(labsHtml.includes("One ERP, shaped to how your business runs."), "labs: ERP industry intro missing");
+for (const image of ["packing-", "grocery-", "kitchen-", "factory-floor-", "laptop-work-"]) {
+  assert.ok(!labsHtml.includes(`media/pexels/${image}`), `labs: human industry photo still present: ${image}`);
+}
 for (const vendor of ["Odoo", "NetSuite", "SAP Business One", "Zoho", "Dynamics"]) {
   assert.ok(!labsHtml.includes(vendor), `labs: ERP vendor name still present: ${vendor}`);
 }

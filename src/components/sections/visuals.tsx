@@ -140,11 +140,14 @@ export function FlowDiagram({ data, site }: { data: SiteExtras["flow"]; site: Si
   );
 }
 
-/** Industries as photo cards. */
+/** Industries as icon cards over a quiet, non-human photo texture. */
 export function IndustriesGrid({ data, site }: { data: SiteExtras["industries"]; site: SiteKey }) {
   return (
-    <section className="section bg-paper">
-      <div className="container-x">
+    <section className="section bg-paper relative overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] opacity-[0.08] [mask-image:radial-gradient(115%_100%_at_100%_50%,#000_25%,transparent_72%)] lg:block">
+        <Photo k="warehouseBoxes" sizes="50vw" />
+      </div>
+      <div className="container-x relative">
         <div className="reveal max-w-[680px]">
           <p className="eyebrow text-mute">{data.eyebrow}</p>
           <h2 className="h-section mt-3 text-night">{data.title}</h2>
@@ -152,21 +155,23 @@ export function IndustriesGrid({ data, site }: { data: SiteExtras["industries"];
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {data.items.map((it, i) => {
+            const accent = detailAccent(i);
             const body = (
               <>
-                <div className="aspect-[16/10] overflow-hidden rounded-2xl">
-                  <Photo k={it.img} className="transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-                </div>
-                <h3 className="mt-5 flex items-center gap-2 text-[19px] leading-7 text-night">
+                <span className="inline-flex size-14 items-center justify-center rounded-2xl" style={{ background: accent.bg, color: accent.ink }}>
+                  <Icon name={it.icon ?? "sparkles"} className="size-7" />
+                </span>
+                <h3 className="mt-5 flex items-center gap-2 text-[20px] leading-7 text-night">
                   {it.title} {it.path && <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />}
                 </h3>
-                <p className="mt-1.5 text-[15px] text-slate">{it.text}</p>
+                <p className="mt-1.5 text-[14px] text-slate">{it.text}</p>
               </>
             );
+            const cls = "reveal group block rounded-2xl border border-line bg-white p-6 transition-colors hover:border-night";
             return it.path ? (
-              <SiteLink key={it.title} href={resolve(it.path, site)} className="reveal group block" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>{body}</SiteLink>
+              <SiteLink key={it.title} href={resolve(it.path, site)} className={cls} style={{ transitionDelay: `${(i % 3) * 90}ms` }}>{body}</SiteLink>
             ) : (
-              <div key={it.title} className="reveal group" style={{ transitionDelay: `${(i % 3) * 90}ms` }}>{body}</div>
+              <div key={it.title} className={cls} style={{ transitionDelay: `${(i % 3) * 90}ms` }}>{body}</div>
             );
           })}
         </div>

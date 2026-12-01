@@ -24,7 +24,7 @@ function ServiceCard({ service, wide = false }: { service: (typeof S.services)[n
   return (
     <article id={cardId} data-nav-section={service.id === "performance" || service.id === "engagement" ? service.id : undefined} className={`rounded-2xl border border-line bg-white p-6 ${wide ? "md:col-span-2" : ""}`}>
       <div className="flex items-start justify-between gap-4">
-        <span className="inline-flex size-10 items-center justify-center rounded-xl bg-ice text-night"><Icon name={service.icon} className="size-5" /></span>
+        <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name={service.icon} className="size-6" /></span>
         <span className="font-mono text-[12px] font-bold text-ocean">{service.number}</span>
       </div>
       <h3 className="mt-5 text-[22px] leading-7 text-night">{service.title}</h3>
@@ -68,8 +68,8 @@ function StudioHomeContent() {
           <p className="text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-mute">One team across every channel</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
             {S.channels.map((c) => (
-              <span key={c.label} title={c.label} aria-label={c.label} className="group relative flex size-10 items-center justify-center rounded-xl bg-frame text-night transition-colors hover:bg-night hover:text-white">
-                <Icon name={c.icon} className="size-4" />
+              <span key={c.label} title={c.label} aria-label={c.label} className="group relative flex size-11 items-center justify-center rounded-xl bg-frame text-night transition-colors hover:bg-night hover:text-white">
+                <Icon name={c.icon} className="size-5" />
                 <span className="pointer-events-none absolute -top-8 z-10 whitespace-nowrap rounded bg-night px-2 py-1 text-[10px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">{c.label}</span>
               </span>
             ))}
@@ -80,7 +80,7 @@ function StudioHomeContent() {
       <section id="ai-content" data-nav-section="ai-content" className="section scroll-mt-20 bg-paper">
         <span id="samples" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container-x">
-          <Head eyebrow="What we do" title="One team to attract, convert and keep your customers." intro="Most brands juggle a photographer, designer, social agency, ads freelancer and CRM. Studio brings it under one AI-native team, reporting against one number: your sales." />
+          <Head eyebrow="What we do" title="One team to attract, convert and keep your customers." intro="Content, social, ads and CRM in one AI-native team — reported against one number: your sales." />
           <div className="mt-10 rounded-3xl border border-line bg-white p-5 md:p-7">
             <div className="mx-auto max-w-[360px] rounded-2xl bg-night p-4 text-center text-white">
               <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-ice">Content Studio</p>
@@ -145,7 +145,7 @@ function StudioHomeContent() {
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
             {S.audiences.map((a) => (
               <article key={a.title} className="rounded-2xl border border-line bg-white p-5">
-                <span className="inline-flex size-10 items-center justify-center rounded-xl bg-ice text-night"><Icon name={a.icon} className="size-5" /></span>
+                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name={a.icon} className="size-6" /></span>
                 <h3 className="mt-4 text-[18px] text-night">{a.title}</h3>
                 <p className="mt-2 text-[13px] text-slate">{a.text}</p>
               </article>
@@ -157,7 +157,7 @@ function StudioHomeContent() {
       <section id="packs" data-nav-section="packs" className="section scroll-mt-20 bg-paper">
         <span id="pricing" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container-x">
-          <Head eyebrow="Packs" title="Start with what you need. Grow into the rest." intro="Each pack builds on the one before it. Unused creatives never expire, and you can top up any time." center />
+          <Head eyebrow="Packs" title="Start with what you need. Grow into the rest." intro="Each pack builds on the last. Unused creatives never expire." center />
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
             {S.packs.map((p) => (
               <article key={p.name} className={`flex flex-col rounded-2xl p-6 ${p.featured ? "bg-night text-white" : "border border-line bg-white"}`}>
@@ -201,11 +201,11 @@ function StudioHomeContent() {
 
       <section className="section bg-sand">
         <div className="container-x">
-          <Head eyebrow="The Pinaka ecosystem" title="Marketing that knows what actually sold." intro="Studio plugs into the rest of Pinaka Play, so campaigns are measured on real revenue." />
+          <Head eyebrow="The Pinaka ecosystem" title="Marketing that knows what actually sold." intro="Studio reads real sales from the rest of Pinaka Play." />
           <div className="mt-10 grid gap-4 md:grid-cols-3">
             {S.ecosystem.map((e) => (
               <div key={e.title} className="rounded-2xl border border-line bg-white p-5">
-                <span className="inline-flex size-9 items-center justify-center rounded-lg bg-ice text-night"><Icon name={e.icon} className="size-4" /></span>
+                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name={e.icon} className="size-6" /></span>
                 <h3 className="mt-4 text-[18px] text-night">{e.title}</h3>
                 <p className="mt-1.5 text-[13px] text-slate">{e.text}</p>
               </div>
@@ -220,7 +220,7 @@ function StudioHomeContent() {
           <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {S.trust.map((t) => (
               <div key={t.title} className="rounded-2xl bg-sand p-5">
-                <span className="inline-flex size-9 items-center justify-center rounded-lg bg-white text-night"><Icon name={t.icon} className="size-4" /></span>
+                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-white text-night"><Icon name={t.icon} className="size-6" /></span>
                 <h3 className="mt-4 text-[16px] text-night">{t.title}</h3>
                 <p className="mt-1.5 text-[13px] text-slate">{t.text}</p>
               </div>

@@ -27,8 +27,8 @@ export function Icon({ name, className = "size-[18px]", strokeWidth = 1.75 }: { 
 
 export function IconTile({ name, bg = "var(--color-ice)", color = "var(--color-night)" }: { name: string; bg?: string; color?: string }) {
   return (
-    <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-md" style={{ background: bg, color }}>
-      <Icon name={name} className="size-[17px]" />
+    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg" style={{ background: bg, color }}>
+      <Icon name={name} className="size-[22px]" />
     </span>
   );
 }

@@ -22,7 +22,7 @@ export const STUDIO_PAGE = {
     eyebrow: "AI-native marketing studio",
     titleA: "Content that stops the scroll.",
     titleB: "Campaigns that pay back.",
-    intro: "Your content studio, social media team and performance marketers in one: AI-powered, human-reviewed, and measured against your actual sales.",
+    intro: "Content, social and performance in one AI-native team, measured on sales.",
     primary: { label: "Get a free growth audit", path: CALENDLY_URL },
     secondary: { label: "Get 3–5 free creatives", path: "/audit" },
     proof: ["AI speed, human taste", "Measured on revenue, not likes", "Packs with no expiry"],

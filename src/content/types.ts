@@ -42,7 +42,7 @@ export type HomeContent = {
 
 export type Block =
   | { type: "features"; eyebrow?: string; title: string; intro?: string; items: Feature[]; cols?: 2 | 3 | 4; tone?: "paper" | "sand" }
-  | { type: "industries"; title: string; intro?: string; items: { img: import("./images").ImgKey; title: string; text: string }[] }
+  | { type: "industries"; title: string; intro?: string; items: { icon: string; title: string; text: string }[] }
   | { type: "pillars"; title: string; intro?: string; items: Feature[] }
   | { type: "steps"; titleA: string; highlight: string; intro?: string; items: { title: string; text: string }[] }
   | { type: "chevrons"; title: string; intro?: string; items: { title: string; text: string }[] }
@@ -95,7 +95,7 @@ export type SiteExtras = {
   heroImage: import("./images").ImgKey;
   heroChips: Chip[];
   flow: { eyebrow: string; title: string; intro: string; nodes: { icon: string; label: string; sub: string }[] };
-  industries: { eyebrow: string; title: string; intro: string; items: { img: import("./images").ImgKey; title: string; text: string; path?: string }[] };
+  industries: { eyebrow: string; title: string; intro: string; items: { icon?: string; img?: import("./images").ImgKey; title: string; text: string; path?: string }[] };
   spotlights: Spotlight[];
   pageImages: import("./images").ImgKey[];
   showcase?: { eyebrow: string; title: string; intro: string; items: { site: SiteKey; img: import("./images").ImgKey; title: string; text: string; path: string; icon: string }[] };

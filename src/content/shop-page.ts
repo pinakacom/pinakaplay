@@ -21,7 +21,7 @@ export const SHOP_PAGE = {
     eyebrow: "Pinaka Shop",
     titleA: "Your store, apps, landing pages and operations.",
     titleB: "One platform.",
-    intro: "Launch your website and mobile apps, spin up campaign pages, and run every order, stock count and payment from one AI-native console, already connected to the tools India sells on.",
+    intro: "Website, apps, orders, stock and payments in one console.",
     primary: { label: "Book a free 30-min demo", path: CALENDLY_URL },
     secondary: { label: "See pricing", path: "/pricing" },
     proof: ["Plans from ₹1,799/month", "0% platform fee on sales", "Free migration", "Works offline at the counter"],
@@ -29,7 +29,7 @@ export const SHOP_PAGE = {
   why: {
     eyebrow: "Why switch",
     title: "On global platforms, every prepaid order costs you twice.",
-    intro: "Many global commerce platforms do not offer their own payment processing in India. They charge an extra fee of up to 2% on top of your gateway fee for every prepaid online order. Add paid apps for GST invoices, COD checks, WhatsApp and POS, and the bill keeps growing.",
+    intro: "Global platforms charge extra on prepaid orders, apps and POS. Pinaka bundles them into one bill.",
     global: [
       { label: "Gateway fee", width: 68, value: "Gateway" },
       { label: "Platform fee (≤2%)", width: 36, value: "≤2%" },
@@ -48,7 +48,7 @@ export const SHOP_PAGE = {
   platform: {
     eyebrow: "The platform",
     title: "Everything you need to sell, all in one place.",
-    intro: "Stop stitching together a website builder, an app developer, a landing page tool, a POS and a dozen plugins. Pinaka Shop gives you all of it, connected from day one.",
+    intro: "Website, apps, landing pages, POS and plugins in one connected platform.",
     customers: ["Storefront website", "Android + iOS apps", "Landing pages"],
     console: ["Orders", "Inventory", "POS", "Payments", "Customers", "Reports", "AI suggestions"],
     integrations: ["UPI", "Razorpay", "Shiprocket", "Delhivery", "Amazon", "Flipkart", "Swiggy", "Zomato", "WhatsApp", "Meta", "Google", "Tally", "Zoho", "Pinaka Books"],

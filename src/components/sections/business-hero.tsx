@@ -1,7 +1,5 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import { SITES, type SiteKey } from "@/lib/sites";
-import { asset } from "@/lib/sites";
 import { detailAccent } from "@/lib/detail-accents";
 import { Icon } from "../Icon";
 import { LeadInline } from "../forms/LeadInline";
@@ -50,7 +48,7 @@ const HERO: Record<Site, Hero> = {
     eyebrowIcon: "cpu",
     titleA: "Put AI to work.",
     titleB: "Products, teams and open-source ERP.",
-    sub: "AI infrastructure, product engineering and Launchpad — plus an AI-native ERP data platform, built to scale.",
+    sub: "AI infrastructure, products and ERP.",
     cta: "Talk to an engineer",
     chips: [
       { icon: "cpu", label: "AI agents" },
@@ -243,37 +241,56 @@ function Mockup({ title, main, light, rail, children, className = "" }: { title:
 
 function LabsObject({ main, light }: { main: string; light: string }) {
   return (
-    <div className="relative rounded-[28px] p-4 shadow-[0_30px_70px_-30px_rgba(3,56,85,0.35)] sm:p-6" style={{ background: `linear-gradient(135deg, ${main}, ${light})` }}>
-      <div role="img" aria-label="Illustration: data flows into Pinaka Labs AI infrastructure and out to ERP, products and an AI team" className="rounded-[20px] bg-white p-4 sm:p-6">
-        <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-night">
-          <span>Build with Pinaka Labs</span><span className="rounded-md bg-ice px-2 py-1 text-[10px]">Illustrative</span>
+    <div role="img" aria-label="Illustration: a Pinaka Labs console running an agent that pulls invoices, matches orders and flags exceptions, with an AI pod live">
+      <Mockup title="Labs · agent run" main={main} light={light} rail={["layout", "cpu", "database", "rocket", "sparkles"]}>
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[12px] font-bold" style={{ color: NAVY }}>Agent run</p>
+          <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[9.5px] font-bold" style={{ background: "#DCFCE7", color: GREEN }}>
+            <span className="size-1.5 rounded-full" style={{ background: GREEN }} /> Running
+          </span>
         </div>
-        <div className="mt-5 flex items-center justify-between gap-2">
-          <div className="flex min-w-0 flex-1 flex-col items-center gap-2 rounded-xl bg-[#f2f7fa] px-2 py-4 text-center text-[11px] font-semibold text-night">
-            <Icon name="database" className="size-7 text-ocean" />Your data
+        <div className="mt-2 grid grid-cols-3 gap-2">
+          <Kpi icon="file" label="Invoices" value="[n]" main={main} light={light} />
+          <Kpi icon="check" label="Matched" value="[n]" main={main} light={light} />
+          <Kpi icon="shield" label="Exceptions" value="[n]" main={main} light={light} />
+        </div>
+        <div className="mt-3 rounded-xl p-3" style={{ border: "1px solid #EEF0F3" }}>
+          <ul className="space-y-1.5">
+            {["Pulled invoices", "Matched orders", "Flagged exceptions"].map((t) => (
+              <li key={t} className="flex items-center gap-2 text-[12px]" style={{ color: BODY }}>
+                <span className="flex size-4 items-center justify-center rounded-full text-white" style={{ background: main }}>
+                  <Icon name="check" className="size-2.5" strokeWidth={3} />
+                </span>
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-2.5 h-1.5 overflow-hidden rounded-full" style={{ background: "#EEF2F6" }}>
+            <div className="h-full w-2/3 rounded-full" style={{ background: `linear-gradient(90deg, ${main}, ${light})` }} />
           </div>
-          <Icon name="arrow-right" className="size-5 shrink-0 text-ocean" />
-          <div className="flex min-w-0 flex-1 flex-col items-center gap-2 rounded-xl bg-night px-2 py-3 text-center text-[11px] font-semibold text-white">
-            <Image src={asset("/brand/labs-tile-ocean.webp")} alt="" width={64} height={64} className="aspect-square h-auto w-full max-w-16" />
-            AI + ERP
-          </div>
-          <Icon name="arrow-right" className="size-5 shrink-0 text-ocean" />
-          <div className="flex min-w-0 flex-1 flex-col items-center gap-2 rounded-xl bg-ice px-2 py-3 text-center text-[11px] font-semibold text-night">
-            <Image src={asset("/brand/labs-tile-ice.webp")} alt="" width={64} height={64} className="aspect-square h-auto w-full max-w-16" />
-            Your product
+          <div className="mt-1 flex justify-between text-[9px] font-semibold" style={{ color: MUTED }}>
+            <span>Running</span><span>[n] items</span>
           </div>
         </div>
-        <div className="mt-5 grid grid-cols-3 gap-2">
-          {[
-            { icon: "cpu", label: "AI agents" }, { icon: "code", label: "Engineering" },
-            { icon: "rocket", label: "Launchpad" },
-          ].map((item, i) => (
-            <span key={item.label} className="flex min-w-0 flex-col items-center gap-2 rounded-xl p-2 text-center text-[10px] font-semibold text-night sm:flex-row sm:text-[11px]" style={{ background: detailAccent(i).bg }}>
-              <span style={{ color: detailAccent(i).ink }}><Icon name={item.icon} className="size-4" /></span>{item.label}
-            </span>
-          ))}
+        <div className="mt-3 flex items-center gap-2 rounded-lg px-3 py-2" style={{ background: "#F6F9FC" }}>
+          <span style={{ color: MUTED }}><Icon name="message" className="size-3.5" /></span>
+          <span className="text-[11.5px]" style={{ color: BODY }}>Ask your ERP...</span>
+          <span className="ml-auto flex size-6 items-center justify-center rounded-md text-white" style={{ background: NAVY }}>
+            <Icon name="arrow-right" className="size-3.5" />
+          </span>
         </div>
-      </div>
+        <div className="mt-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1">
+            {["users", "code", "cpu", "sparkles"].map((ic) => (
+              <GradTile key={ic} icon={ic} size={22} radius={7} main={main} light={light} />
+            ))}
+            <span className="ml-1 text-[11px] font-bold" style={{ color: NAVY }}>AI pod</span>
+          </div>
+          <span className="flex items-center gap-1 text-[9.5px] font-bold" style={{ color: GREEN }}>
+            <span className="size-1.5 rounded-full" style={{ background: GREEN }} /> Pod live
+          </span>
+        </div>
+      </Mockup>
     </div>
   );
 }
