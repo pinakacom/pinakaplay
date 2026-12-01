@@ -15,6 +15,7 @@ export const asset = (p: string) => `${BASE_PATH}${p}`;
 const TRAILING = process.env.NEXT_PUBLIC_TRAILING_SLASH === "true";
 const slash = (u: string) => (TRAILING && !u.endsWith("/") && !u.includes("#") ? `${u}/` : u);
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pinakaplay.cloud";
+export const CALENDLY_URL = "https://calendly.com/rs-pinakaintelligence/30min";
 
 /** Retired business detail routes now live as sections on their respective home pages. */
 export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
@@ -142,9 +143,9 @@ export const SITES: Record<SiteKey, SiteMeta> = {
       { label: "Compare", path: "shop:/compare" },
       { label: "Pricing", path: "shop:/pricing" },
     ],
-    primaryCta: { label: "Book a demo", path: "shop:/demo" },
+    primaryCta: { label: "Book a demo", path: CALENDLY_URL },
     secondaryCta: { label: "See pricing", path: "shop:/pricing" },
-    announcement: { text: "Plans from ₹1,499/month. No cut of your sales. Free migration.", label: "Book a demo", site: "shop", path: "/demo" },
+    announcement: { text: "Plans from ₹1,499/month. No cut of your sales. Free migration.", label: "Book a demo", site: "shop", path: CALENDLY_URL },
   },
   studio: {
     key: "studio",
@@ -179,7 +180,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
       { label: "Pricing", path: "books:/pricing" },
       { label: "Industries", path: "books:/industries" },
     ],
-    primaryCta: { label: "Book a free call", path: "books:/health-check" },
+    primaryCta: { label: "Book a free call", path: CALENDLY_URL },
     secondaryCta: { label: "See sample reports", path: "books:/sample-reports" },
     announcement: { text: "See exactly what you get each month before you sign.", label: "View sample reports", site: "books", path: "/sample-reports" },
   },

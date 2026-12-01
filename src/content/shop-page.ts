@@ -1,5 +1,6 @@
 import type { FormField } from "./types";
 import { F } from "./shared";
+import { CALENDLY_URL } from "@/lib/sites";
 
 const demoFields: FormField[] = [
   F.name,
@@ -21,7 +22,7 @@ export const SHOP_PAGE = {
     titleA: "Your store, apps, landing pages and operations.",
     titleB: "One platform.",
     intro: "Launch your website and mobile apps, spin up campaign pages, and run every order, stock count and payment from one AI-native console, already connected to the tools India sells on.",
-    primary: { label: "Book a free 30-min demo", path: "/demo" },
+    primary: { label: "Book a free 30-min demo", path: CALENDLY_URL },
     secondary: { label: "See pricing", path: "/pricing" },
     proof: ["Plans from ₹1,799/month", "0% platform fee on sales", "Free migration", "Works offline at the counter"],
   },
@@ -146,7 +147,7 @@ export const SHOP_PAGE = {
         yearly: "₹1,499",
         note: "For new brands and single stores going online.",
         features: ["Storefront website", "2 landing pages", "Ops Console Lite: orders, stock and payments", "1 POS terminal · 1 location", "UPI, cards and COD", "Basic COD controls", "AI product descriptions", "Chat support", "0% platform fee"],
-        cta: { label: "Start with Launch", path: "/demo" },
+        cta: { label: "Start with Launch", path: CALENDLY_URL },
       },
       {
         name: "Grow",
@@ -154,7 +155,7 @@ export const SHOP_PAGE = {
         yearly: "₹4,166",
         note: "For brands ready for apps and AI-led growth.",
         features: ["Everything in Launch", "Android + iOS apps", "Unlimited landing pages", "Full AI-native Ops Console", "AI forecasts, reorder suggestions, smart offers and WhatsApp assistant", "Up to 3 POS terminals · up to 5 locations", "WhatsApp commerce, loyalty and marketplace sync", "Advanced COD & RTO controls", "Priority support", "0% platform fee"],
-        cta: { label: "Start with Grow", path: "/demo" },
+        cta: { label: "Start with Grow", path: CALENDLY_URL },
         featured: true,
         badge: "Most popular",
       },
@@ -164,7 +165,7 @@ export const SHOP_PAGE = {
         yearly: "From ₹14,999",
         note: "For chains, multi-brand businesses and high volume.",
         features: ["Everything in Grow", "Custom-branded apps", "Unlimited POS terminals and locations", "F&B kitchen suite included", "Custom AI workflows", "Approvals and advanced roles", "API and ERP integration", "A dedicated account manager", "0% platform fee"],
-        cta: { label: "Talk to us", path: "/demo" },
+        cta: { label: "Talk to us", path: CALENDLY_URL },
         yearlyNote: "Yearly pricing on request",
       },
     ],
