@@ -23,7 +23,7 @@ export function GroupSwitcher({ site }: { site: SiteKey }) {
                 href={href(s.key, "/")}
                 aria-current={active ? "page" : undefined}
                 className={`border-b-2 py-1 font-sans font-medium ${active ? "text-white" : "border-transparent text-haze hover:text-white"}`}
-                style={active ? { borderColor: s.key === "group" ? "var(--color-ice)" : SITES[s.key].accent } : undefined}
+                style={active ? { borderColor: "#67E8F9" } : undefined}
               >
                 {s.label}
               </SiteLink>
