@@ -61,9 +61,14 @@ export default {
 
     const target = `https://${APEX}${path}${url.search}`;
 
+    const headers = new Headers(request.headers);
+    // Marks this as the Worker's own subrequest. Without it the apex redirect rules
+    // (pinakaplay.cloud/labs -> labs.pinakaplay.cloud) catch this fetch and loop.
+    headers.set("x-pinaka-origin", "1");
+
     const init = {
       method: request.method,
-      headers: request.headers,
+      headers,
       redirect: "manual",
     };
     if (request.method !== "GET" && request.method !== "HEAD") init.body = request.body;
