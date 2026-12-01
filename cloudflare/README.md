@@ -2,6 +2,20 @@
 
 Zone is already on Cloudflare (`jillian.ns.cloudflare.com`, `odin.ns.cloudflare.com`).
 
+> **Deployed state (2026-12-01).** The apex is **proxied** and SSL mode is **Full**, so Cloudflare
+> terminates TLS with its own certificate. This was necessary because GitHub's certificate for
+> `pinakaplay.cloud` was never issued — GitHub served its default `github.io` cert, every browser
+> showed "Not secure", and the subdomain Worker (which fetches the apex over HTTPS) returned 526.
+>
+> Proxying fixed all three at once: valid TLS at the edge, the Worker could reach the origin, and
+> the apex path redirect rules started firing. `github.com`'s own Pages certificate is therefore
+> irrelevant to visitors.
+>
+> Upgrade path: if GitHub ever issues its certificate, switch SSL mode to **Full (strict)** so the
+> edge validates the origin. Do **not** enable GitHub's *Enforce HTTPS* while proxied — Cloudflare
+> already talks HTTPS to the origin, and turning it on only adds a redirect hop that can loop if
+> the mode is ever set to Flexible.
+
 **State when this was written (verified by DNS + HTTP, 2026-12-01):**
 
 | Record | Value | What it is |
