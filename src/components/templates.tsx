@@ -13,11 +13,13 @@ import { Blocks, PageHero } from "./sections/blocks";
 import { AlsoFromPinaka, FlowDiagram, IndustriesGrid, Spotlight } from "./sections/visuals";
 import { ProblemStory } from "./motion/ProblemStory";
 import { ProductTabs } from "./motion/ProductTabs";
+import { ShopHome } from "./shop/ShopHome";
 
 /**
  * Home pages share a shell; the group page is deliberately shorter than the four detailed business pages.
  */
 export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent }) {
+  if (site === "shop") return <ShopHome />;
   const x = EXTRAS[site];
   // Business pages carry their sections in the header; the group page still has the
   // in-page switcher, so its anchors need the extra sticky offset.

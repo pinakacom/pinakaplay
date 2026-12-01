@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { SiteLink } from "../SiteLink";
-import { resolve, SITES, type SiteKey } from "@/lib/sites";
+import { resolve, SITES, PARENT, type SiteKey } from "@/lib/sites";
 import { SECTION_CHANGE_EVENT } from "../sections/section-nav";
 
 export function Nav({ site }: { site: SiteKey }) {
@@ -70,6 +70,11 @@ export function Nav({ site }: { site: SiteKey }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          {site === "shop" && (
+            <SiteLink href={PARENT.whatsapp} className="hidden font-sans text-sm font-medium text-night/80 hover:text-night xl:inline-flex">
+              WhatsApp
+            </SiteLink>
+          )}
           {site === "group" ? (
             <div className="hidden xl:block">
               <SiteLink href={resolve(meta.primaryCta.path, site)} className="btn-dark">{meta.primaryCta.label}</SiteLink>
@@ -102,6 +107,11 @@ export function Nav({ site }: { site: SiteKey }) {
                 {n.label}
               </SiteLink>
             ))}
+            {site === "shop" && (
+              <SiteLink href={PARENT.whatsapp} onClick={() => setOpen(false)} className="py-3 font-sans text-base font-medium text-night/80">
+                WhatsApp
+              </SiteLink>
+            )}
             <div className="mt-3 flex flex-col gap-2 pb-2">
               <SiteLink href={resolve(meta.primaryCta.path, site)} onClick={() => setOpen(false)} className="btn-dark py-3">{meta.primaryCta.label}</SiteLink>
             </div>

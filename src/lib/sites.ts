@@ -19,7 +19,7 @@ export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pin
 /** Retired business detail routes now live as sections on their respective home pages. */
 export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
   labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work", "contact"],
-  shop: ["features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "pricing", "integrations", "early-access", "demo"],
+  shop: ["why-switch", "platform", "who-its-for", "compare", "pricing", "features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "integrations", "early-access", "demo"],
   studio: ["ai-content", "performance", "samples", "pricing", "audit"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
 };
@@ -134,17 +134,17 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     accent: "#0369A1",
     accentLight: "#3F8FD6",
     accentTint: "#D3ECFF",
-    description: "One platform to sell online, in-store and at the counter — for D2C, retail and F&B.",
+    description: "One platform for your storefront, apps, landing pages, POS, inventory, payments and AI operations.",
     nav: [
-      { label: "Features", path: "shop:/features" },
-      { label: "Solutions", path: "shop:/solutions" },
+      { label: "Why Switch", path: "shop:/why-switch" },
+      { label: "Platform", path: "shop:/platform" },
+      { label: "Who It's For", path: "shop:/who-its-for" },
+      { label: "Compare", path: "shop:/compare" },
       { label: "Pricing", path: "shop:/pricing" },
-      { label: "Integrations", path: "shop:/integrations" },
-      { label: "Early access", path: "shop:/early-access" },
     ],
-    primaryCta: { label: "Free demo", path: "shop:/demo" },
-    secondaryCta: { label: "Start free trial", path: "shop:/early-access" },
-    announcement: { text: "Launch pricing locked for 12 months.", label: "Apply for early access", site: "shop", path: "/early-access" },
+    primaryCta: { label: "Book a demo", path: "shop:/demo" },
+    secondaryCta: { label: "See pricing", path: "shop:/pricing" },
+    announcement: { text: "Plans from ₹1,499/month. No cut of your sales. Free migration.", label: "Book a demo", site: "shop", path: "/demo" },
   },
   studio: {
     key: "studio",
