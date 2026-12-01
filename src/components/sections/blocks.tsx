@@ -1,0 +1,370 @@
+import { ArrowRight, Check } from "lucide-react";
+import type { Block, Chip, PageContent } from "@/content/types";
+import type { ImgKey } from "@/content/images";
+import { FloatChip, Photo } from "./visuals";
+import { IconTile } from "../Icon";
+import { LeadForm } from "../forms/LeadForm";
+import { Faq, NotchedCards, Steps } from "./home";
+import { resolve, href, SITES, type SiteKey } from "@/lib/sites";
+
+export function PageHero({ data, site, image, chips }: { data: PageContent["hero"]; site: SiteKey; image: ImgKey; chips: Chip[] }) {
+  const meta = SITES[site];
+  const accent = site === "group" ? "var(--color-blue)" : meta.accent;
+  return (
+    <section className="bg-sand">
+      <div className="container-x grid items-center gap-12 py-16 md:py-20 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <p className="eyebrow" style={{ color: accent }}>{data.eyebrow}</p>
+          <h1 className="h-display mt-3 max-w-[640px] text-night">
+            {data.titleA} <span className="text-mute">{data.titleB}</span>
+          </h1>
+          <p className="mt-5 max-w-[560px] text-[17px] text-slate">{data.intro}</p>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <a href={resolve(data.primary?.path ?? meta.primaryCta.path, site)} className="btn-primary h-11 px-5">{data.primary?.label ?? meta.primaryCta.label}</a>
+            {data.secondary && <a href={resolve(data.secondary.path, site)} className="link-arrow text-night">{data.secondary.label} <ArrowRight className="size-4" /></a>}
+          </div>
+        </div>
+        <div className="relative">
+          <div className="aspect-[4/3] overflow-hidden rounded-[28px]">
+            <Photo k={image} eager sizes="(min-width: 1024px) 45vw, 100vw" />
+          </div>
+          {chips[0] && <FloatChip chip={chips[0]} accent={accent} className="absolute -bottom-5 left-4 sm:left-[-20px]" />}
+          {chips[1] && <FloatChip chip={chips[1]} delay={1.5} className="absolute right-4 top-5 hidden sm:flex sm:right-[-16px]" />}
+          <span className="absolute -right-3 -bottom-3 -z-0 hidden size-20 rounded-3xl lg:block" style={{ background: accent, opacity: 0.18 }} aria-hidden="true" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Head({ eyebrow, title, intro, center = false, dark = false }: { eyebrow?: string; title: string; intro?: string; center?: boolean; dark?: boolean }) {
+  return (
+    <div className={`reveal ${center ? "mx-auto max-w-[680px] text-center" : "max-w-[680px]"}`}>
+      {eyebrow && <p className={`eyebrow ${dark ? "text-ice" : "text-mute"}`}>{eyebrow}</p>}
+      <h2 className={`h-section ${eyebrow ? "mt-3" : ""} ${dark ? "text-white" : "text-night"}`}>{title}</h2>
+      {intro && <p className={`mt-4 ${dark ? "text-haze" : "text-slate"}`}>{intro}</p>}
+    </div>
+  );
+}
+
+export function Blocks({ blocks, site, offset = 0 }: { blocks: Block[]; site: SiteKey; offset?: number }) {
+  // Alternate Paper and Sand for light blocks so sections stay distinct.
+  let light = offset;
+  return (
+    <>
+      {blocks.map((b, i) => {
+        const darkBlock = b.type === "pillars" || b.type === "steps";
+        const bg = darkBlock ? "" : (light++ % 2 === 0 ? "bg-paper" : "bg-sand");
+        return <BlockView key={i} block={b} site={site} bg={bg} />;
+      })}
+    </>
+  );
+}
+
+function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: string }) {
+  const meta = SITES[site];
+  const tint = site === "group" ? "#C9D1FF" : meta.accentTint;
+  switch (b.type) {
+    case "features": {
+      const cols = b.cols ?? 3;
+      const grid = cols === 2 ? "md:grid-cols-2" : cols === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <Head eyebrow={b.eyebrow} title={b.title} intro={b.intro} />
+            <div className={`mt-10 grid gap-4 ${grid}`}>
+              {b.items.map((f, i) => {
+                const inner = (
+                  <>
+                    <IconTile name={f.icon} bg={tint} />
+                    <h3 className="mt-6 text-[18px] leading-6 text-night">{f.title}</h3>
+                    <p className="mt-2 flex-1 text-[15px] text-slate">{f.text}</p>
+                    {f.path && <span className="link-arrow mt-5 text-night">Learn more <ArrowRight className="size-4" /></span>}
+                  </>
+                );
+                const cls = `reveal flex flex-col rounded-2xl border border-line bg-white p-6 ${f.path ? "transition-colors hover:border-night" : ""}`;
+                return f.path ? (
+                  <a key={f.title} href={resolve(f.path, site)} className={cls} style={{ transitionDelay: `${(i % 4) * 80}ms` }}>{inner}</a>
+                ) : (
+                  <div key={f.title} className={cls} style={{ transitionDelay: `${(i % 4) * 80}ms` }}>{inner}</div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+    }
+    case "pillars":
+      return (
+        <section className="section bg-night">
+          <div className="container-x">
+            <Head title={b.title} intro={b.intro} dark />
+            <div className="mt-12"><NotchedCards items={b.items} tone="ice" site={site} /></div>
+          </div>
+        </section>
+      );
+    case "steps":
+      return <Steps titleA={b.titleA} highlight={b.highlight} intro={b.intro} items={b.items} />;
+    case "chevrons":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <Head title={b.title} intro={b.intro} />
+            <ol className="notch-chevron mt-10 grid gap-2 md:grid-cols-4 md:gap-0">
+              {b.items.map((s, i) => {
+                const bgs = ["#E9ECFF", "#C9D1FF", "#2A3DFF", "#0A1554"];
+                const light = i < 2;
+                return (
+                  <li key={s.title} className="reveal rounded-xl p-6 md:rounded-none md:px-9 md:py-7" style={{ background: bgs[Math.min(i, 3)], transitionDelay: `${i * 100}ms` }}>
+                    <span className={`pill ${light ? "bg-white text-night" : "bg-ice text-night"}`}>Stage {i + 1}</span>
+                    <h3 className={`mt-4 text-[18px] leading-6 ${light ? "text-night" : "text-white"}`}>{s.title}</h3>
+                    <p className={`mt-2 text-[14px] leading-[22px] ${light ? "text-night/80" : "text-white/85"}`}>{s.text}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+      );
+    case "checklist":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+            <div>
+              <Head title={b.title} intro={b.intro} />
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                {b.items.map((it) => (
+                  <li key={it} className="reveal flex items-start gap-3 text-[15px] text-night">
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-night text-white"><Check className="size-3" strokeWidth={3} /></span>
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            {b.aside && (
+              <aside className="reveal self-start rounded-2xl bg-night p-7 text-white">
+                <h3 className="text-[20px] leading-7 text-white">{b.aside.title}</h3>
+                <p className="mt-3 text-[15px] text-haze">{b.aside.text}</p>
+              </aside>
+            )}
+          </div>
+        </section>
+      );
+    case "table":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <Head title={b.title} intro={b.intro} />
+            <div className="reveal mt-10 overflow-x-auto rounded-2xl border border-line bg-white">
+              <table className="w-full min-w-[640px] border-collapse text-left text-[14px]">
+                <thead>
+                  <tr className="bg-frame">
+                    {b.columns.map((c) => <th key={c} scope="col" className="px-5 py-3.5 font-sans text-[13px] font-semibold text-night">{c}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {b.rows.map((r, i) => (
+                    <tr key={i} className="border-t border-line align-top">
+                      {r.map((cell, j) => j === 0
+                        ? <th key={j} scope="row" className="px-5 py-4 font-sans font-semibold text-night">{cell}</th>
+                        : <td key={j} className="px-5 py-4 text-slate">{cell === "✓" ? <Check className="size-4 text-up" aria-label="Included" /> : cell}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {b.note && <p className="mt-4 text-[13px] text-mute">{b.note}</p>}
+          </div>
+        </section>
+      );
+    case "pricing":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <Head title={b.title} intro={b.intro} center />
+            <div className={`mt-10 grid gap-4 ${b.plans.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+              {b.plans.map((p, i) => (
+                <div key={p.name} className={`reveal flex flex-col rounded-2xl p-7 ${p.featured ? "bg-night text-white" : "border border-line bg-white"}`} style={{ transitionDelay: `${i * 80}ms` }}>
+                  <div className="flex items-center justify-between">
+                    <h3 className={`text-[20px] ${p.featured ? "text-white" : "text-night"}`}>{p.name}</h3>
+                    {p.featured && <span className="pill bg-ice text-night">Recommended</span>}
+                  </div>
+                  <p className={`mt-4 font-sans text-[28px] font-semibold tracking-[-0.02em] ${p.featured ? "text-white" : "text-night"}`}>{p.price}</p>
+                  <p className={`mt-1 text-[14px] ${p.featured ? "text-haze" : "text-slate"}`}>{p.note}</p>
+                  <ul className="mt-6 flex flex-1 flex-col gap-2.5">
+                    {p.features.map((f) => (
+                      <li key={f} className={`flex items-start gap-2.5 text-[14px] ${p.featured ? "text-white" : "text-night"}`}>
+                        <Check className={`mt-0.5 size-4 shrink-0 ${p.featured ? "text-ice" : "text-up"}`} /> {f}
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={resolve(p.cta.path, site)} className={`${p.featured ? "btn-ice" : "btn-dark"} mt-7 h-11`}>{p.cta.label}</a>
+                </div>
+              ))}
+            </div>
+            {b.note && <p className="mt-5 text-center text-[13px] text-mute">{b.note}</p>}
+            {b.addons && (
+              <div className="mt-14">
+                <h3 className="text-[22px] text-night">Add-ons</h3>
+                <div className="mt-5 grid gap-3 md:grid-cols-3">
+                  {b.addons.map((a) => (
+                    <div key={a.name} className="rounded-xl bg-shell p-5">
+                      <span className="pill bg-white text-night">{a.tag}</span>
+                      <p className="mt-3 font-sans text-[16px] font-semibold text-night">{a.name}</p>
+                      <p className="mt-1 text-[14px] text-slate">{a.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </section>
+      );
+    case "faq":
+      return <Faq items={b.items} title={b.title} />;
+    case "form":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+            <div>
+              <Head title={b.title} intro={b.intro} />
+              <ul className="mt-8 flex flex-col gap-3">
+                {b.aside.map((a) => (
+                  <li key={a} className="flex items-start gap-3 text-[15px] text-night">
+                    <Check className="mt-0.5 size-4 shrink-0 text-up" /> {a}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <LeadForm fields={b.fields} submit={b.submit} subject={b.subject} />
+          </div>
+        </section>
+      );
+    case "stages":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <Head title={b.title} intro={b.intro} />
+            <div className="notch-chevron mt-10 grid gap-2 md:grid-cols-3 md:gap-0">
+              {b.items.map((s, i) => (
+                <article
+                  key={s.name}
+                  className="reveal flex flex-col rounded-xl p-7 md:rounded-none md:px-10"
+                  style={{ background: ["#E9ECFF", "#C9D1FF", "#0A1554"][i], color: i === 2 ? "#fff" : "#0A1554", transitionDelay: `${i * 100}ms` }}
+                >
+                  <span className={`pill self-start ${i === 2 ? "bg-ice text-night" : "bg-white text-night"}`}>{s.message}</span>
+                  <h3 className={`mt-4 text-[24px] ${i === 2 ? "text-white" : "text-night"}`}>{s.name}</h3>
+                  <dl className="mt-4 grid grid-cols-2 gap-3 text-[13px]">
+                    <div><dt className={i === 2 ? "text-haze" : "text-slate"}>Team size</dt><dd className="font-semibold">{s.size}</dd></div>
+                    <div><dt className={i === 2 ? "text-haze" : "text-slate"}>Timeline</dt><dd className="font-semibold">{s.time}</dd></div>
+                  </dl>
+                  <p className={`mt-4 text-[14px] ${i === 2 ? "text-ice" : "text-slate"}`}>{s.who}</p>
+                  <ul className="mt-5 flex flex-col gap-2 text-[14px]">
+                    {s.includes.map((x) => <li key={x} className="flex items-start gap-2"><Check className="mt-0.5 size-4 shrink-0" /> {x}</li>)}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "samples":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <Head title={b.title} intro={b.intro} />
+            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {b.items.map((s, i) => (
+                <article key={s.title} className="reveal flex flex-col rounded-2xl bg-frame p-4" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
+                  <div className="ui-card relative p-4">
+                    <span className="pill absolute right-3 top-3 bg-frame text-mute">Sample</span>
+                    <p className="font-sans text-[13px] font-semibold text-night">{s.title}</p>
+                    <div className="mt-3 flex flex-col gap-1.5">
+                      {(s.lines ?? ["", "", "", ""]).map((l, j) => (
+                        <div key={j} className="flex items-center justify-between gap-3 border-b border-line pb-1.5 text-[12px] last:border-0">
+                          {l ? (<><span className="text-slate">{l.split("|")[0]}</span><span className="font-mono text-night">{l.split("|")[1]}</span></>)
+                             : <span className="h-2 rounded bg-shell" style={{ width: `${90 - j * 15}%` }} />}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="px-2 pb-2 pt-5">
+                    <span className="pill bg-white text-night">{s.tag}</span>
+                    <p className="mt-3 text-[14px] text-slate">{s.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "directory":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <Head title={b.title} intro={b.intro} />
+            <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {b.groups.map((g) => (
+                <div key={g.category} className="reveal rounded-2xl border border-line bg-white p-6">
+                  <h3 className="text-[18px] text-night">{g.category}</h3>
+                  <ul className="mt-4 flex flex-col gap-2.5">
+                    {g.items.map((it) => (
+                      <li key={it.name} className="flex items-center justify-between gap-3 text-[14px]">
+                        <span className="text-night">{it.name}{it.note && <span className="text-mute"> · {it.note}</span>}</span>
+                        <span className={`pill ${it.status === "live" ? "bg-[#E3F4EC] text-up" : "bg-shell text-mute"}`}>{it.status === "live" ? "Live" : "Coming soon"}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    case "callout":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <div className="reveal flex flex-col items-start justify-between gap-6 rounded-3xl bg-night p-8 md:flex-row md:items-center md:p-12">
+              <div className="max-w-[640px]">
+                <h2 className="text-[26px] leading-8 text-white md:text-[30px] md:leading-9">{b.title}</h2>
+                <p className="mt-3 text-haze">{b.text}</p>
+              </div>
+              <a href={resolve(b.cta.path, site)} className="btn-ice h-11 shrink-0 px-5">{b.cta.label} <ArrowRight className="size-4" /></a>
+            </div>
+          </div>
+        </section>
+      );
+    case "prose":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x max-w-[760px]">
+            <h2 className="h-section text-night">{b.title}</h2>
+            <div className="mt-6 flex flex-col gap-4 text-[16px] text-slate">
+              {b.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+          </div>
+        </section>
+      );
+    case "related":
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <Head eyebrow="Also from Pinaka" title={b.title} />
+            <div className="mt-10 grid gap-4 md:grid-cols-3">
+              {b.items.map((r) => (
+                <a key={r.title} href={href(r.site, r.path)} className="reveal group flex flex-col rounded-2xl border border-line bg-white p-6 transition-colors hover:border-night">
+                  <span className="h-1.5 w-10 rounded-full" style={{ background: SITES[r.site].accent }} />
+                  <p className="eyebrow mt-5 text-mute">{SITES[r.site].name}</p>
+                  <h3 className="mt-2 text-[19px] leading-7 text-night">{r.title}</h3>
+                  <p className="mt-2 flex-1 text-[15px] text-slate">{r.text}</p>
+                  <span className="link-arrow mt-5 text-night">Explore <ArrowRight className="size-4" /></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+  }
+}
+

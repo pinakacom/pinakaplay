@@ -1,0 +1,152 @@
+export type SiteKey = "group" | "labs" | "shop" | "studio" | "books";
+
+export const BUSINESS_SITES = ["labs", "shop", "studio", "books"] as const;
+export type BusinessSite = (typeof BUSINESS_SITES)[number];
+
+export const BASE_DOMAIN = process.env.NEXT_PUBLIC_BASE_DOMAIN || "pinakaplay.cloud";
+export const USE_SUBDOMAINS = process.env.NEXT_PUBLIC_SUBDOMAINS === "true";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pinakaplay.cloud";
+
+/** Parent company details (from pinakaintelligence.com). Fill the address and legal name before launch. */
+export const PARENT = {
+  name: "Pinaka Intelligence",
+  tagline: "Intelligence that moves business forward.",
+  site: "https://pinakaintelligence.com",
+  phone: "+91 96643 69464",
+  phoneHref: "tel:+919664369464",
+  whatsapp: "https://wa.me/919664369464",
+  legalName: process.env.NEXT_PUBLIC_LEGAL_NAME || "Pinaka Intelligence",
+  address: process.env.NEXT_PUBLIC_REGISTERED_ADDRESS || "10135, Prestige Primrose Hills, off Kanakapura Road, Bengaluru, Karnataka 560108, India",
+};
+
+/**
+ * Build a link to a page on one of the sites.
+ * Production (NEXT_PUBLIC_SUBDOMAINS=true): https://labs.pinakaplay.cloud/erp
+ * Local / preview: /labs/erp
+ */
+export function href(site: SiteKey, path = "/"): string {
+  const p = path.startsWith("/") ? path : `/${path}`;
+  if (path.startsWith("http") || path.startsWith("mailto:") || path.startsWith("#")) return path;
+  if (USE_SUBDOMAINS) {
+    const host = site === "group" ? BASE_DOMAIN : `${site}.${BASE_DOMAIN}`;
+    return `https://${host}${p === "/" ? "" : p}`;
+  }
+  if (site === "group") return p;
+  return p === "/" ? `/${site}` : `/${site}${p}`;
+}
+
+export type SiteMeta = {
+  key: SiteKey;
+  name: string;
+  short: string;
+  accent: string;
+  accentTint: string;
+  description: string;
+  nav: { label: string; path: string }[];
+  primaryCta: { label: string; path: string };
+  secondaryCta: { label: string; path: string };
+  announcement: { text: string; label: string; site: SiteKey; path: string };
+};
+
+export const SITES: Record<SiteKey, SiteMeta> = {
+  group: {
+    key: "group",
+    name: "Pinaka Play",
+    short: "Play",
+    accent: "#0019FF",
+    accentTint: "#EEF0FF",
+    description: "Build. Sell. Grow. Run. One partner for your tech, commerce, marketing and finance.",
+    nav: [
+      { label: "Labs", path: "labs:/" },
+      { label: "Launchpad", path: "labs:/launchpad" },
+      { label: "Shop", path: "shop:/" },
+      { label: "Studio", path: "studio:/" },
+      { label: "Books", path: "books:/" },
+      { label: "About", path: "group:/about" },
+    ],
+    primaryCta: { label: "Talk to us", path: "group:/contact" },
+    secondaryCta: { label: "Founding clients", path: "group:/founding-clients" },
+    announcement: { text: "Now taking a limited number of founding clients across all four businesses.", label: "See the offer", site: "group", path: "/founding-clients" },
+  },
+  labs: {
+    key: "labs",
+    name: "Pinaka Labs",
+    short: "Labs",
+    accent: "#6C3BFF",
+    accentTint: "#EFE9FF",
+    description: "AI infrastructure, ERP and product engineering — built to run. Plus Launchpad: your AI team and GCC in India.",
+    nav: [
+      { label: "AI Infrastructure", path: "labs:/ai-infrastructure" },
+      { label: "ERP", path: "labs:/erp" },
+      { label: "Product", path: "labs:/product" },
+      { label: "Launchpad", path: "labs:/launchpad" },
+      { label: "Playbooks", path: "labs:/playbooks" },
+      { label: "How we work", path: "labs:/how-we-work" },
+    ],
+    primaryCta: { label: "Book a consultation", path: "labs:/contact" },
+    secondaryCta: { label: "See playbooks", path: "labs:/playbooks" },
+    announcement: { text: "Setting up in India? Launchpad builds your AI team and GCC end to end.", label: "Explore Launchpad", site: "labs", path: "/launchpad" },
+  },
+  shop: {
+    key: "shop",
+    name: "Pinaka Shop",
+    short: "Shop",
+    accent: "#F2552C",
+    accentTint: "#FDEBE5",
+    description: "One platform to sell online, in-store and at the counter — for D2C, retail and F&B.",
+    nav: [
+      { label: "Features", path: "shop:/features" },
+      { label: "Solutions", path: "shop:/solutions" },
+      { label: "Pricing", path: "shop:/pricing" },
+      { label: "Integrations", path: "shop:/integrations" },
+      { label: "Early access", path: "shop:/early-access" },
+    ],
+    primaryCta: { label: "Book a demo", path: "shop:/demo" },
+    secondaryCta: { label: "Start free trial", path: "shop:/early-access" },
+    announcement: { text: "Founding merchants get launch pricing locked for 12 months.", label: "Apply for early access", site: "shop", path: "/early-access" },
+  },
+  studio: {
+    key: "studio",
+    name: "Pinaka Studio",
+    short: "Studio",
+    accent: "#D61F86",
+    accentTint: "#FBE6F1",
+    description: "AI-native content and performance marketing — more creatives, better ROAS.",
+    nav: [
+      { label: "AI Content", path: "studio:/ai-content" },
+      { label: "Performance", path: "studio:/performance" },
+      { label: "Samples", path: "studio:/samples" },
+      { label: "Pricing", path: "studio:/pricing" },
+    ],
+    primaryCta: { label: "Free growth audit", path: "studio:/audit" },
+    secondaryCta: { label: "See samples", path: "studio:/samples" },
+    announcement: { text: "Send us one product. Get 3–5 AI creatives free before you sign anything.", label: "Get free samples", site: "studio", path: "/audit" },
+  },
+  books: {
+    key: "books",
+    name: "Pinaka Books",
+    short: "Books",
+    accent: "#0E8F63",
+    accentTint: "#E3F4EC",
+    description: "Clean books, clear numbers, CFO-level decisions — from bookkeeping to virtual CFO.",
+    nav: [
+      { label: "Bookkeeping", path: "books:/bookkeeping" },
+      { label: "F&A", path: "books:/finance-accounting" },
+      { label: "FP&A", path: "books:/fpa" },
+      { label: "Virtual CFO", path: "books:/virtual-cfo" },
+      { label: "Pricing", path: "books:/pricing" },
+      { label: "Industries", path: "books:/industries" },
+    ],
+    primaryCta: { label: "Free health-check", path: "books:/health-check" },
+    secondaryCta: { label: "See sample reports", path: "books:/sample-reports" },
+    announcement: { text: "See exactly what you get each month before you sign.", label: "View sample reports", site: "books", path: "/sample-reports" },
+  },
+};
+
+/** Resolve "site:/path" strings used in content files. Plain "/path" stays on the given default site. */
+export function resolve(target: string, defaultSite: SiteKey = "group"): string {
+  if (target.startsWith("http") || target.startsWith("mailto:") || target.startsWith("#")) return target;
+  const m = target.match(/^(group|labs|shop|studio|books):(.*)$/);
+  if (m) return href(m[1] as SiteKey, m[2] || "/");
+  return href(defaultSite, target);
+}
