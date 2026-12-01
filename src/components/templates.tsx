@@ -4,7 +4,6 @@ import { EXTRAS } from "@/content/extras";
 import { SiteShell } from "./layout/SiteShell";
 import { CtaBand, Diagram, Faq, Hero, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
 import { BusinessHero } from "./sections/business-hero";
-import { GroupHero } from "./sections/group-hero";
 import { SectionNav } from "./sections/section-nav";
 import { SummaryTable } from "./sections/summary-table";
 import { Blocks, PageHero } from "./sections/blocks";
@@ -23,7 +22,7 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
     <SiteShell site={site}>
       {site === "group" ? (
         <>
-          <GroupHero />
+          <Hero data={data.hero} site={site} chips={x.heroChips} />
           <SummaryTable />
         </>
       ) : (
