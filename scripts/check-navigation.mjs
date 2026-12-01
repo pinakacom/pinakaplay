@@ -25,7 +25,10 @@ for (const [site, menu] of Object.entries(sections)) {
   assert.ok(html.includes("<form"), `${site}: missing lead form`);
   assert.ok(html.includes('aria-label="Main"'), `${site}: missing header section menu`);
   assert.ok(!html.includes('aria-label="On this page"'), `${site}: floating section menu still present`);
-  if (site !== "shop" && site !== "studio") assert.ok(html.includes('aria-label="City and work photography"'), `${site}: missing two-photo interlude`);
+  if (site !== "shop" && site !== "studio") {
+    assert.ok(html.includes("data-scene-band"), `${site}: missing subtle image band`);
+    assert.ok(!html.includes("City and work photography"), `${site}: captioned photo gallery still present`);
+  }
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 1, `${site}: retired detail URLs in sitemap`);
 }
 

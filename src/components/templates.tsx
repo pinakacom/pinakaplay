@@ -52,13 +52,14 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
         <>
           {/* Each business page contains its complete detail content on one continuous scroll. */}
           <Marquee data={data.marquee} />
+          {/* A quiet photo band closes the hero before the page starts making its case. */}
+          <div data-nav-section=""><BusinessScenes site={site as BusinessSite} /></div>
           {site !== "labs" && (
             <div id="overview" data-nav-section="" className={anchor}>
               <Pillars data={data.pillars} site={site} />
               <ProductTabs data={data.tabs} site={site} />
             </div>
           )}
-          <div data-nav-section=""><BusinessScenes site={site as BusinessSite} /></div>
           <div id="services" className={anchor}><CategoryBands site={site as BusinessSite} /></div>
           {site === "labs" && <LabsPricing />}
           <div id="process" data-nav-section="" className={anchor}>
