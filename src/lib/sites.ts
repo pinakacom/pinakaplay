@@ -16,7 +16,7 @@ export const PARENT = {
   phoneHref: "tel:+919664369464",
   whatsapp: "https://wa.me/919664369464",
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME || "Pinaka Intelligence",
-  address: process.env.NEXT_PUBLIC_REGISTERED_ADDRESS || "",
+  address: process.env.NEXT_PUBLIC_REGISTERED_ADDRESS || "10135, Prestige Primrose Hills, off Kanakapura Road, Bengaluru, Karnataka 560108, India",
 };
 
 /**

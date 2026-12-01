@@ -71,7 +71,8 @@ Do **not** host merchant storefronts on this project — they belong on a separa
 
 ## Before launch — fill in
 
-- [ ] Registered office address and legal name of Pinaka Intelligence (footer)
+- [x] Registered office address (footer)
+- [ ] Legal company name of Pinaka Intelligence (footer, `NEXT_PUBLIC_LEGAL_NAME`)
 - [ ] Swap stock photos for real team and product photos when available
 - [ ] Prices (pricing pages currently say "Launch pricing" / "Custom quote")
 - [ ] More leadership profiles on `/about` (founder is listed)
