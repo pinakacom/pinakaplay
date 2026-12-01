@@ -1,6 +1,8 @@
 import { SiteShell } from "@/components/layout/SiteShell";
 import { href } from "@/lib/sites";
 
+export const metadata = { title: "Page not found — Pinaka Play", robots: { index: false } };
+
 export default function NotFound() {
   return (
     <SiteShell site="group">

@@ -10,6 +10,10 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 /** Path to a file in /public, with the base path applied. */
 export const asset = (p: string) => `${BASE_PATH}${p}`;
+
+/** Static export (GitHub Pages) serves folders, so links end in "/" to avoid a redirect. */
+const TRAILING = process.env.NEXT_PUBLIC_TRAILING_SLASH === "true";
+const slash = (u: string) => (TRAILING && !u.endsWith("/") && !u.includes("#") ? `${u}/` : u);
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pinakaplay.cloud";
 
 /** Parent company details (from pinakaintelligence.com). Fill the address and legal name before launch. */
@@ -31,13 +35,13 @@ export const PARENT = {
  */
 export function href(site: SiteKey, path = "/"): string {
   const p = path.startsWith("/") ? path : `/${path}`;
-  if (path.startsWith("http") || path.startsWith("mailto:") || path.startsWith("#")) return path;
+  if (path.startsWith("http") || path.startsWith("mailto:") || path.startsWith("tel:") || path.startsWith("#")) return path;
   if (USE_SUBDOMAINS) {
     const host = site === "group" ? BASE_DOMAIN : `${site}.${BASE_DOMAIN}`;
     return `https://${host}${p === "/" ? "" : p}`;
   }
-  if (site === "group") return `${BASE_PATH}${p}` || "/";
-  return `${BASE_PATH}${p === "/" ? `/${site}` : `/${site}${p}`}`;
+  if (site === "group") return slash(`${BASE_PATH}${p}`) || "/";
+  return slash(`${BASE_PATH}${p === "/" ? `/${site}` : `/${site}${p}`}`);
 }
 
 export type SiteMeta = {
@@ -150,7 +154,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
 
 /** Resolve "site:/path" strings used in content files. Plain "/path" stays on the given default site. */
 export function resolve(target: string, defaultSite: SiteKey = "group"): string {
-  if (target.startsWith("http") || target.startsWith("mailto:") || target.startsWith("#")) return target;
+  if (target.startsWith("http") || target.startsWith("mailto:") || target.startsWith("tel:") || target.startsWith("#")) return target;
   const m = target.match(/^(group|labs|shop|studio|books):(.*)$/);
   if (m) return href(m[1] as SiteKey, m[2] || "/");
   return href(defaultSite, target);

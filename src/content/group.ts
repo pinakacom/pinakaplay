@@ -104,7 +104,7 @@ export const group: SiteContent = {
       { q: "Do I have to use all four businesses?", a: "No. Most clients start with one. The others are there when you need them, and they plug in without re-explaining your business." },
       { q: "Who will I work with?", a: "A named partner lead plus the specialist team for each business. Founders are directly involved with every founding client." },
       { q: "Why should we trust a new company?", a: "Because every engagement starts with a fixed-scope, low-risk first step under an NDA. You judge us on real work before committing to more." },
-      { q: "Where are you based?", a: "Our teams are in India and work with clients in India and abroad." },
+      { q: "Where are you based?", a: "Bengaluru, India. Our registered office is off Kanakapura Road, and we work with clients across India and abroad." },
     ],
     trust: TRUST,
     cta: { title: "Ready to build, sell, grow and run with one partner?", sub: "Tell us where it hurts. A founder replies within one working day." },
@@ -181,7 +181,12 @@ export const group: SiteContent = {
       meta: { title: "Contact — Pinaka Play", description: "Talk to Pinaka Play about tech, commerce, marketing or finance." },
       hero: { eyebrow: "Contact", titleA: "Tell us what you need.", titleB: "We'll point you to the right team.", intro: "A founder reads every message and replies within one working day." },
       blocks: [
-        { type: "form", title: "Send us a message", intro: "Pick the business you're interested in, or choose \"Not sure yet\" and we'll help.", subject: "Website enquiry", submit: "Send message", aside: ["Reply within one working day", "NDA available on request", "Calls in English or Hindi"], fields: [F.name, F.email, F.company, F.phone, { name: "business", label: "What do you need?", type: "select", options: BUSINESS_OPTIONS, required: true }, F.message] },
+        { type: "form", title: "Send us a message", intro: "Pick the business you're interested in, or choose \"Not sure yet\" and we'll help.", subject: "Website enquiry", submit: "Send message", aside: ["Reply within one working day", "NDA available on request", "Prefer to talk? Call or WhatsApp +91 96643 69464"], fields: [F.name, F.email, F.company, F.phone, { name: "business", label: "What do you need?", type: "select", options: BUSINESS_OPTIONS, required: true }, F.message] },
+        { type: "features", title: "Other ways to reach us", cols: 3, items: [
+          { icon: "phone", title: "Call us", text: "+91 96643 69464", path: "tel:+919664369464" },
+          { icon: "message", title: "WhatsApp", text: "Start a conversation on WhatsApp.", path: "https://wa.me/919664369464" },
+          { icon: "pin", title: "Registered office", text: "10135, Prestige Primrose Hills, off Kanakapura Road, Bengaluru, Karnataka 560108" },
+        ] },
       ],
     },
     {
