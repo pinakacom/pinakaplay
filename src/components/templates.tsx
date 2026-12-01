@@ -14,12 +14,15 @@ import { AlsoFromPinaka, FlowDiagram, IndustriesGrid, Spotlight } from "./sectio
 import { ProblemStory } from "./motion/ProblemStory";
 import { ProductTabs } from "./motion/ProductTabs";
 import { ShopHome } from "./shop/ShopHome";
+import { StudioHome } from "./studio/StudioHome";
+import { LabsPricing } from "./labs/LabsPricing";
 
 /**
  * Home pages share a shell; the group page is deliberately shorter than the four detailed business pages.
  */
 export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent }) {
   if (site === "shop") return <ShopHome />;
+  if (site === "studio") return <StudioHome />;
   const x = EXTRAS[site];
   // Business pages carry their sections in the header; the group page still has the
   // in-page switcher, so its anchors need the extra sticky offset.
@@ -57,6 +60,7 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
           )}
           <div data-nav-section=""><BusinessScenes site={site as BusinessSite} /></div>
           <div id="services" className={anchor}><CategoryBands site={site as BusinessSite} /></div>
+          {site === "labs" && <LabsPricing />}
           <div id="process" data-nav-section="" className={anchor}>
             <FlowDiagram data={x.flow} site={site} />
             <Steps {...data.steps} />

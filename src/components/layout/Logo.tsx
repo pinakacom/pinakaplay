@@ -8,25 +8,16 @@ export function Logo({ site, invert = false }: { site: SiteKey; invert?: boolean
   const isGroup = site === "group";
   return (
     <SiteLink href={href(site, "/")} className="flex items-center gap-2.5" aria-label={`${meta.name} home`}>
-      {isGroup ? (
-        <Image
-          src={asset(invert ? "/brand/pinaka-play-lockup-dark.png" : "/brand/pinaka-play-lockup.png")}
-          alt="" width={160} height={32} priority className="h-auto w-40"
-        />
-      ) : (
-        <>
-          <Image
-            src={asset(invert ? "/brand/pinaka-mark-official-dark.png" : "/brand/pinaka-mark-official.png")}
-            alt="" width={30} height={30} priority className="size-[30px]"
-          />
-          <span className="flex flex-col leading-none">
-            <span className={`font-sans text-[17px] font-semibold tracking-[-0.02em] ${invert ? "text-white" : "text-night"}`}>
-              Pinaka <span style={{ color: invert ? "#fff" : meta.accent }}>{meta.short}</span>
-            </span>
-            <span className={`mt-1 text-[10px] font-medium tracking-wide ${invert ? "text-haze" : "text-mute"}`}>by {PARENT.legalName}</span>
-          </span>
-        </>
-      )}
+      <Image
+        src={asset(invert ? "/brand/pinaka-logo-ice.webp" : "/brand/pinaka-logo-ocean.webp")}
+        alt="" width={36} height={36} priority className="size-9 shrink-0"
+      />
+      <span className="flex flex-col leading-none">
+        <span className={`font-sans text-[17px] font-semibold tracking-[-0.02em] ${invert ? "text-white" : "text-night"}`}>
+          Pinaka <span style={{ color: invert ? "#fff" : meta.accent }}>{isGroup ? "Play" : meta.short}</span>
+        </span>
+        <span className={`mt-1 text-[10px] font-medium tracking-wide ${invert ? "text-haze" : "text-mute"}`}>by {PARENT.legalName}</span>
+      </span>
     </SiteLink>
   );
 }

@@ -21,7 +21,7 @@ export const CALENDLY_URL = "https://calendly.com/rs-pinakaintelligence/30min";
 export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
   labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work", "contact"],
   shop: ["why-switch", "platform", "who-its-for", "compare", "pricing", "features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "integrations", "early-access", "demo"],
-  studio: ["ai-content", "performance", "samples", "pricing", "audit"],
+  studio: ["ai-content", "performance", "engagement", "growth-loop", "packs", "samples", "pricing", "audit"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
 };
 
@@ -154,16 +154,17 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     accent: "#0E7490",
     accentLight: "#22A7C5",
     accentTint: "#CFF7FC",
-    description: "AI-native content and performance marketing — more creatives, better ROAS.",
+    description: "AI-native content, social, performance marketing and customer journeys — measured on real revenue.",
     nav: [
-      { label: "AI Content", path: "studio:/ai-content" },
+      { label: "Content", path: "studio:/ai-content" },
       { label: "Performance", path: "studio:/performance" },
-      { label: "Samples", path: "studio:/samples" },
-      { label: "Pricing", path: "studio:/pricing" },
+      { label: "Engagement", path: "studio:/engagement" },
+      { label: "Growth Loop", path: "studio:/growth-loop" },
+      { label: "Packs", path: "studio:/packs" },
     ],
-    primaryCta: { label: "Free strategy audit", path: "studio:/audit" },
-    secondaryCta: { label: "See samples", path: "studio:/samples" },
-    announcement: { text: "Send us one product. Get 3–5 AI creatives free before you sign anything.", label: "Get free samples", site: "studio", path: "/audit" },
+    primaryCta: { label: "Free growth audit", path: CALENDLY_URL },
+    secondaryCta: { label: "Get free samples", path: "studio:/audit" },
+    announcement: { text: "Send us one product. Get 3–5 AI ad creatives free, before you sign anything.", label: "Get free samples", site: "studio", path: "/audit" },
   },
   books: {
     key: "books",

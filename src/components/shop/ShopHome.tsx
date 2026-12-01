@@ -4,6 +4,7 @@ import { SiteShell } from "../layout/SiteShell";
 import { SiteLink } from "../SiteLink";
 import { Icon } from "../Icon";
 import { Faq, Trust } from "../sections/home";
+import { Photo } from "../sections/visuals";
 import { LeadForm } from "../forms/LeadForm";
 import { ShopHeroPreview } from "./ShopHeroPreview";
 import { ShopPricing } from "./ShopPricing";
@@ -144,8 +145,11 @@ function ShopHomeContent() {
         </div>
       </section>
 
-      <section id="why-switch" data-nav-section="why-switch" className="section scroll-mt-20 bg-paper">
-        <div className="container-x">
+      <section id="why-switch" data-nav-section="why-switch" className="section relative scroll-mt-20 overflow-hidden bg-paper">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.05]">
+          <Photo k="warehouseBoxes" sizes="100vw" />
+        </div>
+        <div className="container-x relative">
           <Head eyebrow={S.why.eyebrow} title={S.why.title} intro={S.why.intro} />
           <div className="mt-10 grid gap-4 lg:grid-cols-2">
             <BarCard title="Global platform" rows={S.why.global} />
@@ -231,7 +235,7 @@ function ShopHomeContent() {
         <span id="early-access" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container-x">
           <Head eyebrow={S.pricing.eyebrow} title={S.pricing.title} intro={S.pricing.intro} center />
-          <ShopPricing plans={S.pricing.plans} addons={S.pricing.addons} notes={S.pricing.notes} />
+          <ShopPricing plans={S.pricing.plans} addons={S.pricing.addons} notes={S.pricing.notes} custom={S.pricing.custom} />
         </div>
       </section>
 

@@ -70,7 +70,7 @@ export function Nav({ site }: { site: SiteKey }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          {site === "shop" && (
+          {(site === "shop" || site === "studio") && (
             <SiteLink href={PARENT.whatsapp} className="hidden font-sans text-sm font-medium text-night/80 hover:text-night xl:inline-flex">
               WhatsApp
             </SiteLink>
@@ -107,7 +107,7 @@ export function Nav({ site }: { site: SiteKey }) {
                 {n.label}
               </SiteLink>
             ))}
-            {site === "shop" && (
+            {(site === "shop" || site === "studio") && (
               <SiteLink href={PARENT.whatsapp} onClick={() => setOpen(false)} className="py-3 font-sans text-base font-medium text-night/80">
                 WhatsApp
               </SiteLink>

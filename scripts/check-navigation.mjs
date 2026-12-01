@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 const sections = {
   labs: ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"],
   shop: ["why-switch", "platform", "who-its-for", "compare", "pricing"],
-  studio: ["ai-content", "performance", "samples", "pricing"],
+  studio: ["ai-content", "performance", "engagement", "growth-loop", "packs"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries"],
 };
 
@@ -17,7 +17,7 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes(`href="#${id}"`), `${site}: missing #${id} navigation`);
     assert.ok(html.includes(`data-nav-section="${id}"`), `${site}: missing #${id} scroll marker`);
   }
-  const unlisted = site === "labs" ? ["process", "trust", "questions"] : site === "shop" ? ["switching", "trust", "faq", "demo"] : ["overview", "process", "proof", "trust", "questions"];
+  const unlisted = site === "labs" ? ["process", "pricing", "trust", "questions"] : site === "shop" ? ["switching", "trust", "faq", "demo"] : site === "studio" ? ["trust", "faq", "audit", "samples", "pricing"] : ["overview", "process", "proof", "trust", "questions"];
   for (const id of unlisted) {
     assert.ok(html.includes(`id="${id}"`), `${site}: missing unlisted #${id} content`);
   }
@@ -25,7 +25,7 @@ for (const [site, menu] of Object.entries(sections)) {
   assert.ok(html.includes("<form"), `${site}: missing lead form`);
   assert.ok(html.includes('aria-label="Main"'), `${site}: missing header section menu`);
   assert.ok(!html.includes('aria-label="On this page"'), `${site}: floating section menu still present`);
-  if (site !== "shop") assert.ok(html.includes('aria-label="City and work photography"'), `${site}: missing two-photo interlude`);
+  if (site !== "shop" && site !== "studio") assert.ok(html.includes('aria-label="City and work photography"'), `${site}: missing two-photo interlude`);
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 1, `${site}: retired detail URLs in sitemap`);
 }
 
@@ -36,6 +36,7 @@ assert.ok(labsHtml.includes('href="#ai-infrastructure"') && labsHtml.includes('h
 assert.ok(labsHtml.indexOf('href="#erp"') > labsHtml.indexOf('href="#launchpad"'), "labs: ERP must be the last service in the menu");
 assert.ok(!labsHtml.includes('id="overview"') && !labsHtml.includes('id="proof"'), "labs: redundant overview or playbooks block still rendered");
 assert.ok(labsHtml.includes("AI-Native ERP Data Platform"), "labs: ERP platform label missing");
+assert.ok(labsHtml.includes("Custom quote"), "labs: custom engagement pricing missing");
 assert.ok(labsHtml.includes("Open-source core") && labsHtml.includes("Scales with you"), "labs: ERP platform choices missing");
 assert.ok(labsHtml.includes("Industries we know"), "labs: ERP industry photos missing");
 assert.ok(labsHtml.includes("media/pexels/packing-") && labsHtml.includes("media/pexels/kitchen-"), "labs: ERP industry images missing");
@@ -45,7 +46,7 @@ for (const vendor of ["Odoo", "NetSuite", "SAP Business One", "Zoho", "Dynamics"
 assert.ok(!labsHtml.includes("Industries and what matters to them"), "labs: ERP industry table still present");
 
 const shopHtml = readFileSync("out/shop/index.html", "utf8");
-for (const text of ["Your store, apps, landing pages and operations.", "On global platforms, every prepaid order costs you twice.", "₹1,799", "₹4,999", "₹14,999", "Book a free 30-min demo", "Questions merchants ask us", "Book my demo", "0% platform fee"]) {
+for (const text of ["Your store, apps, landing pages and operations.", "On global platforms, every prepaid order costs you twice.", "₹1,799", "₹4,999", "₹14,999", "Book a free 30-min demo", "Questions merchants ask us", "Book my demo", "0% platform fee", "Custom plan"]) {
   assert.ok(shopHtml.includes(text), `shop: missing page content: ${text}`);
 }
 assert.ok(shopHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "shop: Calendly CTA missing");
@@ -54,6 +55,15 @@ for (const id of ["features", "solutions", "solutions-d2c", "solutions-retail", 
 }
 const shopNavOrder = ["why-switch", "platform", "who-its-for", "compare", "pricing"].map((id) => shopHtml.indexOf(`href="#${id}"`));
 assert.ok(shopNavOrder.every((at, i) => at > -1 && (i === 0 || at > shopNavOrder[i - 1])), "shop: header sections out of order");
+
+const studioHtml = readFileSync("out/studio/index.html", "utf8");
+for (const text of ["Content that stops the scroll.", "Packs with no expiry", "₹9,999", "₹19,999", "Scale", "Custom", "Questions brands ask us", "Get my free audit", "Free growth audit"]) {
+  assert.ok(studioHtml.includes(text), `studio: missing page content: ${text}`);
+}
+for (const id of ["samples", "pricing", "audit"]) {
+  assert.ok(studioHtml.includes(`id="${id}"`), `studio: missing legacy anchor #${id}`);
+}
+assert.ok(studioHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "studio: Calendly CTA missing");
 
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");
