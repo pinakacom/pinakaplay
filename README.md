@@ -59,16 +59,15 @@ Production is GitHub Pages. `.github/workflows/pages.yml` builds the static expo
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 2. **Settings → Pages → Custom domain: `pinakaplay.cloud`**, then tick *Enforce HTTPS*. GitHub provisions the certificate; it can take a few minutes to an hour.
-3. **DNS at your registrar** — verify the current values in GitHub's docs before pasting, they occasionally change:
+3. **DNS in Cloudflare** — the zone is already there (`jillian.ns` / `odin.ns`). Point the apex at GitHub Pages and keep the records **DNS only** for the first deploy; the certificate is more reliable that way. Full runbook, including the proxied setup, short redirects and headers: `cloudflare/README.md`.
 
    | Type | Name | Value |
    |---|---|---|
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | AAAA | `@` | `2606:50c0:8000::153` |
-   | CNAME | `www` | `pinakacom.github.io` |
+   | A | `@` | `185.199.108.153` · `.109.153` · `.110.153` · `.111.153` |
+   | AAAA | `@` | `2606:50c0:8000::153` (through `::8003::153`) |
+
+   Remove the old `A @ → 2.57.91.91` (a Hostinger parked page) and leave `www` unset until the
+   apex works.
 
    `public/CNAME` pins the domain inside the build, so a deploy cannot silently fall back to `pinakacom.github.io`.
 
@@ -83,12 +82,14 @@ Pages serves static files from a single host, so parts of the original architect
 | Not available | Instead |
 |---|---|
 | `labs.pinakaplay.cloud`, `shop.` … | `pinakaplay.cloud/labs`, `/shop`, `/studio`, `/books` |
-| `gcc.` / `cfo.` / `tech.` short redirects | link to the full path |
+| `gcc.` / `cfo.` / `tech.` short redirects | link to the full path — or add them in Cloudflare, see `cloudflare/` |
 | `src/proxy.ts` middleware | never executed; the build sets `NEXT_PUBLIC_SUBDOMAINS=false` |
-| Custom response headers (HSTS, `nosniff`, CSP) | GitHub owns headers on this host |
+| Custom response headers (HSTS, `nosniff`, CSP) | set them at Cloudflare instead — `cloudflare/README.md` |
 | `app.shop.`, `docs.shop.`, `*.store.` | separate applications, separate deployments |
 
-If subdomains are needed later, the two options are Cloudflare in front of Pages (free, and you can map `labs.` onto the same project) or moving to Vercel. Both are hosting decisions, not code changes — the code supports either through `NEXT_PUBLIC_SUBDOMAINS`.
+The zone is already on Cloudflare (`jillian.ns` / `odin.ns`), so the redirects and security
+headers are available without leaving GitHub — they just require the records to be **proxied**
+rather than DNS-only. `cloudflare/README.md` has the records, the rules and the order to do it in.
 
 ### Branding on one domain
 
