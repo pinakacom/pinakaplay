@@ -199,9 +199,9 @@ export const labs: SiteContent = {
       hero: { eyebrow: "Pinaka Launchpad", titleA: "Your AI capability in India —", titleB: "pods, nano GCCs, GCCs.", intro: "We hire, set up and run your team, then transfer it to you when you're ready. One partner from your first AI engineer to your own Global Capability Centre.", primary: { label: "Find your starting point", path: "/contact" }, secondary: { label: "How the handover works", path: "/how-we-work" } },
       blocks: [
         { type: "stages", title: "Pick your stage", intro: "Most companies start small and grow. You can move up a stage without re-hiring.", items: [
-          { name: "AI Pods", size: "3–5 people", time: "Weeks", message: "Test it", who: "For companies trying their first AI use cases.", includes: ["ML / LLM engineers", "Use-case audit", "First pilot in production"] },
-          { name: "Nano GCCs", size: "10–30 people", time: "2–3 months", message: "Scale it", who: "For companies with proven use cases to scale.", includes: ["Engineers, data, MLOps, AI PM", "Platform and tooling", "Delivery management"] },
-          { name: "GCCs", size: "50+ people, own entity", time: "6–12 months", message: "Own it", who: "For global companies building an India centre.", includes: ["Entity, office, IT and security", "Leadership and team hiring", "Build-Operate-Transfer"] },
+          { name: "AI Pods", size: "3–5 people", time: "A few weeks", message: "Test it", who: "For companies trying their first AI use cases.", includes: ["ML / LLM engineers", "Use-case audit", "First pilot in production"] },
+          { name: "Nano GCCs", size: "10–30 people", time: "A few months", message: "Scale it", who: "For companies with proven use cases to scale.", includes: ["Engineers, data, MLOps, AI PM", "Platform and tooling", "Delivery management"] },
+          { name: "GCCs", size: "50+ people, own entity", time: "Half a year", message: "Own it", who: "For global companies building an India centre.", includes: ["Entity, office, IT and security", "Leadership and team hiring", "Build-Operate-Transfer"] },
         ] },
         { type: "features", title: "What we handle at every stage", cols: 3, items: [
           { icon: "users", title: "Hiring and assessment", text: "ML, LLM, data and MLOps engineers and AI product managers — technically assessed." },
