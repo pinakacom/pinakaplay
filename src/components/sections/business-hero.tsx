@@ -159,6 +159,19 @@ function GradTile({ icon, size = 36, radius = 12, main, light }: { icon: string;
   );
 }
 
+const TW = ["#C7FFFF", "#99FFFF", "#F6F2EB", "#EDE7DD"];
+
+function PaletteTile({ icon, size = 28, radius = 9, i = 0, ink }: { icon: string; size?: number; radius?: number; i?: number; ink: string }) {
+  return (
+    <span
+      className="inline-flex shrink-0 items-center justify-center"
+      style={{ width: size, height: size, borderRadius: radius, background: TW[i % TW.length], color: ink }}
+    >
+      <Icon name={icon} className="size-1/2" />
+    </span>
+  );
+}
+
 function Floating({ chip, navy, className, main, light }: { chip: Chip; navy: boolean; className: string; main: string; light: string }) {
   return (
     <div
@@ -439,7 +452,7 @@ export function BusinessHero({ site }: { site: Site }) {
           {/* text */}
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.06em]" style={{ color: NAVY, boxShadow: "0 2px 10px -4px rgba(3,56,85,0.25)" }}>
-              <GradTile icon={h.eyebrowIcon} size={20} radius={7} main={main} light={light} />
+              <PaletteTile icon={h.eyebrowIcon} size={20} radius={7} i={0} ink={main} />
               {h.eyebrow}
             </span>
 
@@ -458,9 +471,9 @@ export function BusinessHero({ site }: { site: Site }) {
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2">
-              {h.chips.map((c) => (
+              {h.chips.map((c, ci) => (
                 <span key={c.label} className="inline-flex items-center gap-1.5 rounded-full bg-white py-1 pl-1 pr-3 text-[12px] font-bold" style={{ color: NAVY, boxShadow: "0 2px 10px -4px rgba(3,56,85,0.25)" }}>
-                  <GradTile icon={c.icon} size={28} radius={9} main={main} light={light} />
+                  <PaletteTile icon={c.icon} size={28} radius={9} i={ci} ink={main} />
                   {c.label}
                 </span>
               ))}
@@ -488,7 +501,7 @@ export function BusinessHero({ site }: { site: Site }) {
                   ? { border: "1px solid transparent", background: `linear-gradient(135deg, ${NAVY}, ${light})` }
                   : { border: "1px solid #E7ECF2" }}
               >
-                <GradTile icon={t.icon} size={56} radius={18} main={main} light={light} />
+                <PaletteTile icon={t.icon} size={56} radius={18} i={i} ink={main} />
                 <p className="mt-4 text-[15px] font-bold" style={{ color: last ? "#fff" : NAVY }}>{t.label}</p>
               </div>
             );
