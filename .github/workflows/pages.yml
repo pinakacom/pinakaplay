@@ -29,6 +29,10 @@ jobs:
 
       - id: pages
         uses: actions/configure-pages@v5
+        with:
+          # Enables Pages on first run instead of failing with "Get Pages site failed".
+          # Requires the workflow's token to have pages: write, which it does below.
+          enablement: true
 
       - run: npm ci
 
