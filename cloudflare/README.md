@@ -81,7 +81,7 @@ Cloudflare → Rules → Transform Rules → **Modify Response Header**. Add as 
 These duplicate what `next.config.ts` sets for Vercel. That block has no effect on Pages, so
 Cloudflare is the only way to send them here.
 
-### Subdomains — the Worker in `cloudflare/worker/`
+### Subdomains — required, served by the Worker in `cloudflare/worker/`
 
 GitHub Pages serves one domain per repository, so `labs.pinakaplay.cloud` cannot be a second
 custom domain on the same site. `cloudflare/worker/` solves that on the free plan

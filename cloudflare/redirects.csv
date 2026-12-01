@@ -1,10 +1,18 @@
 source,target,status,note
-https://gcc.pinakaplay.cloud/*,https://pinakaplay.cloud/labs/launchpad,301,GCC short address
-https://launchpad.pinakaplay.cloud/*,https://pinakaplay.cloud/labs/launchpad,301,Launchpad short address
-https://tech.pinakaplay.cloud/*,https://pinakaplay.cloud/labs,301,Tech short address
-https://commerce.pinakaplay.cloud/*,https://pinakaplay.cloud/shop,301,Commerce short address
-https://marketing.pinakaplay.cloud/*,https://pinakaplay.cloud/studio,301,Marketing short address
-https://cfo.pinakaplay.cloud/*,https://pinakaplay.cloud/books/virtual-cfo,301,CFO short address
+https://gcc.pinakaplay.cloud/*,https://labs.pinakaplay.cloud/launchpad/,301,GCC short address
+https://launchpad.pinakaplay.cloud/*,https://labs.pinakaplay.cloud/launchpad/,301,Launchpad short address
+https://tech.pinakaplay.cloud/*,https://labs.pinakaplay.cloud/,301,Tech short address
+https://commerce.pinakaplay.cloud/*,https://shop.pinakaplay.cloud/,301,Commerce short address
+https://marketing.pinakaplay.cloud/*,https://studio.pinakaplay.cloud/,301,Marketing short address
+https://cfo.pinakaplay.cloud/*,https://books.pinakaplay.cloud/virtual-cfo/,301,CFO short address
 https://www.pinakaplay.cloud/*,https://pinakaplay.cloud/$1,301,www to apex
-https://pinakaplay.cloud/labs/gcc,https://pinakaplay.cloud/labs/launchpad,301,legacy path
-https://pinakaplay.cloud/labs/ai-team,https://pinakaplay.cloud/labs/launchpad,301,legacy path
+https://pinakaplay.cloud/labs,https://labs.pinakaplay.cloud/,301,path to subdomain
+https://pinakaplay.cloud/labs/*,https://labs.pinakaplay.cloud/$1,301,path to subdomain
+https://pinakaplay.cloud/shop,https://shop.pinakaplay.cloud/,301,path to subdomain
+https://pinakaplay.cloud/shop/*,https://shop.pinakaplay.cloud/$1,301,path to subdomain
+https://pinakaplay.cloud/studio,https://studio.pinakaplay.cloud/,301,path to subdomain
+https://pinakaplay.cloud/studio/*,https://studio.pinakaplay.cloud/$1,301,path to subdomain
+https://pinakaplay.cloud/books,https://books.pinakaplay.cloud/,301,path to subdomain
+https://pinakaplay.cloud/books/*,https://books.pinakaplay.cloud/$1,301,path to subdomain
+https://pinakaplay.cloud/labs/gcc,https://labs.pinakaplay.cloud/launchpad/,301,legacy path
+https://pinakaplay.cloud/labs/ai-team,https://labs.pinakaplay.cloud/launchpad/,301,legacy path

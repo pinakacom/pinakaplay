@@ -11,7 +11,9 @@ const SITES = new Set(["labs", "shop", "studio", "books"]);
 
 /** Served from the apex root, never under a site prefix. */
 const ROOT_PREFIXES = ["/_next/", "/media/", "/brand/"];
-const ROOT_FILES = new Set(["/icon.svg", "/favicon.ico", "/robots.txt", "/sitemap.xml"]);
+// /sitemap.xml is per site (labs.pinakaplay.cloud/sitemap.xml -> pinakaplay.cloud/labs/sitemap.xml),
+// because a sitemap may only list URLs on its own host.
+const ROOT_FILES = new Set(["/icon.svg", "/favicon.ico", "/robots.txt"]);
 
 /** Routes that are files, so they must not gain a trailing slash. */
 const NO_TRAILING_SLASH = new Set(["/opengraph-image"]);
