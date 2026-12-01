@@ -10,13 +10,13 @@ export function Logo({ site, invert = false }: { site: SiteKey; invert?: boolean
       <span className="flex flex-col leading-none">
         <span className={`font-sans text-[17px] font-semibold tracking-[-0.02em] ${invert ? "text-white" : "text-night"}`}>
           {isGroup ? (
-            <>Pinaka <span className="font-medium">Intelligence</span></>
+            <>Pinaka <span style={{ color: invert ? "var(--color-ice)" : "var(--color-blue)" }}>Play</span></>
           ) : (
             <>Pinaka <span style={{ color: invert ? "#fff" : meta.accent }}>{meta.short}</span></>
           )}
         </span>
         {!isGroup && (
-          <span className={`mt-1 text-[10px] font-medium tracking-wide ${invert ? "text-haze" : "text-mute"}`}>by Pinaka Intelligence</span>
+          <span className={`mt-1 text-[10px] font-medium tracking-wide ${invert ? "text-haze" : "text-mute"}`}>by Pinaka Play</span>
         )}
       </span>
     </a>

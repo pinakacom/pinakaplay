@@ -18,7 +18,7 @@ export const labs: SiteContent = {
       eyebrow: "Pinaka Labs",
       titleA: "AI, ERP and products —",
       titleB: "built to run, not just to demo.",
-      intro: "We design, build and support the systems growing companies run on: AI infrastructure, ERP and new products. And with Launchpad, we build your AI team or GCC in India.",
+      intro: "We design, build and support the systems growing companies run on: AI infrastructure and agents, AI-native ERP and new products. And with Launchpad, we build your AI team or GCC in India.",
       card: { kind: "chat", prompt: "Why is our AI pilot still not in production?", title: "Here's the shortest path to production.", items: ["Fix the data pipeline feeding the model", "Add evaluation and guardrails before launch", "Roll out to one team, then scale"] },
     },
     marquee: { label: "Platforms our engineers work with", items: ["AWS", "Microsoft Azure", "Google Cloud", "Kubernetes", "PostgreSQL", "Odoo", "NetSuite", "SAP Business One", "Zoho", "Microsoft Dynamics", "Python", "TypeScript"] },
@@ -107,7 +107,9 @@ export const labs: SiteContent = {
       meta: { title: "AI Infrastructure — Pinaka Labs", description: "LLM deployment, RAG and data pipelines, MLOps, cloud and GPU setup, AI security and governance." },
       hero: { eyebrow: "AI Infrastructure", titleA: "Take AI from pilot", titleB: "to production.", intro: "We build the data, model and cloud foundations that let AI work reliably for real users — secure, observable and affordable.", primary: { label: "Book an AI infra assessment", path: "/contact" }, secondary: { label: "See the 8-week playbook", path: "/playbooks" } },
       blocks: [
-        { type: "features", title: "What we build", cols: 3, items: [
+        { type: "features", title: "What we build", cols: 4, items: [
+          { icon: "zap", title: "Autonomous AI agents", text: "Agents that reason, decide and act across your systems — with governed actions and approvals." },
+          { icon: "line-chart", title: "Data and intelligence", text: "Connect your data sources into insights, forecasts and recommendations." },
           { icon: "sparkles", title: "LLM and GenAI deployment", text: "Choose, host and integrate models — hosted APIs or open models in your cloud." },
           { icon: "database", title: "RAG and data pipelines", text: "Connect AI to your documents and systems with retrieval that stays accurate." },
           { icon: "workflow", title: "MLOps", text: "Versioning, evaluation, deployment and monitoring for every model." },

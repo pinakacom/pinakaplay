@@ -1,27 +1,37 @@
 import { ArrowRight, Check } from "lucide-react";
-import type { Block, PageContent } from "@/content/types";
+import type { Block, Chip, PageContent } from "@/content/types";
+import type { ImgKey } from "@/content/images";
+import { FloatChip, Photo } from "./visuals";
 import { IconTile } from "../Icon";
 import { LeadForm } from "../forms/LeadForm";
 import { Faq, NotchedCards, Steps } from "./home";
 import { resolve, href, SITES, type SiteKey } from "@/lib/sites";
 
-export function PageHero({ data, site }: { data: PageContent["hero"]; site: SiteKey }) {
+export function PageHero({ data, site, image, chips }: { data: PageContent["hero"]; site: SiteKey; image: ImgKey; chips: Chip[] }) {
   const meta = SITES[site];
   const accent = site === "group" ? "var(--color-blue)" : meta.accent;
   return (
     <section className="bg-sand">
-      <div className="container-x py-16 md:py-24">
-        <p className="eyebrow" style={{ color: accent }}>{data.eyebrow}</p>
-        <h1 className="h-display mt-3 max-w-[820px] text-night">
-          {data.titleA} <span className="text-mute">{data.titleB}</span>
-        </h1>
-        <p className="mt-5 max-w-[620px] text-[17px] text-slate">{data.intro}</p>
-        {(data.primary || data.secondary) && (
+      <div className="container-x grid items-center gap-12 py-16 md:py-20 lg:grid-cols-[1.05fr_0.95fr]">
+        <div>
+          <p className="eyebrow" style={{ color: accent }}>{data.eyebrow}</p>
+          <h1 className="h-display mt-3 max-w-[640px] text-night">
+            {data.titleA} <span className="text-mute">{data.titleB}</span>
+          </h1>
+          <p className="mt-5 max-w-[560px] text-[17px] text-slate">{data.intro}</p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
-            {data.primary && <a href={resolve(data.primary.path, site)} className="btn-primary h-11 px-5">{data.primary.label}</a>}
+            <a href={resolve(data.primary?.path ?? meta.primaryCta.path, site)} className="btn-primary h-11 px-5">{data.primary?.label ?? meta.primaryCta.label}</a>
             {data.secondary && <a href={resolve(data.secondary.path, site)} className="link-arrow text-night">{data.secondary.label} <ArrowRight className="size-4" /></a>}
           </div>
-        )}
+        </div>
+        <div className="relative">
+          <div className="aspect-[4/3] overflow-hidden rounded-[28px]">
+            <Photo k={image} eager sizes="(min-width: 1024px) 45vw, 100vw" />
+          </div>
+          {chips[0] && <FloatChip chip={chips[0]} accent={accent} className="absolute -bottom-5 left-4 sm:left-[-20px]" />}
+          {chips[1] && <FloatChip chip={chips[1]} delay={1.5} className="absolute right-4 top-5 hidden sm:flex sm:right-[-16px]" />}
+          <span className="absolute -right-3 -bottom-3 -z-0 hidden size-20 rounded-3xl lg:block" style={{ background: accent, opacity: 0.18 }} aria-hidden="true" />
+        </div>
       </div>
     </section>
   );
@@ -37,9 +47,9 @@ function Head({ eyebrow, title, intro, center = false, dark = false }: { eyebrow
   );
 }
 
-export function Blocks({ blocks, site }: { blocks: Block[]; site: SiteKey }) {
+export function Blocks({ blocks, site, offset = 0 }: { blocks: Block[]; site: SiteKey; offset?: number }) {
   // Alternate Paper and Sand for light blocks so sections stay distinct.
-  let light = 0;
+  let light = offset;
   return (
     <>
       {blocks.map((b, i) => {

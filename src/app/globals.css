@@ -42,6 +42,12 @@
   --animate-spin-slow: spin 60s linear infinite;
   --animate-pulse-soft: pulse-soft 2s ease-in-out infinite;
   --animate-blink: blink 1s step-end infinite;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
 
   @keyframes marquee {
     0% { transform: translateX(0); }
@@ -88,6 +94,16 @@
 .notch-chevron > *:first-child { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
 @media (max-width: 767px) {
   .notch-chevron > * { clip-path: none !important; }
+}
+
+/* Animated flow track: a dashed line with a dot travelling along it. Vertical on mobile, horizontal from md. */
+.flow-track { background: repeating-linear-gradient(180deg, var(--color-mute) 0 4px, transparent 4px 9px); opacity: 1; }
+.flow-dot { position: absolute; left: 50%; top: 0; width: 10px; height: 10px; margin-left: -5px; border-radius: 9999px; box-shadow: 0 0 0 4px rgb(255 255 255 / 0.9); animation: flow-y 2.4s ease-in-out infinite; }
+@keyframes flow-y { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 10px); opacity: 0; } }
+@keyframes flow-x { 0% { left: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { left: calc(100% - 10px); opacity: 0; } }
+@media (min-width: 768px) {
+  .flow-track { background: repeating-linear-gradient(90deg, var(--color-mute) 0 4px, transparent 4px 9px); }
+  .flow-dot { top: 50%; left: 0; margin-left: 0; margin-top: -5px; animation-name: flow-x; }
 }
 
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 400ms ease-out, transform 400ms ease-out; }

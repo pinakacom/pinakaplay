@@ -29,7 +29,7 @@ export function siteSlugPages(site: SiteKey) {
     Page: async function SlugPage({ params }: SlugParams) {
       const page = find((await params).slug);
       if (!page) notFound();
-      return <PageTemplate site={site} data={page} />;
+      return <PageTemplate site={site} data={page} index={CONTENT[site].pages.indexOf(page)} />;
     },
   };
 }

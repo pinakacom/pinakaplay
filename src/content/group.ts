@@ -4,11 +4,11 @@ import { BUSINESS_OPTIONS, F, TRUST } from "./shared";
 export const group: SiteContent = {
   home: {
     meta: {
-      title: "Pinaka Intelligence — Build. Sell. Grow. Run.",
+      title: "Pinaka Play — Build. Sell. Grow. Run.",
       description: "One partner for your tech, commerce, marketing and finance. Pinaka Labs, Launchpad, Shop, Studio and Books.",
     },
     hero: {
-      eyebrow: "Pinaka Intelligence",
+      eyebrow: "Pinaka Play",
       titleA: "Build. Sell. Grow. Run.",
       titleB: "One partner for your whole business.",
       intro: "Tech and AI, a commerce platform, AI-native marketing and finance — four businesses, one team that already knows how the pieces fit together.",
@@ -112,8 +112,8 @@ export const group: SiteContent = {
   pages: [
     {
       slug: "about",
-      meta: { title: "About — Pinaka Intelligence", description: "Pinaka Intelligence runs four businesses — Labs, Shop, Studio and Books — as one partner for growing companies." },
-      hero: { eyebrow: "About us", titleA: "We're building the partner", titleB: "we wished we'd had.", intro: "Pinaka Intelligence brings tech, commerce, marketing and finance under one roof — so growing companies stop managing four vendors and start running one business." },
+      meta: { title: "About — Pinaka Play", description: "Pinaka Play runs four businesses — Labs, Shop, Studio and Books — as one partner for growing companies." },
+      hero: { eyebrow: "About us", titleA: "We're building the partner", titleB: "we wished we'd had.", intro: "Pinaka Play brings tech, commerce, marketing and finance under one roof — so growing companies stop managing four vendors and start running one business. Pinaka Play is a brand of Pinaka Intelligence." },
       blocks: [
         { type: "pillars", title: "Four businesses. One way of working.", intro: "Each business is run by specialists. All four share data, standards and one point of contact.", items: [
           { icon: "cpu", title: "Pinaka Labs", text: "AI infrastructure, ERP, product engineering and Launchpad.", path: "labs:/" },
@@ -126,16 +126,16 @@ export const group: SiteContent = {
           { icon: "workflow", title: "One team, one set of numbers", text: "Your store, your marketing and your books should agree. We make sure they do." },
           { icon: "handshake", title: "No lock-in", text: "Start small, leave any time, take everything with you." },
         ] },
-        { type: "features", eyebrow: "Leadership", title: "The people behind Pinaka", intro: "Founder and leadership profiles will be added here with photos, past experience and LinkedIn links.", cols: 3, items: [
-          { icon: "users", title: "Founder & CEO", text: "Profile coming soon." },
-          { icon: "users", title: "Head of Labs", text: "Profile coming soon." },
-          { icon: "users", title: "Head of Books", text: "Profile coming soon." },
+        { type: "features", eyebrow: "Leadership", title: "The people behind Pinaka Play", intro: "More leadership profiles will be added as the team grows.", cols: 3, items: [
+          { icon: "users", title: "Rahul Soni — Founder", text: "Founder of Pinaka Intelligence, the parent company of Pinaka Play.", path: "https://www.linkedin.com/in/rsoni001" },
+          { icon: "building", title: "Pinaka Intelligence", text: "AI-native decision intelligence and automation. Intelligence that moves business forward.", path: "https://pinakaintelligence.com" },
+          { icon: "message", title: "Talk to us", text: "Call or WhatsApp +91 96643 69464.", path: "https://wa.me/919664369464" },
         ] },
       ],
     },
     {
       slug: "careers",
-      meta: { title: "Careers — Pinaka Intelligence", description: "Join Pinaka Intelligence across Labs, Shop, Studio and Books." },
+      meta: { title: "Careers — Pinaka Play", description: "Join Pinaka Play across Labs, Shop, Studio and Books." },
       hero: { eyebrow: "Careers", titleA: "Do your best work", titleB: "with AI as your teammate.", intro: "We hire engineers, marketers, finance professionals and operators who want to work AI-native — and stay accountable for the result." },
       blocks: [
         { type: "features", title: "Teams we hire for", cols: 4, items: [
@@ -149,7 +149,7 @@ export const group: SiteContent = {
     },
     {
       slug: "founding-clients",
-      meta: { title: "Founding clients — Pinaka Intelligence", description: "Launch pricing, a fixed-scope pilot and direct founder access for our first clients." },
+      meta: { title: "Founding clients — Pinaka Play", description: "Launch pricing, a fixed-scope pilot and direct founder access for our first clients." },
       hero: { eyebrow: "Founding client programme", titleA: "Be one of our first clients.", titleB: "Get our best people and launch pricing.", intro: "We're taking a limited number of founding clients in each business. You get more of our attention than anyone ever will again — in return for honest feedback." },
       blocks: [
         { type: "features", title: "What founding clients get", cols: 4, items: [
@@ -164,7 +164,7 @@ export const group: SiteContent = {
     },
     {
       slug: "blog",
-      meta: { title: "Blog — Pinaka Intelligence", description: "Guides and playbooks on AI, commerce, marketing and finance for growing companies." },
+      meta: { title: "Blog — Pinaka Play", description: "Guides and playbooks on AI, commerce, marketing and finance for growing companies." },
       hero: { eyebrow: "Blog", titleA: "Guides and playbooks", titleB: "for growing companies.", intro: "Practical writing on AI, commerce, marketing and finance from the teams at Pinaka. First posts are on the way." },
       blocks: [
         { type: "features", title: "Coming soon", intro: "Topics we're writing about first.", cols: 4, items: [
@@ -178,7 +178,7 @@ export const group: SiteContent = {
     },
     {
       slug: "contact",
-      meta: { title: "Contact — Pinaka Intelligence", description: "Talk to Pinaka Intelligence about tech, commerce, marketing or finance." },
+      meta: { title: "Contact — Pinaka Play", description: "Talk to Pinaka Play about tech, commerce, marketing or finance." },
       hero: { eyebrow: "Contact", titleA: "Tell us what you need.", titleB: "We'll point you to the right team.", intro: "A founder reads every message and replies within one working day." },
       blocks: [
         { type: "form", title: "Send us a message", intro: "Pick the business you're interested in, or choose \"Not sure yet\" and we'll help.", subject: "Website enquiry", submit: "Send message", aside: ["Reply within one working day", "NDA available on request", "Calls in English or Hindi"], fields: [F.name, F.email, F.company, F.phone, { name: "business", label: "What do you need?", type: "select", options: BUSINESS_OPTIONS, required: true }, F.message] },
@@ -186,18 +186,18 @@ export const group: SiteContent = {
     },
     {
       slug: "privacy",
-      meta: { title: "Privacy — Pinaka Intelligence", description: "How Pinaka Intelligence handles personal data." },
+      meta: { title: "Privacy — Pinaka Play", description: "How Pinaka Play and Pinaka Intelligence handle personal data." },
       hero: { eyebrow: "Legal", titleA: "Privacy policy", titleB: "(draft)", intro: "This page is a placeholder. The final policy must be reviewed by a lawyer before launch." },
       blocks: [
-        { type: "prose", title: "Summary", paragraphs: ["We collect the details you share through our forms — such as your name, work email, company and message — only to reply to you and provide our services.", "We do not sell personal data. We share it only with service providers who help us run our business, under contract.", "You can ask us to see, correct or delete your data at any time by writing to us."] },
+        { type: "prose", title: "Summary", paragraphs: ["Pinaka Play is a brand of Pinaka Intelligence, which is responsible for personal data collected on these websites. We collect the details you share through our forms — such as your name, work email, company and message — only to reply to you and provide our services.", "We do not sell personal data. We share it only with service providers who help us run our business, under contract.", "You can ask us to see, correct or delete your data at any time by writing to us."] },
       ],
     },
     {
       slug: "terms",
-      meta: { title: "Terms — Pinaka Intelligence", description: "Terms of use for Pinaka Intelligence websites." },
+      meta: { title: "Terms — Pinaka Play", description: "Terms of use for Pinaka Play websites." },
       hero: { eyebrow: "Legal", titleA: "Terms of use", titleB: "(draft)", intro: "This page is a placeholder. The final terms must be reviewed by a lawyer before launch." },
       blocks: [
-        { type: "prose", title: "Summary", paragraphs: ["These websites describe the services of Pinaka Intelligence and its businesses. Content is for information and is not an offer.", "Sample reports, plans and concept creatives on this site use dummy data and are labelled as samples.", "Engagements are governed by a separate written agreement."] },
+        { type: "prose", title: "Summary", paragraphs: ["Pinaka Play is a brand of Pinaka Intelligence. These websites describe the services of Pinaka Play and its businesses. Content is for information and is not an offer.", "Sample reports, plans and concept creatives on this site use dummy data and are labelled as samples.", "Engagements are governed by a separate written agreement."] },
       ],
     },
   ],

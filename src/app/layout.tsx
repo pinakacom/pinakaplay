@@ -7,9 +7,9 @@ import { BASE_DOMAIN } from "@/lib/sites";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://${BASE_DOMAIN}`),
-  title: { default: "Pinaka Intelligence — Build. Sell. Grow. Run.", template: "%s" },
-  description: "One partner for your tech, commerce, marketing and finance: Pinaka Labs, Shop, Studio and Books.",
-  openGraph: { siteName: "Pinaka Intelligence", type: "website", locale: "en_IN" },
+  title: { default: "Pinaka Play — Build. Sell. Grow. Run.", template: "%s" },
+  description: "Pinaka Play: one partner for your tech, commerce, marketing and finance: Pinaka Labs, Shop, Studio and Books.",
+  openGraph: { siteName: "Pinaka Play", type: "website", locale: "en_IN" },
 };
 
 export const viewport: Viewport = { themeColor: "#0A1554" };

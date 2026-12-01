@@ -68,7 +68,7 @@ export type FormField = {
 export type PageContent = {
   slug: string;
   meta: { title: string; description: string };
-  hero: { eyebrow: string; titleA: string; titleB: string; intro: string; primary?: Link; secondary?: Link };
+  hero: { eyebrow: string; titleA: string; titleB: string; intro: string; primary?: Link; secondary?: Link; image?: import("./images").ImgKey; chips?: Chip[] };
   blocks: Block[];
   cta?: { title: string; sub: string };
 };
@@ -76,4 +76,26 @@ export type PageContent = {
 export type SiteContent = {
   home: HomeContent;
   pages: PageContent[];
+};
+
+export type Chip = { icon: string; label: string; sub: string };
+
+export type Spotlight = {
+  eyebrow: string;
+  title: string;
+  text: string;
+  points: string[];
+  img: import("./images").ImgKey;
+  chip: Chip;
+  cta: Link;
+};
+
+export type SiteExtras = {
+  heroImage: import("./images").ImgKey;
+  heroChips: Chip[];
+  flow: { eyebrow: string; title: string; intro: string; nodes: { icon: string; label: string; sub: string }[] };
+  industries: { eyebrow: string; title: string; intro: string; items: { img: import("./images").ImgKey; title: string; text: string; path?: string }[] };
+  spotlights: Spotlight[];
+  pageImages: import("./images").ImgKey[];
+  showcase?: { eyebrow: string; title: string; intro: string; items: { site: SiteKey; img: import("./images").ImgKey; title: string; text: string; path: string; icon: string }[] };
 };

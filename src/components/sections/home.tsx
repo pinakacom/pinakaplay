@@ -1,16 +1,18 @@
 import { ArrowRight, ChevronDown } from "lucide-react";
 import Image from "next/image";
-import type { HomeContent, Feature } from "@/content/types";
+import type { HomeContent, Feature, Chip } from "@/content/types";
+import type { ImgKey } from "@/content/images";
+import { HeroCollage } from "./visuals";
 import { Icon, IconTile } from "../Icon";
 import { HeroCard } from "../motion/HeroCard";
 import { LeadInline } from "../forms/LeadInline";
 import { resolve, SITES, type SiteKey } from "@/lib/sites";
 
-export function Hero({ data, site }: { data: HomeContent["hero"]; site: SiteKey }) {
+export function Hero({ data, site, image, chips }: { data: HomeContent["hero"]; site: SiteKey; image: ImgKey; chips: Chip[] }) {
   const meta = SITES[site];
   return (
     <section className="bg-sand">
-      <div className="container-x grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1.05fr]">
+      <div className="container-x grid items-center gap-12 pb-24 pt-16 md:pt-24 lg:grid-cols-[0.95fr_1.05fr] lg:pb-32">
         <div>
           {data.eyebrow && <p className="eyebrow" style={{ color: site === "group" ? "var(--color-blue)" : meta.accent }}>{data.eyebrow}</p>}
           <h1 className="h-display mt-3 text-night">
@@ -22,7 +24,9 @@ export function Hero({ data, site }: { data: HomeContent["hero"]; site: SiteKey 
             {data.secondary?.label ?? meta.secondaryCta.label} <ArrowRight className="size-4" />
           </a>
         </div>
-        <HeroCard card={data.card} />
+        <HeroCollage image={image} chips={chips} site={site}>
+          <HeroCard card={data.card} />
+        </HeroCollage>
       </div>
     </section>
   );
@@ -97,7 +101,7 @@ export function ChevronGraphic() {
       <Image src="/brand/pinaka-mark.png" alt="" width={420} height={408} className="absolute -right-10 top-1/2 w-[420px] -translate-y-1/2 opacity-90" />
       <Image src="/brand/pinaka-mark.png" alt="" width={420} height={408} className="absolute right-[260px] top-1/2 w-[300px] -translate-y-1/2 opacity-30" />
       <div className="absolute left-10 top-1/2 max-w-[420px] -translate-y-1/2">
-        <p className="eyebrow text-ice">Pinaka Intelligence</p>
+        <p className="eyebrow text-ice">Pinaka Play</p>
         <p className="mt-3 font-sans text-[26px] font-semibold leading-8 tracking-[-0.02em] text-white">Build. Sell. Grow. Run. <span className="text-glow">One partner.</span></p>
       </div>
     </div>

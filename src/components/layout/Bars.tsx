@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
-import { href, SITES, CONTACT_EMAIL, type SiteKey } from "@/lib/sites";
+import { href, SITES, PARENT, type SiteKey } from "@/lib/sites";
 
 const SWITCH: { key: SiteKey; label: string }[] = [
-  { key: "group", label: "Pinaka Intelligence" },
+  { key: "group", label: "Pinaka Play" },
   { key: "labs", label: "Labs" },
   { key: "shop", label: "Shop" },
   { key: "studio", label: "Studio" },
@@ -29,7 +29,7 @@ export function GroupSwitcher({ site }: { site: SiteKey }) {
             );
           })}
         </nav>
-        <a href={`mailto:${CONTACT_EMAIL}`} className="hidden text-haze hover:text-white md:inline">{CONTACT_EMAIL}</a>
+        <a href={PARENT.whatsapp} className="hidden text-haze hover:text-white md:inline">WhatsApp {PARENT.phone}</a>
       </div>
     </div>
   );
