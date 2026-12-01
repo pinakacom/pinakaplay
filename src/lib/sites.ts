@@ -16,6 +16,21 @@ const TRAILING = process.env.NEXT_PUBLIC_TRAILING_SLASH === "true";
 const slash = (u: string) => (TRAILING && !u.endsWith("/") && !u.includes("#") ? `${u}/` : u);
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pinakaplay.cloud";
 
+/** Retired business detail routes now live as sections on their respective home pages. */
+export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
+  labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work", "contact"],
+  shop: ["features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "pricing", "integrations", "early-access", "demo"],
+  studio: ["ai-content", "performance", "samples", "pricing", "audit"],
+  books: ["bookkeeping", "finance-accounting", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
+};
+
+export const sectionId = (slug: string) => slug.replaceAll("/", "-");
+export function sectionFor(site: SiteKey, path: string): string | undefined {
+  if (site === "group") return;
+  const slug = path.replace(/^\/|\/$/g, "");
+  return BUSINESS_SECTIONS[site].includes(slug) ? sectionId(slug) : undefined;
+}
+
 /** Parent company details (from pinakaintelligence.com). Fill the address and legal name before launch. */
 export const PARENT = {
   name: "Pinaka Intelligence",
@@ -35,12 +50,17 @@ export const PARENT = {
 
 /**
  * Build a link to a page on one of the sites.
- * Production (NEXT_PUBLIC_SUBDOMAINS=true): https://labs.pinakaplay.cloud/erp
- * Local / preview: /labs/erp
+ * Business detail paths resolve to their home-page anchors. Other paths (such as
+ * group/company pages) keep their original URL in both subdomain and path mode.
  */
 export function href(site: SiteKey, path = "/"): string {
   const p = path.startsWith("/") ? path : `/${path}`;
   if (path.startsWith("http") || path.startsWith("mailto:") || path.startsWith("tel:") || path.startsWith("#")) return path;
+  const section = sectionFor(site, p);
+  if (section) {
+    const root = href(site, "/");
+    return `${root.endsWith("/") ? root : `${root}/`}#${section}`;
+  }
   if (USE_SUBDOMAINS) {
     const host = site === "group" ? BASE_DOMAIN : `${site}.${BASE_DOMAIN}`;
     return `https://${host}${p === "/" ? "" : p}`;
@@ -170,6 +190,8 @@ export function resolve(target: string, defaultSite: SiteKey = "group"): string 
   const m = target.match(/^(group|labs|shop|studio|books):(.*)$/);
   const site = (m ? m[1] : defaultSite) as SiteKey;
   const path = (m ? m[2] : target) || "/";
+  const section = sectionFor(site, path);
+  if (section) return site === defaultSite ? `#${section}` : href(site, path);
   // Links within the current site stay relative: same origin, so next/link can navigate client-side.
   // Cross-site links keep the full subdomain URL.
   if (site === defaultSite) return slash(`${BASE_PATH}${path.startsWith("/") ? path : `/${path}`}`);

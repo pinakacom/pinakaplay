@@ -34,7 +34,7 @@ const OG_COPY: Record<SiteKey, { title: string; sub: string }> = {
  */
 export function ogImage(site: SiteKey) {
   const s = SITES[site];
-  const accent = site === "group" ? "#0019ff" : s.accent;
+  const accent = site === "group" ? "#0E5A85" : s.accent;
   const copy = OG_COPY[site];
   const host = site === "group" ? "pinakaplay.cloud" : `${site}.pinakaplay.cloud`;
 

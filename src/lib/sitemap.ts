@@ -27,7 +27,7 @@ export function siteEntries(site: SiteKey): MetadataRoute.Sitemap {
     },
   ];
 
-  for (const page of CONTENT[site].pages) {
+  for (const page of site === "group" ? CONTENT[site].pages : []) {
     entries.push({
       url: withSlash(productionUrl(site, `/${page.slug}`)),
       changeFrequency: "monthly",

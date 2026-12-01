@@ -129,11 +129,13 @@ custom domain on the same site. `cloudflare/worker/` solves that on the free pla
 (100k requests/day): it rewrites host → path at the edge.
 
 ```
-labs.pinakaplay.cloud/erp         -> pinakaplay.cloud/labs/erp/
+labs.pinakaplay.cloud/erp         -> 301 labs.pinakaplay.cloud/#erp
+labs.pinakaplay.cloud/            -> pinakaplay.cloud/labs/
 labs.pinakaplay.cloud/_next/x.js  -> pinakaplay.cloud/_next/x.js
 ```
 
-The mapping is a pure function (`mapPath`) covered by 11 tests — `npm test` in that directory,
+The origin mapping is a pure function (`mapPath`), while `retiredSection` identifies
+consolidated pages for an early 301. Both are covered by `npm test` in that directory,
 no Cloudflare account needed. The cases that actually bite:
 
 | Request | Mapped |
@@ -155,6 +157,13 @@ cd cloudflare/worker
 npm test          # 11 passing
 npx wrangler deploy
 ```
+
+Business detail routes have been consolidated into their home-page sections. The Worker now
+returns a 301 from old business URLs (including nested Shop solutions and form URLs) to the
+corresponding home-page fragment, preserving query strings. Deploy the Pages artifact and
+Worker together after review; until the Worker is updated, the exported old URLs serve
+noindex redirect-only fallback pages rather than duplicate content. Group/company pages
+remain separate.
 
 **DNS** — each subdomain needs a proxied record for the route to fire. A proxied `AAAA` → `100::`
 is the usual "Worker only, no origin" pattern; a proxied `CNAME` → `pinakaplay.cloud` also works.

@@ -2,24 +2,10 @@ import { Logo } from "./Logo";
 import { SiteLink } from "../SiteLink";
 import { href, SITES, CONTACT_EMAIL, PARENT, type SiteKey } from "@/lib/sites";
 
-const COLUMNS: { site: SiteKey; links: { label: string; path: string }[] }[] = [
-  { site: "labs", links: [
-    { label: "AI Infrastructure", path: "/ai-infrastructure" }, { label: "ERP", path: "/erp" }, { label: "Product", path: "/product" },
-    { label: "Launchpad", path: "/launchpad" }, { label: "Playbooks", path: "/playbooks" }, { label: "How we work", path: "/how-we-work" },
-  ] },
-  { site: "shop", links: [
-    { label: "Features", path: "/features" }, { label: "D2C", path: "/solutions/d2c" }, { label: "Retail", path: "/solutions/retail" },
-    { label: "Food & beverage", path: "/solutions/food-and-beverage" }, { label: "Pricing", path: "/pricing" }, { label: "Early access", path: "/early-access" },
-  ] },
-  { site: "studio", links: [
-    { label: "AI Content", path: "/ai-content" }, { label: "Performance", path: "/performance" }, { label: "Samples", path: "/samples" },
-    { label: "Pricing", path: "/pricing" }, { label: "Free audit", path: "/audit" },
-  ] },
-  { site: "books", links: [
-    { label: "Bookkeeping", path: "/bookkeeping" }, { label: "Finance & accounting", path: "/finance-accounting" }, { label: "FP&A", path: "/fpa" },
-    { label: "Virtual CFO", path: "/virtual-cfo" }, { label: "Sample reports", path: "/sample-reports" }, { label: "Health-check", path: "/health-check" },
-  ] },
-];
+const COLUMNS = (["labs", "shop", "studio", "books"] as const).map((site) => ({
+  site,
+  links: SITES[site].nav.map(({ label, path }) => ({ label, path: path.split(":")[1] })),
+}));
 
 const COMPANY = [
   { label: "About", path: "/about" }, { label: "Founding clients", path: "/founding-clients" }, { label: "Careers", path: "/careers" },

@@ -1,5 +1,5 @@
 import type { HomeContent, PageContent } from "@/content/types";
-import type { SiteKey } from "@/lib/sites";
+import { type SiteKey, type BusinessSite } from "@/lib/sites";
 import { EXTRAS } from "@/content/extras";
 import { SiteShell } from "./layout/SiteShell";
 import { CtaBand, Diagram, Faq, Hero, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
@@ -33,10 +33,10 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
         <>
           <SectionNav site={site} />
           <Marquee data={data.marquee} />
-          <div id="overview" className="scroll-mt-32">{x.showcase && <BusinessBento data={x.showcase} />}</div>
+          <div id="overview" data-nav-section="overview" className="scroll-mt-32">{x.showcase && <BusinessBento data={x.showcase} />}</div>
           <ProblemStory {...data.problem} />
-          <div id="services" className="scroll-mt-32"><Pillars data={data.pillars} site={site} /></div>
-          <div id="process" className="scroll-mt-32">
+          <div id="services" data-nav-section="services" className="scroll-mt-32"><Pillars data={data.pillars} site={site} /></div>
+          <div id="process" data-nav-section="process" className="scroll-mt-32">
             <FlowDiagram data={x.flow} site={site} />
             <Spotlight data={x.spotlights[0]} site={site} tone="paper" />
           </div>
@@ -46,26 +46,28 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
           <Diagram data={data.diagram} site={site} />
           <Steps {...data.steps} />
           <Spotlight data={x.spotlights[2]} site={site} tone="sand" />
-          <div id="proof" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
+          <div id="proof" data-nav-section="proof" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
         </>
       ) : (
         <>
-          {/* Business pages: six anchored bands behind a sticky in-page menu.
-              tools -> overview -> services -> process -> proof */}
+          {/* Each business page contains its complete detail content on one continuous scroll. */}
           <SectionNav site={site} />
           <Marquee data={data.marquee} />
-          <div id="overview" className="scroll-mt-32"><Pillars data={data.pillars} site={site} /></div>
-          <CategoryBands site={site} />
-          <div id="process" className="scroll-mt-32">
+          <div id="overview" data-nav-section="" className="scroll-mt-32">
+            <Pillars data={data.pillars} site={site} />
+            <ProductTabs data={data.tabs} site={site} />
+          </div>
+          <div id="services" className="scroll-mt-32"><CategoryBands site={site as BusinessSite} /></div>
+          <div id="process" data-nav-section="" className="scroll-mt-32">
             <FlowDiagram data={x.flow} site={site} />
             <Steps {...data.steps} />
           </div>
-          <div id="proof" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
+          <div id="proof" data-nav-section="" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
         </>
       )}
-      <div id="trust" className="scroll-mt-32"><Trust items={data.trust} /></div>
-      <div id="questions" className="scroll-mt-32"><Faq items={data.faq} /></div>
-      <CtaBand title={data.cta.title} sub={data.cta.sub} site={site} />
+      <div id="trust" data-nav-section={site === "group" ? "trust" : ""} className="scroll-mt-32"><Trust items={data.trust} /></div>
+      <div id="questions" data-nav-section={site === "group" ? "questions" : ""} className="scroll-mt-32"><Faq items={data.faq} /></div>
+      <div data-nav-section=""><CtaBand title={data.cta.title} sub={data.cta.sub} site={site} /></div>
     </SiteShell>
   );
 }

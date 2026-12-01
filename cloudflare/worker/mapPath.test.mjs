@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mapPath } from "./index.js";
+import worker, { mapPath, retiredSection } from "./index.js";
 
 const labs = "labs.pinakaplay.cloud";
 const shop = "shop.pinakaplay.cloud";
@@ -41,7 +41,7 @@ test("assets stay at the apex root", () => {
 
 test("root files stay at the apex root", () => {
   assert.deepEqual(mapPath(labs, "/robots.txt").path, "/robots.txt");
-  assert.deepEqual(mapPath(labs, "/icon.svg").path, "/icon.svg");
+  assert.deepEqual(mapPath(labs, "/icon.png").path, "/icon.png");
 });
 
 test("sitemap is per site, so each host lists only its own URLs", () => {
@@ -76,4 +76,18 @@ test("idempotent: mapping a mapped path changes nothing", () => {
   const first = mapPath(labs, "/erp");
   const second = mapPath(labs, first.path);
   assert.equal(second.path, first.path);
+});
+
+test("old business pages have a matching in-page destination", () => {
+  assert.equal(retiredSection("labs", "/erp/"), "erp");
+  assert.equal(retiredSection("shop", "/solutions/d2c"), "solutions-d2c");
+  assert.equal(retiredSection("books", "/health-check"), "health-check");
+  assert.equal(retiredSection("labs", "/_next/static/a.js"), null);
+  assert.equal(retiredSection("group", "/about"), null);
+});
+
+test("old page URL redirects before fetching the origin, preserving query", async () => {
+  const res = await worker.fetch(new Request("https://shop.pinakaplay.cloud/solutions/d2c/?campaign=1"));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("Location"), "https://shop.pinakaplay.cloud/?campaign=1#solutions-d2c");
 });
