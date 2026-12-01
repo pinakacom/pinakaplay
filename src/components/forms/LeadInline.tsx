@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { resolve, SITES, type SiteKey } from "@/lib/sites";
 
 /** Email field with the button inside (Triple Whale style). Sends the visitor to the site's main form with the email filled in. */
-export function LeadInline({ site, buttonLabel, dark = false }: { site: SiteKey; buttonLabel: string; dark?: boolean }) {
+export function LeadInline({ site, buttonLabel, mobileButtonLabel = "Start", dark = false }: { site: SiteKey; buttonLabel: string; mobileButtonLabel?: string; dark?: boolean }) {
   const id = useId();
   const target = resolve(SITES[site].primaryCta.path, site);
   return (
@@ -26,7 +26,7 @@ export function LeadInline({ site, buttonLabel, dark = false }: { site: SiteKey;
       />
       <button type="submit" className="btn-dark h-10 px-3 sm:px-4">
         <span className="hidden sm:inline">{buttonLabel}</span>
-        <span className="sm:hidden">Start</span>
+        <span className="sm:hidden">{mobileButtonLabel}</span>
         <ArrowRight className="size-4" aria-hidden="true" />
       </button>
     </form>

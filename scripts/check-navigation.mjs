@@ -25,10 +25,16 @@ for (const [site, menu] of Object.entries(sections)) {
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 1, `${site}: retired detail URLs in sitemap`);
 }
 
+const groupHtml = readFileSync("out/index.html", "utf8");
 for (const id of ["overview", "services", "process", "proof", "trust", "questions"]) {
-  const html = readFileSync("out/index.html", "utf8");
-  assert.ok(html.includes(`id="${id}"`) && html.includes(`href="#${id}"`), `group: missing #${id}`);
+  assert.ok(groupHtml.includes(`id="${id}"`) && groupHtml.includes(`href="#${id}"`), `group: missing #${id}`);
 }
+for (const name of ["Labs", "Launchpad", "Shop", "Studio", "Books"]) {
+  assert.ok(groupHtml.includes(name), `group hero: missing ${name} tile`);
+}
+assert.ok(groupHtml.includes("One team behind all five"), "group hero: missing connected hub bar");
+assert.ok(groupHtml.includes("One partner for your whole business."), "group hero: missing concept A headline");
+assert.match(groupHtml, /href="(?:https:\/\/labs\.pinakaplay\.cloud\/|\/labs\/?)#launchpad"/, "group hero: Launchpad link should reach its section");
 
 const oldPage = readFileSync("out/labs/erp/index.html", "utf8");
 assert.ok(oldPage.includes("noindex"), "legacy page must not be indexed");

@@ -2,8 +2,9 @@ import type { HomeContent, PageContent } from "@/content/types";
 import { type SiteKey, type BusinessSite } from "@/lib/sites";
 import { EXTRAS } from "@/content/extras";
 import { SiteShell } from "./layout/SiteShell";
-import { CtaBand, Diagram, Faq, Hero, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
+import { CtaBand, Diagram, Faq, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
 import { BusinessHero } from "./sections/business-hero";
+import { GroupHero } from "./sections/group-hero";
 import { SectionNav } from "./sections/section-nav";
 import { CategoryBands } from "./sections/category-bands";
 import { SummaryTable } from "./sections/summary-table";
@@ -23,7 +24,7 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
     <SiteShell site={site}>
       {site === "group" ? (
         <>
-          <Hero data={data.hero} site={site} chips={x.heroChips} />
+          <GroupHero data={data.hero} />
           <SummaryTable />
         </>
       ) : (
