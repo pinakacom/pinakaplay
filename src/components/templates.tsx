@@ -5,6 +5,7 @@ import { SiteShell } from "./layout/SiteShell";
 import { CtaBand, Diagram, Faq, Hero, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
 import { BusinessHero } from "./sections/business-hero";
 import { GroupHero } from "./sections/group-hero";
+import { SectionNav } from "./sections/section-nav";
 import { Blocks, PageHero } from "./sections/blocks";
 import { AlsoFromPinaka, BusinessBento, FlowDiagram, IndustriesGrid, Spotlight } from "./sections/visuals";
 import { ProblemStory } from "./motion/ProblemStory";
@@ -42,18 +43,21 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
         </>
       ) : (
         <>
-          {/* Business pages: fewer bands, one idea each, no photography.
-              tools -> four pillars -> product tabs -> one flow -> how we work -> proof */}
+          {/* Business pages: six anchored bands behind a sticky in-page menu.
+              tools -> overview -> services -> process -> proof */}
+          <SectionNav site={site} />
           <Marquee data={data.marquee} />
-          <Pillars data={data.pillars} site={site} />
-          <ProductTabs data={data.tabs} site={site} />
-          <FlowDiagram data={x.flow} site={site} />
-          <Steps {...data.steps} />
-          <Proof data={data.proof} site={site} />
+          <div id="overview" className="scroll-mt-32"><Pillars data={data.pillars} site={site} /></div>
+          <div id="services" className="scroll-mt-32"><ProductTabs data={data.tabs} site={site} /></div>
+          <div id="process" className="scroll-mt-32">
+            <FlowDiagram data={x.flow} site={site} />
+            <Steps {...data.steps} />
+          </div>
+          <div id="proof" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
         </>
       )}
-      <Trust items={data.trust} />
-      <Faq items={data.faq} />
+      <div id="trust" className="scroll-mt-32"><Trust items={data.trust} /></div>
+      <div id="questions" className="scroll-mt-32"><Faq items={data.faq} /></div>
       <CtaBand title={data.cta.title} sub={data.cta.sub} site={site} />
     </SiteShell>
   );
