@@ -175,6 +175,7 @@ function PaletteTile({ icon, size = 28, radius = 9, i = 0 }: { icon: string; siz
 function Floating({ chip, navy, className, main, light }: { chip: Chip; navy: boolean; className: string; main: string; light: string }) {
   return (
     <div
+      aria-hidden="true"
       className={`absolute hidden min-[900px]:flex items-center gap-2 whitespace-nowrap rounded-[14px] px-2.5 py-2 text-[11.5px] font-bold shadow-[0_14px_34px_-14px_rgba(3,56,85,0.45)] ${className}`}
       style={navy ? { background: NAVY, color: "#fff" } : { background: "#fff", color: NAVY, border: `1px solid ${LINE}` }}
     >
@@ -297,40 +298,42 @@ function LabsObject({ main, light }: { main: string; light: string }) {
 
 function BooksObject({ main, light }: { main: string; light: string }) {
   return (
-    <Mockup title="Books · month-end close" main={main} light={light} rail={["layout", "file", "calendar", "line-chart", "users"]}>
-      <div className="grid grid-cols-3 gap-2.5">
-        <Kpi icon="wallet" label="Cash" value="[Cash]" main={main} light={light} />
-        <Kpi icon="receipt" label="Receivables" value="[Amount]" main={main} light={light} />
-        <Kpi icon="clock" label="Runway" value="[n] mo" main={main} light={light} />
-      </div>
-      <div className="mt-3 rounded-xl p-3" style={{ border: "1px solid #EEF0F3" }}>
-        <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-[0.06em]" style={{ color: MUTED }}>
-          <span>Cash</span><span>Forecast</span>
+    <div role="img" aria-label="Illustration: a month-end close console showing cash, receivables, runway and reconciled books">
+      <Mockup title="Books · month-end close" main={main} light={light} rail={["layout", "file", "calendar", "line-chart", "users"]}>
+        <div className="grid grid-cols-3 gap-2.5">
+          <Kpi icon="wallet" label="Cash" value="[Cash]" main={main} light={light} />
+          <Kpi icon="receipt" label="Receivables" value="[Amount]" main={main} light={light} />
+          <Kpi icon="clock" label="Runway" value="[n] mo" main={main} light={light} />
         </div>
-        <svg viewBox="0 0 300 56" className="mt-1 w-full" aria-hidden="true">
-          <defs>
-            <linearGradient id="cashfill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={main} stopOpacity="0.22" />
-              <stop offset="100%" stopColor={main} stopOpacity="0" />
-            </linearGradient>
-          </defs>
-          <path d="M0 46 L45 42 L90 44 L135 34 L180 30 L225 24 L225 56 L0 56 Z" fill="url(#cashfill)" />
-          <path d="M0 46 L45 42 L90 44 L135 34 L180 30 L225 24" fill="none" stroke={main} strokeWidth="2" />
-          <path d="M225 24 L300 12" fill="none" stroke={main} strokeWidth="2" strokeDasharray="4 3" />
-          <circle cx="225" cy="24" r="3.5" fill="#fff" stroke={main} strokeWidth="2" />
-        </svg>
-      </div>
-      <ul className="mt-3 space-y-2">
-        {["Bank reconciled", "Expenses sorted", "Report drafted"].map((t) => (
-          <li key={t} className="flex items-center gap-2 text-[12.5px]" style={{ color: BODY }}>
-            <span className="flex size-4 items-center justify-center rounded-full text-white" style={{ background: main }}>
-              <Icon name="check" className="size-2.5" strokeWidth={3} />
-            </span>
-            {t}
-          </li>
-        ))}
-      </ul>
-    </Mockup>
+        <div className="mt-3 rounded-xl p-3" style={{ border: "1px solid #EEF0F3" }}>
+          <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-[0.06em]" style={{ color: MUTED }}>
+            <span>Cash</span><span>Forecast</span>
+          </div>
+          <svg viewBox="0 0 300 56" className="mt-1 w-full" aria-hidden="true">
+            <defs>
+              <linearGradient id="cashfill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor={main} stopOpacity="0.22" />
+                <stop offset="100%" stopColor={main} stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path d="M0 46 L45 42 L90 44 L135 34 L180 30 L225 24 L225 56 L0 56 Z" fill="url(#cashfill)" />
+            <path d="M0 46 L45 42 L90 44 L135 34 L180 30 L225 24" fill="none" stroke={main} strokeWidth="2" />
+            <path d="M225 24 L300 12" fill="none" stroke={main} strokeWidth="2" strokeDasharray="4 3" />
+            <circle cx="225" cy="24" r="3.5" fill="#fff" stroke={main} strokeWidth="2" />
+          </svg>
+        </div>
+        <ul className="mt-3 space-y-2">
+          {["Bank reconciled", "Expenses sorted", "Report drafted"].map((t) => (
+            <li key={t} className="flex items-center gap-2 text-[12.5px]" style={{ color: BODY }}>
+              <span className="flex size-4 items-center justify-center rounded-full text-white" style={{ background: main }}>
+                <Icon name="check" className="size-2.5" strokeWidth={3} />
+              </span>
+              {t}
+            </li>
+          ))}
+        </ul>
+      </Mockup>
+    </div>
   );
 }
 
@@ -342,6 +345,7 @@ function StudioObject({ main, light }: { main: string; light: string }) {
     { icon: "image", label: "Video" },
   ];
   return (
+    <div role="img" aria-label="Illustration: a Studio campaign console with reel, static, copy and video creatives, ROAS and a budget decision">
     <Mockup title="Studio · campaigns" main={main} light={light}>
       <div className="flex gap-1.5">
         {["Content", "Media", "Performance"].map((t, i) => (
@@ -374,6 +378,7 @@ function StudioObject({ main, light }: { main: string; light: string }) {
         </div>
       </div>
     </Mockup>
+    </div>
   );
 }
 
