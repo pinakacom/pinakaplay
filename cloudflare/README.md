@@ -63,8 +63,35 @@ for an hour, let GitHub reissue, then re-proxy. That is the known failure mode o
 
 ### Short addresses
 
-`cloudflare/redirects.csv` is a Bulk Redirect list — Cloudflare → Rules → Redirect Rules →
-Bulk Redirects → import it. All are 301s.
+These are **already deployed** through the API, not left for you to import — the zone has 10
+dynamic redirect rules, which is the Free plan maximum. `cloudflare/redirects.csv` is the
+reference copy of that set, not the source of truth.
+
+| Host | Goes to |
+|---|---|
+| `www.` | apex, same path |
+| `gcc.` | `labs.pinakaplay.cloud/launchpad/` |
+| `tech.` | `labs.pinakaplay.cloud/` |
+| `commerce.` | `shop.pinakaplay.cloud/` |
+| `marketing.` | `studio.pinakaplay.cloud/` |
+| `cfo.` | `books.pinakaplay.cloud/virtual-cfo/` |
+| apex `/labs`, `/shop`, `/studio`, `/books` | the matching subdomain, path preserved |
+
+Two things that cost time to discover:
+
+**The 10-rule cap is real.** The Free plan allows 10 dynamic redirect rules and the API rejects
+the 11th with `20083`. That is why `launchpad.pinakaplay.cloud` is not a redirect — it was
+duplicating `gcc.`. If you need it, one of the others has to go.
+
+**Rules apply to Worker subrequests.** The Worker fetches `pinakaplay.cloud/labs/...` on the same
+zone, so the apex rule caught its own origin fetch and returned a 301 to the subdomain that
+issued it — the four subdomains went from 200 to a self-referential redirect loop the moment the
+rules were created. The Worker now sends `x-pinaka-origin: 1` and every apex rule carries
+`and not (any(http.request.headers["x-pinaka-origin"][*] eq "1"))`. Header values are arrays in
+Cloudflare's expression language, hence `any(...)`.
+
+Rules only fire on proxied traffic, so the apex rules stay dormant until the apex is proxied.
+
 
 ### Response headers
 
