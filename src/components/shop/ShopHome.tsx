@@ -7,7 +7,7 @@ import { Faq, Trust } from "../sections/home";
 import { LeadForm } from "../forms/LeadForm";
 import { ShopHeroPreview } from "./ShopHeroPreview";
 import { ShopPricing } from "./ShopPricing";
-import { resolve } from "@/lib/sites";
+import { resolve, CALENDLY_URL } from "@/lib/sites";
 
 function Head({ eyebrow, title, intro, center = false }: { eyebrow: string; title: string; intro?: string; center?: boolean }) {
   return (
@@ -253,7 +253,7 @@ function ShopHomeContent() {
             <p className="mt-1.5 text-[13.5px] text-slate">Explore a demo store with sample data for a D2C coffee brand, a two-store apparel retailer or a South Indian café.</p>
             <div className="mt-4 grid gap-3 md:grid-cols-3">
               {S.switching.demos.map((d) => (
-                <SiteLink key={d.title} href={resolve("/demo", "shop")} className="rounded-xl border border-line p-4 hover:border-night">
+                <SiteLink key={d.title} href={CALENDLY_URL} className="rounded-xl border border-line p-4 hover:border-night">
                   <p className="text-[14px] font-semibold text-night">{d.title}</p>
                   <p className="mt-1 text-[12.5px] text-slate">{d.text}</p>
                   <span className="link-arrow mt-3 text-[12px] text-night">Book a demo <ArrowRight className="size-3.5" /></span>

@@ -48,6 +48,7 @@ const shopHtml = readFileSync("out/shop/index.html", "utf8");
 for (const text of ["Your store, apps, landing pages and operations.", "On global platforms, every prepaid order costs you twice.", "₹1,799", "₹4,999", "₹14,999", "Book a free 30-min demo", "Questions merchants ask us", "Book my demo", "0% platform fee"]) {
   assert.ok(shopHtml.includes(text), `shop: missing page content: ${text}`);
 }
+assert.ok(shopHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "shop: Calendly CTA missing");
 for (const id of ["features", "solutions", "solutions-d2c", "solutions-retail", "solutions-food-and-beverage", "integrations", "early-access", "demo"]) {
   assert.ok(shopHtml.includes(`id="${id}"`), `shop: missing legacy anchor #${id}`);
 }
@@ -61,6 +62,7 @@ for (const text of ["Free consultation", "₹7,999", "$249", "₹14,999", "$499"
   assert.ok(booksHtml.includes(text), `books: missing pricing content: ${text}`);
 }
 assert.ok(booksHtml.includes("excludes 18% GST"), "books: GST note missing");
+assert.ok(booksHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "books: Calendly CTA missing");
 assert.ok(!booksHtml.includes("Custom quote"), "books: old custom-quote pricing still present");
 
 const groupHtml = readFileSync("out/index.html", "utf8");
