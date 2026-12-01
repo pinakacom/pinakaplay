@@ -81,19 +81,58 @@ Cloudflare → Rules → Transform Rules → **Modify Response Header**. Add as 
 These duplicate what `next.config.ts` sets for Vercel. That block has no effect on Pages, so
 Cloudflare is the only way to send them here.
 
-### Subdomains (optional, and the only way to get them on GitHub)
+### Subdomains — the Worker in `cloudflare/worker/`
 
 GitHub Pages serves one domain per repository, so `labs.pinakaplay.cloud` cannot be a second
-custom domain on the same site. A Cloudflare Worker can do it on the free plan (100k
-requests/day):
+custom domain on the same site. `cloudflare/worker/` solves that on the free plan
+(100k requests/day): it rewrites host → path at the edge.
 
-1. Route `labs.pinakaplay.cloud/*` (and shop, studio, books) to the Worker.
-2. The Worker fetches `https://pinakaplay.cloud/labs<path>` and returns the response.
-3. `/_next/*`, `/media/*`, `/brand/*`, `/sitemap.xml`, `/robots.txt` must be fetched from the
-   apex **root**, not the site prefix — otherwise every asset 404s.
-4. Set `NEXT_PUBLIC_SUBDOMAINS=true` in the build so canonical, `og:url` and internal links name
-   the subdomain.
+```
+labs.pinakaplay.cloud/erp         -> pinakaplay.cloud/labs/erp/
+labs.pinakaplay.cloud/_next/x.js  -> pinakaplay.cloud/_next/x.js
+```
 
-Two consequences worth knowing before you do it: every cross-site link becomes a full page load
-in the browser (different origin), and you inherit an extra dependency between the Worker and
-the Pages build. Path-based works today with none of that.
+The mapping is a pure function (`mapPath`) covered by 11 tests — `npm test` in that directory,
+no Cloudflare account needed. The cases that actually bite:
+
+| Request | Mapped |
+|---|---|
+| `/` | `/labs/` |
+| `/erp` | `/labs/erp/` |
+| `/erp/` | `/labs/erp/` |
+| `/solutions/d2c` on shop | `/shop/solutions/d2c/` |
+| `/_next/…`, `/media/…`, `/brand/…` | unchanged — assets live at the apex root |
+| `/robots.txt`, `/sitemap.xml`, `/icon.svg` | unchanged |
+| `/opengraph-image` | `/labs/opengraph-image` — a file route, no trailing slash |
+| `/labs/erp/` (already prefixed) | unchanged — prevents the double-prefix bug |
+| `/erp/index.html` | `/labs/erp/index.html` — a file, no trailing slash |
+
+**Deploy**
+
+```bash
+cd cloudflare/worker
+npm test          # 11 passing
+npx wrangler deploy
+```
+
+**DNS** — each subdomain needs a proxied record for the route to fire. A proxied `AAAA` → `100::`
+is the usual "Worker only, no origin" pattern; a proxied `CNAME` → `pinakaplay.cloud` also works.
+
+| Type | Name | Content | Proxy |
+|---|---|---|---|
+| AAAA | `labs` | `100::` | Proxied |
+| AAAA | `shop` | `100::` | Proxied |
+| AAAA | `studio` | `100::` | Proxied |
+| AAAA | `books` | `100::` | Proxied |
+
+**Then flip the build.** In `pages.yml` set `NEXT_PUBLIC_SUBDOMAINS: "true"` and redeploy, so
+canonical, `og:url` and cross-site links name the subdomain.
+
+> Do it in that order. With `NEXT_PUBLIC_SUBDOMAINS=true` but no Worker, every internal link on
+> the site points at a host that does not answer. The path URLs keep working throughout, so a
+> rollback is flipping the variable back.
+
+Trade-offs once live: cross-site links become full page loads (different origin, no client-side
+navigation), and the Worker sits in the request path for every page and asset on the four
+subdomains.
+
