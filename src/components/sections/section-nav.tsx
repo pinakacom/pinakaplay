@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { SiteKey } from "@/lib/sites";
+import { SITES, type SiteKey } from "@/lib/sites";
 
 /**
  * In-page section menu for the business home pages.
@@ -61,8 +61,8 @@ export const SECTIONS: Record<SiteKey, Section[]> = {
 
 export function SectionNav({ site }: { site: SiteKey }) {
   // Only four entries in the menu; Trust and Questions stay in the scroll without one.
-  const all = SECTIONS[site];
-  const items = all.filter((s) => !s.href).slice(0, 4).concat(all.filter((s) => s.href));
+  const all = SITES[site].nav.map((n) => ({ id: n.path.split(":").pop()!.replace(/^\//, ""), label: n.label, href: undefined as string | undefined }));
+  const items = all;
   const [active, setActive] = useState(items[0].id);
 
   useEffect(() => {
