@@ -16,7 +16,7 @@ import { LeadInline } from "../forms/LeadInline";
 
 /** Deep sea: one blue per business, hero only. Body keeps the existing theme. */
 const SEA: Record<Exclude<SiteKey, "group">, { main: string; light: string; bg: string }> = {
-  labs: { main: "#033855", light: "#0A6EB4", bg: "#EDF2F6" },
+  labs: { main: "#033855", light: "#0A6EB4", bg: "#E8FFFF" },
   shop: { main: "#0A6EB4", light: "#3F9BDC", bg: "#ECF3FA" },
   studio: { main: "#0E8FA8", light: "#37B7CB", bg: "#EBF7F9" },
   books: { main: "#3A5BA9", light: "#7089CE", bg: "#EDF1F9" },
@@ -49,19 +49,19 @@ const HERO: Record<Site, Hero> = {
     eyebrow: "Pinaka Labs",
     eyebrowIcon: "cpu",
     titleA: "Put AI to work.",
-    titleB: "ERP, products and your AI team.",
-    sub: "AI infrastructure, ERP and an AI team in India.",
+    titleB: "Products, teams and open-source ERP.",
+    sub: "AI infrastructure, product engineering and Launchpad — plus an AI-native ERP data platform, built to scale.",
     cta: "Talk to an engineer",
     chips: [
       { icon: "cpu", label: "AI agents" },
-      { icon: "database", label: "ERP" },
       { icon: "globe", label: "GCC in India" },
+      { icon: "database", label: "ERP" },
     ],
     tiles: [
       { icon: "cpu", label: "AI infrastructure" },
-      { icon: "database", label: "ERP" },
       { icon: "code", label: "Product engineering" },
       { icon: "rocket", label: "Launchpad" },
+      { icon: "database", label: "AI-native ERP" },
     ],
   },
   shop: {
@@ -129,8 +129,8 @@ const HERO: Record<Site, Hero> = {
 const FLOATERS: Record<Site, Chip[]> = {
   labs: [
     { icon: "check", label: "Invoice reconciled" },
-    { icon: "database", label: "ERP synced" },
     { icon: "rocket", label: "AI pod live" },
+    { icon: "database", label: "ERP synced" },
   ],
   shop: [
     { icon: "check", label: "Order paid · UPI" },

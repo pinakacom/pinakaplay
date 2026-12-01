@@ -13,9 +13,18 @@ const ICON: Record<string, string> = {
   "virtual-cfo": "piggy-bank", industries: "building",
 };
 
+/** Labs leads with AI and products, then Launchpad, and closes the service list with ERP. */
+const LABS_ORDER = ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"];
+
 /** The original detailed page content lives here now, not behind a second navigation level. */
 export function CategoryBands({ site }: { site: BusinessSite }) {
-  const pages = CONTENT[site].pages;
+  const pages = site === "labs"
+    ? [...CONTENT[site].pages].sort((a, b) => {
+        const ai = LABS_ORDER.indexOf(a.slug);
+        const bi = LABS_ORDER.indexOf(b.slug);
+        return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+      })
+    : CONTENT[site].pages;
   const navLabels = new Map(SITES[site].nav.map((n) => [n.path.split(":/")[1], n.label]));
 
   return (
