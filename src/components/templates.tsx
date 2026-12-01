@@ -6,6 +6,7 @@ import { CtaBand, Diagram, Faq, Hero, Marquee, Pillars, Proof, Steps, Trust } fr
 import { BusinessHero } from "./sections/business-hero";
 import { GroupHero } from "./sections/group-hero";
 import { SectionNav } from "./sections/section-nav";
+import { SummaryTable } from "./sections/summary-table";
 import { Blocks, PageHero } from "./sections/blocks";
 import { AlsoFromPinaka, BusinessBento, FlowDiagram, IndustriesGrid, Spotlight } from "./sections/visuals";
 import { ProblemStory } from "./motion/ProblemStory";
@@ -21,7 +22,10 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
   return (
     <SiteShell site={site}>
       {site === "group" ? (
-        <GroupHero />
+        <>
+          <GroupHero />
+          <SummaryTable />
+        </>
       ) : (
         <BusinessHero site={site} />
       )}

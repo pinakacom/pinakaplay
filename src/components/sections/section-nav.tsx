@@ -48,11 +48,13 @@ export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
 };
 
 export function SectionNav({ site }: { site: Exclude<SiteKey, "group"> }) {
-  const items = SECTIONS[site];
+  // Only four entries in the menu; Trust and Questions stay in the scroll without one.
+  const all = SECTIONS[site];
+  const items = all.slice(0, 4);
   const [active, setActive] = useState(items[0].id);
 
   useEffect(() => {
-    const els = items.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
+    const els = all.map((i) => document.getElementById(i.id)).filter(Boolean) as HTMLElement[];
     if (!els.length) return;
 
     const io = new IntersectionObserver(
@@ -64,7 +66,7 @@ export function SectionNav({ site }: { site: Exclude<SiteKey, "group"> }) {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, [items]);
+  }, [all]);
 
   return (
     <nav
