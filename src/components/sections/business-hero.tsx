@@ -11,11 +11,12 @@ import { LeadInline } from "../forms/LeadInline";
  * the icons carry the rest.
  */
 
-const HERO_BG: Record<Exclude<SiteKey, "group">, string> = {
-  labs: "#EDF1F6",
-  shop: "#EAF2F9",
-  studio: "#E6F7FA",
-  books: "#ECF0F8",
+/** Deep sea: one blue per business, hero only. Body keeps the existing theme. */
+const SEA: Record<Exclude<SiteKey, "group">, { main: string; light: string; bg: string }> = {
+  labs: { main: "#033855", light: "#0A6EB4", bg: "#EDF2F6" },
+  shop: { main: "#0A6EB4", light: "#3F9BDC", bg: "#ECF3FA" },
+  studio: { main: "#0E8FA8", light: "#37B7CB", bg: "#EBF7F9" },
+  books: { main: "#3A5BA9", light: "#7089CE", bg: "#EDF1F9" },
 };
 
 const NAVY = "#0A3A5A";
@@ -164,7 +165,7 @@ function Floating({ chip, navy, className, main, light }: { chip: Chip; navy: bo
       className={`absolute hidden min-[900px]:flex items-center gap-2 whitespace-nowrap rounded-[14px] px-2.5 py-2 text-[11.5px] font-bold shadow-[0_14px_34px_-14px_rgba(3,56,85,0.45)] ${className}`}
       style={navy ? { background: NAVY, color: "#fff" } : { background: "#fff", color: NAVY, border: `1px solid ${LINE}` }}
     >
-      <GradTile icon={chip.icon} size={22} radius={8} main={main} light={light} />
+      <GradTile icon={chip.icon} size={26} radius={9} main={main} light={light} />
       {chip.label}
     </div>
   );
@@ -178,7 +179,7 @@ function Rail({ main, light, items }: { main: string; light: string; items: stri
   return (
     <div className="hidden w-[58px] shrink-0 flex-col items-center gap-3 py-4 sm:flex" style={{ background: "#F6F9FC" }}>
       {items.map((ic, i) => (
-        <span key={ic + i} className="flex size-8 items-center justify-center rounded-[10px]" style={i === 0 ? { background: `linear-gradient(135deg, ${main}, ${light})`, color: "#fff" } : { color: MUTED }}>
+        <span key={ic + i} className="flex size-9 items-center justify-center rounded-[10px]" style={i === 0 ? { background: `linear-gradient(135deg, ${main}, ${light})`, color: "#fff" } : { color: MUTED }}>
           <Icon name={ic} className="size-[17px]" />
         </span>
       ))}
@@ -189,7 +190,7 @@ function Rail({ main, light, items }: { main: string; light: string; items: stri
 function Kpi({ icon, label, value, main, light }: { icon: string; label: string; value: string; main: string; light: string }) {
   return (
     <div className="rounded-xl p-3" style={{ border: "1px solid #EEF0F3" }}>
-      <GradTile icon={icon} size={28} radius={9} main={main} light={light} />
+      <GradTile icon={icon} size={32} radius={10} main={main} light={light} />
       <p className="mt-2 text-[9.5px] font-bold uppercase tracking-[0.06em]" style={{ color: MUTED }}>{label}</p>
       <p className="font-mono text-[15px] font-bold" style={{ color: NAVY }}>{value}</p>
     </div>
@@ -371,14 +372,6 @@ function ShopObject({ main, light }: { main: string; light: string }) {
         <span className="text-[11.5px] font-bold" style={{ color: NAVY }}>Pay · UPI</span>
         <span className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#DCFCE7", color: GREEN }}>Paid</span>
       </div>
-      {/* phone */}
-      <div className="absolute -bottom-8 right-3 hidden w-[120px] rounded-[20px] bg-white p-1.5 min-[900px]:block" style={{ border: `3px solid ${NAVY}` }}>
-        <span className="mx-auto mb-1 block h-1 w-8 rounded-full" style={{ background: "#D8DEE6" }} />
-        <div className="rounded-[13px] p-2" style={{ background: "#F6F9FC" }}>
-          <span className="flex h-9 items-center justify-center" style={{ color: MUTED }}><Icon name="shopping-bag" className="size-4" /></span>
-          <div className="mt-1.5 rounded-md py-1 text-center text-[9px] font-bold text-white" style={{ background: GREEN }}>Pay · UPI</div>
-        </div>
-      </div>
     </Mockup>
   );
 }
@@ -399,9 +392,7 @@ const FLOAT_POS: Record<Site, [string, string, string]> = {
 
 export function BusinessHero({ site }: { site: Site }) {
   const h = HERO[site];
-  const main = SITES[site].accent;
-  const light = SITES[site].accentLight;
-  const bg = HERO_BG[site];
+  const { main, light, bg } = SEA[site];
   const Object = OBJECTS[site];
   const floaters = FLOATERS[site];
   const pos = FLOAT_POS[site];
@@ -444,7 +435,7 @@ export function BusinessHero({ site }: { site: Site }) {
             <div className="mt-5 flex flex-wrap gap-2">
               {h.chips.map((c) => (
                 <span key={c.label} className="inline-flex items-center gap-1.5 rounded-full bg-white py-1 pl-1 pr-3 text-[12px] font-bold" style={{ color: NAVY, boxShadow: "0 2px 10px -4px rgba(3,56,85,0.25)" }}>
-                  <GradTile icon={c.icon} size={24} radius={8} main={main} light={light} />
+                  <GradTile icon={c.icon} size={28} radius={9} main={main} light={light} />
                   {c.label}
                 </span>
               ))}
@@ -472,7 +463,7 @@ export function BusinessHero({ site }: { site: Site }) {
                   ? { border: "1px solid transparent", background: `linear-gradient(135deg, ${NAVY}, ${light})` }
                   : { border: "1px solid #E7ECF2" }}
               >
-                <GradTile icon={t.icon} size={48} radius={16} main={main} light={light} />
+                <GradTile icon={t.icon} size={56} radius={18} main={main} light={light} />
                 <p className="mt-4 text-[15px] font-bold" style={{ color: last ? "#fff" : NAVY }}>{t.label}</p>
               </div>
             );
