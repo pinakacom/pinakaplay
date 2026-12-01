@@ -19,13 +19,16 @@ import { ProductTabs } from "./motion/ProductTabs";
  */
 export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent }) {
   const x = EXTRAS[site];
+  // Business pages carry their sections in the header; the group page still has the
+  // in-page switcher, so its anchors need the extra sticky offset.
+  const anchor = site === "group" ? "scroll-mt-32" : "scroll-mt-20";
   return (
     <SiteShell site={site} hideAnnouncement={site === "group"}>
       {site === "group" ? (
         <>
           <GroupHero data={data.hero} />
           <SectionNav site={site} />
-          <div id="overview" data-nav-section="overview" className="scroll-mt-32"><SummaryTable /></div>
+          <div id="overview" data-nav-section="overview" className={anchor}><SummaryTable /></div>
         </>
       ) : (
         <BusinessHero site={site} />
@@ -34,7 +37,7 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
         <>
           <Marquee data={data.marquee} />
           <div data-nav-section=""><ProblemStory {...data.problem} /></div>
-          <div id="services" data-nav-section="services" className="scroll-mt-32"><Pillars data={data.pillars} site={site} /></div>
+          <div id="services" data-nav-section="services" className={anchor}><Pillars data={data.pillars} site={site} /></div>
           <div data-nav-section="">
             <IndustriesGrid data={x.industries} site={site} />
             <Spotlight data={x.spotlights[2]} site={site} tone="sand" />
@@ -43,23 +46,22 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
       ) : (
         <>
           {/* Each business page contains its complete detail content on one continuous scroll. */}
-          <SectionNav site={site} />
           <Marquee data={data.marquee} />
-          <div id="overview" data-nav-section="" className="scroll-mt-32">
+          <div id="overview" data-nav-section="" className={anchor}>
             <Pillars data={data.pillars} site={site} />
             <ProductTabs data={data.tabs} site={site} />
           </div>
           <div data-nav-section=""><BusinessScenes site={site as BusinessSite} /></div>
-          <div id="services" className="scroll-mt-32"><CategoryBands site={site as BusinessSite} /></div>
-          <div id="process" data-nav-section="" className="scroll-mt-32">
+          <div id="services" className={anchor}><CategoryBands site={site as BusinessSite} /></div>
+          <div id="process" data-nav-section="" className={anchor}>
             <FlowDiagram data={x.flow} site={site} />
             <Steps {...data.steps} />
           </div>
-          <div id="proof" data-nav-section="" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
+          <div id="proof" data-nav-section="" className={anchor}><Proof data={data.proof} site={site} /></div>
         </>
       )}
-      <div id="trust" data-nav-section={site === "group" ? "trust" : ""} className="scroll-mt-32"><Trust items={data.trust} /></div>
-      <div id="questions" data-nav-section={site === "group" ? "questions" : ""} className="scroll-mt-32"><Faq items={data.faq} /></div>
+      <div id="trust" data-nav-section={site === "group" ? "trust" : ""} className={anchor}><Trust items={data.trust} /></div>
+      <div id="questions" data-nav-section={site === "group" ? "questions" : ""} className={anchor}><Faq items={data.faq} /></div>
       <div data-nav-section=""><CtaBand title={data.cta.title} sub={data.cta.sub} site={site} /></div>
     </SiteShell>
   );

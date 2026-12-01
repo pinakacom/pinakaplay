@@ -110,8 +110,8 @@ const HERO: Record<Site, Hero> = {
     eyebrowIcon: "book-open",
     titleA: "Books you can trust.",
     titleB: "Numbers you can steer by.",
-    sub: "Bookkeeping to virtual CFO.",
-    cta: "Free health check",
+    sub: "Bookkeeping, compliance, FP&A and CFO advisory.",
+    cta: "Book a free call",
     chips: [
       { icon: "file", label: "Bookkeeping" },
       { icon: "file-bar-chart", label: "FP&A" },
