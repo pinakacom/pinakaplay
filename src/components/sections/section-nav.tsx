@@ -10,7 +10,7 @@ import type { SiteKey } from "@/lib/sites";
  * The header keeps linking to the inner pages — this only moves you within the page.
  */
 
-export type Section = { id: string; label: string };
+export type Section = { id: string; label: string; href?: string };
 
 export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
   labs: [
@@ -20,6 +20,7 @@ export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
     { id: "proof", label: "Playbooks" },
     { id: "trust", label: "Trust" },
     { id: "questions", label: "Questions" },
+    { id: "how-we-work", label: "How we work", href: "/how-we-work" },
   ],
   shop: [
     { id: "overview", label: "Overview" },
@@ -28,6 +29,7 @@ export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
     { id: "proof", label: "Demos" },
     { id: "trust", label: "Trust" },
     { id: "questions", label: "Questions" },
+    { id: "integrations", label: "Integrations", href: "/integrations" },
   ],
   studio: [
     { id: "overview", label: "Overview" },
@@ -36,6 +38,7 @@ export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
     { id: "proof", label: "Samples" },
     { id: "trust", label: "Trust" },
     { id: "questions", label: "Questions" },
+    { id: "audit", label: "Strategy audit", href: "/audit" },
   ],
   books: [
     { id: "overview", label: "Overview" },
@@ -44,13 +47,14 @@ export const SECTIONS: Record<Exclude<SiteKey, "group">, Section[]> = {
     { id: "proof", label: "Samples" },
     { id: "trust", label: "Trust" },
     { id: "questions", label: "Questions" },
+    { id: "health-check", label: "Health audit", href: "/health-check" },
   ],
 };
 
 export function SectionNav({ site }: { site: Exclude<SiteKey, "group"> }) {
   // Only four entries in the menu; Trust and Questions stay in the scroll without one.
   const all = SECTIONS[site];
-  const items = all.slice(0, 4);
+  const items = all.filter((s) => !s.href).slice(0, 4).concat(all.filter((s) => s.href));
   const [active, setActive] = useState(items[0].id);
 
   useEffect(() => {
@@ -80,7 +84,7 @@ export function SectionNav({ site }: { site: Exclude<SiteKey, "group"> }) {
             return (
               <li key={s.id} className="shrink-0">
                 <a
-                  href={`#${s.id}`}
+                  href={s.href ?? `#${s.id}`}
                   aria-current={on ? "true" : undefined}
                   className="relative block whitespace-nowrap py-1 font-sans text-[13px] font-semibold transition-colors"
                   style={{ color: on ? "var(--color-night)" : "var(--color-mute)" }}
