@@ -7,7 +7,7 @@ const contactForm = (title: string, subject: string, submit: string) => ({
   intro: "Tell us about your systems and what you want to change. An engineer — not a salesperson — replies within one working day.",
   subject,
   submit,
-  aside: ["Reply within one working day", "NDA before any detail is shared", "Fixed-price first step"],
+  aside: ["Reply within one working day", "NDA before any detail is shared", "Fixed-price first step", "Prefer to talk? Call or WhatsApp +91 96643 69464"],
   fields: [F.name, F.email, F.company, F.phone, { name: "service", label: "Service", type: "select" as const, options: ["AI infrastructure", "ERP", "Product", "Launchpad — AI pod / team / GCC", "Not sure yet"], required: true }, { name: "timeline", label: "Timeline", type: "select" as const, options: ["Now", "Next 3 months", "Exploring"] }, F.message],
 });
 

@@ -111,7 +111,7 @@ export const EXTRAS: Record<SiteKey, SiteExtras> = {
     },
     industries: {
       eyebrow: "Who it's for",
-      title: "Set up for how you sell.",
+      title: "Built for every kind of store.",
       intro: "D2C brands, retail stores and food businesses run on the same platform.",
       items: [
         { img: "packing", title: "D2C brands", text: "Your own store, checkout and customer list.", path: "/solutions/d2c" },

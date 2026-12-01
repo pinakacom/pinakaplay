@@ -49,6 +49,20 @@ src/
 
 To change words, edit `src/content/<site>.ts`. To add an inner page, add an entry to that site's `pages` array — the route is generated automatically.
 
+## Deploy on GitHub Pages (preview, no subdomains)
+
+The workflow in `.github/workflows/pages.yml` builds a static copy of every page and publishes it on each push to `main`.
+
+1. One-time: repo **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Push to `main` (or run the workflow from the Actions tab).
+3. The site appears at **https://pinakacom.github.io/pinakaplay/** — group home at `/`, then `/labs/`, `/shop/`, `/studio/`, `/books/`.
+
+Optional repo variables (Settings → Secrets and variables → Actions → Variables): `CONTACT_EMAIL`, `FORM_ENDPOINT`, `LEGAL_NAME`.
+
+GitHub Pages serves one domain and plain files, so the `labs.` / `shop.` subdomains and the short redirects in `proxy.ts` don't run there. GitHub also says Pages isn't meant to run a commercial business site, so treat it as a preview and use Vercel for the real launch.
+
+Build the same static copy locally with `npm run build:static` (output in `out/`; set `NEXT_PUBLIC_BASE_PATH=/pinakaplay` to match GitHub Pages).
+
 ## Deploy (Vercel recommended)
 
 1. Import the repo into Vercel (framework: Next.js).
