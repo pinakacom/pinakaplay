@@ -347,32 +347,57 @@ function StudioObject({ main, light }: { main: string; light: string }) {
 
 function ShopObject({ main, light }: { main: string; light: string }) {
   return (
-    <Mockup title="yourbrand.in" main={main} light={light}>
-      <div className="flex items-center gap-2">
-        <span className="h-2 w-8 rounded-full" style={{ background: main }} />
-        <span className="h-6 flex-1 rounded-md" style={{ background: "#F1F5F9" }} />
-        <span className="flex size-6 items-center justify-center rounded-md" style={{ color: MUTED }}><Icon name="search" className="size-3.5" /></span>
-        <span className="flex size-6 items-center justify-center rounded-md" style={{ color: MUTED }}><Icon name="shopping-bag" className="size-3.5" /></span>
+    <div className="relative">
+      <Mockup title="yourbrand.in" main={main} light={light}>
+        <div className="flex gap-1.5">
+          {["D2C", "Retail", "F&B"].map((t, i) => (
+            <span
+              key={t}
+              className="rounded-md px-2.5 py-1 text-[11px] font-bold"
+              style={i === 0 ? { background: `linear-gradient(135deg, ${main}, ${light})`, color: "#fff" } : { background: "#F1F5F9", color: MUTED }}
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <div className="mt-2.5 flex items-center gap-2">
+          <span className="h-2 w-8 rounded-full" style={{ background: main }} />
+          <span className="h-6 flex-1 rounded-md" style={{ background: "#F1F5F9" }} />
+          <span className="flex size-6 items-center justify-center rounded-md" style={{ color: MUTED }}><Icon name="search" className="size-3.5" /></span>
+          <span className="flex size-6 items-center justify-center rounded-md" style={{ color: MUTED }}><Icon name="shopping-bag" className="size-3.5" /></span>
+        </div>
+        <div className="mt-2.5 rounded-lg p-4 text-white" style={{ background: `linear-gradient(135deg, ${main}, ${light})` }}>
+          <p className="text-[14px] font-bold">New season</p>
+          <span className="mt-5 flex size-7 items-center justify-center rounded-md bg-white/20"><Icon name="shopping-bag" className="size-4" /></span>
+        </div>
+        <div className="mt-2.5 grid grid-cols-3 gap-2">
+          {["package", "boxes", "shopping-bag"].map((ic) => (
+            <div key={ic} className="rounded-lg p-2" style={{ background: "#F6F9FC" }}>
+              <span className="flex items-center justify-center" style={{ color: MUTED }}><Icon name={ic} className="size-4" /></span>
+              <span className="mt-4 block"><Skeleton w="60%" /></span>
+              <span className="mt-1.5 block"><Skeleton w="40%" navy /></span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-2.5 flex items-center gap-2 rounded-lg px-3 py-2" style={{ background: "#F6F9FC" }}>
+          <span className="flex size-6 items-center justify-center rounded-md text-white" style={{ background: NAVY }}><Icon name="qr-code" className="size-3.5" /></span>
+          <span className="text-[11.5px] font-bold" style={{ color: NAVY }}>Pay · UPI</span>
+          <span className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#DCFCE7", color: GREEN }}>Paid</span>
+        </div>
+      </Mockup>
+
+      {/* phone: sibling of the card so overflow-hidden cannot clip it */}
+      <div
+        className="absolute -bottom-7 -right-5 hidden w-[126px] rounded-[20px] bg-white p-1.5 shadow-[0_20px_44px_-18px_rgba(3,56,85,0.55)] min-[900px]:block"
+        style={{ border: `3px solid ${NAVY}` }}
+      >
+        <span className="mx-auto mb-1 block h-1 w-8 rounded-full" style={{ background: "#D8DEE6" }} />
+        <div className="rounded-[13px] p-2" style={{ background: "#F6F9FC" }}>
+          <span className="flex h-9 items-center justify-center" style={{ color: MUTED }}><Icon name="shopping-bag" className="size-4" /></span>
+          <div className="mt-1.5 rounded-md py-1 text-center text-[9px] font-bold text-white" style={{ background: GREEN }}>Pay · UPI</div>
+        </div>
       </div>
-      <div className="mt-2.5 rounded-lg p-4 text-white" style={{ background: `linear-gradient(135deg, ${main}, ${light})` }}>
-        <p className="text-[14px] font-bold">New season</p>
-        <span className="mt-5 flex size-7 items-center justify-center rounded-md bg-white/20"><Icon name="shopping-bag" className="size-4" /></span>
-      </div>
-      <div className="mt-2.5 grid grid-cols-3 gap-2">
-        {["package", "boxes", "shopping-bag"].map((ic) => (
-          <div key={ic} className="rounded-lg p-2" style={{ background: "#F6F9FC" }}>
-            <span className="flex items-center justify-center" style={{ color: MUTED }}><Icon name={ic} className="size-4" /></span>
-            <span className="mt-4 block"><Skeleton w="60%" /></span>
-            <span className="mt-1.5 block"><Skeleton w="40%" navy /></span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-2.5 flex items-center gap-2 rounded-lg px-3 py-2" style={{ background: "#F6F9FC" }}>
-        <span className="flex size-6 items-center justify-center rounded-md text-white" style={{ background: NAVY }}><Icon name="qr-code" className="size-3.5" /></span>
-        <span className="text-[11.5px] font-bold" style={{ color: NAVY }}>Pay · UPI</span>
-        <span className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#DCFCE7", color: GREEN }}>Paid</span>
-      </div>
-    </Mockup>
+    </div>
   );
 }
 
@@ -384,10 +409,10 @@ const OBJECTS: Record<Site, (p: { main: string; light: string }) => ReactNode> =
 };
 
 const FLOAT_POS: Record<Site, [string, string, string]> = {
-  labs: ["-top-7 right-6", "-left-10 top-[42%]", "-bottom-7 right-12"],
-  shop: ["-top-7 right-6", "-left-10 top-[50%]", "-bottom-6 left-2"],
-  studio: ["-top-7 right-6", "-left-10 top-[40%]", "-bottom-7 right-12"],
-  books: ["-top-7 right-6", "-left-10 top-[48%]", "-bottom-7 right-10"],
+  labs: ["-top-7 right-6", "-left-14 top-[42%]", "-bottom-7 right-12"],
+  shop: ["-top-7 right-6", "-left-14 top-[50%]", "-bottom-6 left-2"],
+  studio: ["-top-7 right-6", "-left-14 top-[40%]", "-bottom-7 right-12"],
+  books: ["-top-7 right-6", "-left-14 top-[48%]", "-bottom-7 right-10"],
 };
 
 export function BusinessHero({ site }: { site: Site }) {

@@ -21,7 +21,6 @@ export function Nav({ site }: { site: SiteKey }) {
           ))}
         </nav>
         <div className="hidden items-center gap-2 xl:flex">
-          <SiteLink href={resolve(meta.secondaryCta.path, site)} className="btn-ice">{meta.secondaryCta.label}</SiteLink>
           <SiteLink href={resolve(meta.primaryCta.path, site)} className="btn-dark">{meta.primaryCta.label}</SiteLink>
         </div>
         <button
@@ -45,7 +44,6 @@ export function Nav({ site }: { site: SiteKey }) {
             ))}
             <div className="mt-3 flex flex-col gap-2 pb-2">
               <SiteLink href={resolve(meta.primaryCta.path, site)} className="btn-dark py-3">{meta.primaryCta.label}</SiteLink>
-              <SiteLink href={resolve(meta.secondaryCta.path, site)} className="btn-ice py-3">{meta.secondaryCta.label}</SiteLink>
             </div>
           </div>
         </nav>
