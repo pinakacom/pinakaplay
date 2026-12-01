@@ -179,20 +179,32 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
           </div>
         </section>
       );
-    case "pricing":
+    case "pricing": {
+      const hasBadges = b.plans.some((p) => p.badge);
       return (
         <section className={`section ${bg}`}>
           <div className="container-x">
             <Head title={b.title} intro={b.intro} center />
-            <div className={`mt-10 grid gap-4 ${b.plans.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
+            <div className={`mt-10 grid gap-4 ${b.cols === 2 ? "md:grid-cols-2" : b.plans.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
               {b.plans.map((p, i) => (
                 <div key={p.name} className={`reveal flex flex-col rounded-2xl p-7 ${p.featured ? "bg-night text-white" : "border border-line bg-white"}`} style={{ transitionDelay: `${i * 80}ms` }}>
-                  <div className="flex items-center justify-between">
-                    <h3 className={`text-[20px] ${p.featured ? "text-white" : "text-night"}`}>{p.name}</h3>
-                    {p.featured && <span className="pill bg-ice text-night">Recommended</span>}
-                  </div>
-                  <p className={`mt-4 font-sans text-[28px] font-semibold tracking-[-0.02em] ${p.featured ? "text-white" : "text-night"}`}>{p.price}</p>
-                  <p className={`mt-1 text-[14px] ${p.featured ? "text-haze" : "text-slate"}`}>{p.note}</p>
+                  {hasBadges && (
+                    <div className="mb-3 flex h-6 items-center">
+                      {p.badge && <span className="pill bg-ice text-night">{p.badge}</span>}
+                    </div>
+                  )}
+                  <h3 className={`text-[18px] leading-6 ${p.featured ? "text-white" : "text-night"}`}>{p.name}</h3>
+                  <p className={`mt-4 font-sans text-[28px] font-semibold tracking-[-0.02em] ${p.featured ? "text-white" : "text-night"}`}>
+                    {p.price}
+                    {p.period && <span className={`ml-1 text-[14px] font-medium ${p.featured ? "text-haze" : "text-mute"}`}>{p.period}</span>}
+                  </p>
+                  {p.priceUsd && (
+                    <p className={`mt-1 text-[14px] font-semibold ${p.featured ? "text-ice" : "text-slate"}`}>
+                      {p.priceUsd}
+                      {p.period && <span className={`ml-1 text-[12px] font-medium ${p.featured ? "text-haze" : "text-mute"}`}>{p.period}</span>}
+                    </p>
+                  )}
+                  <p className={`mt-2 text-[13px] ${p.featured ? "text-haze" : "text-slate"}`}>{p.note}</p>
                   <ul className="mt-6 flex flex-1 flex-col gap-2.5">
                     {p.features.map((f) => (
                       <li key={f} className={`flex items-start gap-2.5 text-[14px] ${p.featured ? "text-white" : "text-night"}`}>
@@ -204,6 +216,15 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
                 </div>
               ))}
             </div>
+            {b.custom && (
+              <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-line bg-white p-6 md:flex-row md:items-center">
+                <div className="max-w-[620px]">
+                  <h3 className="text-[18px] text-night">{b.custom.title}</h3>
+                  <p className="mt-1 text-[14px] text-slate">{b.custom.text}</p>
+                </div>
+                <SiteLink href={resolve(b.custom.cta.path, site)} className="btn-dark h-11 shrink-0 px-5">{b.custom.cta.label}</SiteLink>
+              </div>
+            )}
             {b.note && <p className="mt-5 text-center text-[13px] text-mute">{b.note}</p>}
             {b.addons && (
               <div className="mt-14">
@@ -222,6 +243,7 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
           </div>
         </section>
       );
+    }
     case "faq":
       return <Faq items={b.items} title={b.title} />;
     case "form":

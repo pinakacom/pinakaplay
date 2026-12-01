@@ -30,6 +30,11 @@ for (const [site, menu] of Object.entries(sections)) {
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");
 assert.ok(!booksHtml.includes("Finance operations, handled."), "books: removed F&A offering copy still present");
+for (const text of ["Free consultation", "₹7,999", "$249", "₹14,999", "$499", "₹39,999", "$1,299", "Most Popular", "Book a free call", "Custom pack"]) {
+  assert.ok(booksHtml.includes(text), `books: missing pricing content: ${text}`);
+}
+assert.ok(booksHtml.includes("excludes 18% GST"), "books: GST note missing");
+assert.ok(!booksHtml.includes("Custom quote"), "books: old custom-quote pricing still present");
 
 const groupHtml = readFileSync("out/index.html", "utf8");
 for (const id of ["overview", "services", "trust", "questions"]) {
