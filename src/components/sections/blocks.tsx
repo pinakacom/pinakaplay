@@ -1,19 +1,19 @@
 import { ArrowRight, Check } from "lucide-react";
 import type { Block, Chip, PageContent } from "@/content/types";
-import type { ImgKey } from "@/content/images";
 import { FloatChip, Photo } from "./visuals";
+import { HeroGraphic } from "./hero-graphic";
 import { IconTile } from "../Icon";
 import { LeadForm } from "../forms/LeadForm";
 import { Faq, NotchedCards, Steps } from "./home";
 import { SiteLink } from "../SiteLink";
 import { resolve, href, SITES, type SiteKey } from "@/lib/sites";
 
-export function PageHero({ data, site, image, chips }: { data: PageContent["hero"]; site: SiteKey; image: ImgKey; chips: Chip[] }) {
+export function PageHero({ data, site, chips }: { data: PageContent["hero"]; site: SiteKey; chips: Chip[] }) {
   const meta = SITES[site];
   const accent = site === "group" ? "var(--color-ocean)" : meta.accent;
   return (
     <section className="bg-sand">
-      <div className="container-x grid items-center gap-12 py-16 md:py-20 lg:grid-cols-[1.05fr_0.95fr]">
+      <div className="container-x grid items-center gap-12 py-16 md:py-20 lg:grid-cols-[0.95fr_1.05fr]">
         <div>
           <p className="eyebrow" style={{ color: accent }}>{data.eyebrow}</p>
           <h1 className="h-display mt-3 max-w-[640px] text-night">
@@ -27,7 +27,7 @@ export function PageHero({ data, site, image, chips }: { data: PageContent["hero
         </div>
         <div className="relative">
           <div className="aspect-[4/3] overflow-hidden rounded-[28px]">
-            <Photo k={image} eager sizes="(min-width: 1024px) 45vw, 100vw" />
+            <HeroGraphic site={site} className="size-full" />
           </div>
           {chips[0] && <FloatChip chip={chips[0]} accent={accent} className="absolute -bottom-5 left-4 sm:left-[-20px]" />}
           {chips[1] && <FloatChip chip={chips[1]} delay={1.5} className="absolute right-4 top-5 hidden sm:flex sm:right-[-16px]" />}

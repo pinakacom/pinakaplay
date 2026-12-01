@@ -17,7 +17,7 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
   const x = EXTRAS[site];
   return (
     <SiteShell site={site}>
-      <Hero data={data.hero} site={site} image={x.heroImage} chips={x.heroChips} />
+      <Hero data={data.hero} site={site} chips={x.heroChips} />
       <Marquee data={data.marquee} />
       {x.showcase && <BusinessBento data={x.showcase} />}
       <ProblemStory {...data.problem} />
@@ -47,7 +47,6 @@ const DEFAULT_CTA = { title: "Ready to get started?", sub: "Tell us what you nee
 export function PageTemplate({ site, data, index = 0 }: { site: SiteKey; data: PageContent; index?: number }) {
   const x = EXTRAS[site];
   const cta = data.cta ?? DEFAULT_CTA;
-  const image = data.hero.image ?? x.pageImages[index % x.pageImages.length];
   const chips = data.hero.chips ?? [x.heroChips[index % x.heroChips.length], x.heroChips[(index + 1) % x.heroChips.length]];
   const spotlight = x.spotlights[index % x.spotlights.length];
   const blocks = data.blocks;
@@ -55,7 +54,7 @@ export function PageTemplate({ site, data, index = 0 }: { site: SiteKey; data: P
   const split = Math.max(1, Math.ceil(blocks.length / 2));
   return (
     <SiteShell site={site}>
-      <PageHero data={data.hero} site={site} image={image} chips={chips} />
+      <PageHero data={data.hero} site={site} chips={chips} />
       {isForm ? (
         <>
           <Blocks blocks={blocks} site={site} />

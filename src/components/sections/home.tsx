@@ -10,11 +10,11 @@ import { SiteLink } from "../SiteLink";
 import { resolve, SITES, type SiteKey } from "@/lib/sites";
 import { asset } from "@/lib/sites";
 
-export function Hero({ data, site, image, chips }: { data: HomeContent["hero"]; site: SiteKey; image: ImgKey; chips: Chip[] }) {
+export function Hero({ data, site, chips }: { data: HomeContent["hero"]; site: SiteKey; chips: Chip[] }) {
   const meta = SITES[site];
   return (
     <section className="bg-sand">
-      <div className="container-x grid items-center gap-12 pb-24 pt-16 md:pt-24 lg:grid-cols-[0.95fr_1.05fr] lg:pb-32">
+      <div className="container-x grid items-center gap-12 pb-24 pt-16 md:pt-24 lg:grid-cols-[0.88fr_1.12fr] lg:pb-32">
         <div>
           {data.eyebrow && <p className="eyebrow" style={{ color: site === "group" ? "var(--color-ocean)" : meta.accent }}>{data.eyebrow}</p>}
           <h1 className="h-display mt-3 text-night">
@@ -26,7 +26,7 @@ export function Hero({ data, site, image, chips }: { data: HomeContent["hero"]; 
             {data.secondary?.label ?? meta.secondaryCta.label} <ArrowRight className="size-4" />
           </SiteLink>
         </div>
-        <HeroCollage image={image} chips={chips} site={site}>
+        <HeroCollage chips={chips} site={site}>
           <HeroCard card={data.card} />
         </HeroCollage>
       </div>

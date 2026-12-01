@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import type { Chip, SiteExtras, Spotlight as SpotlightData } from "@/content/types";
 import { IMG, px, type ImgKey } from "@/content/images";
+import { HeroGraphic } from "./hero-graphic";
 import { Icon } from "../Icon";
 import { SiteLink } from "../SiteLink";
 import { href, resolve, SITES, type SiteKey } from "@/lib/sites";
@@ -42,13 +43,12 @@ export function FloatChip({ chip, className = "", delay = 0, accent }: { chip: C
 }
 
 /** Hero visual: lifestyle photo with the animated product object and floating chips over it. */
-export function HeroCollage({ image, chips, site, children }: { image: ImgKey; chips: Chip[]; site: SiteKey; children?: ReactNode }) {
+export function HeroCollage({ chips, site, children }: { chips: Chip[]; site: SiteKey; children?: ReactNode }) {
   const accent = site === "group" ? "var(--color-ocean)" : SITES[site].accent;
   return (
     <div className="relative">
       <div className="relative ml-auto aspect-[4/5] w-full overflow-hidden rounded-[28px] sm:aspect-[5/4] lg:aspect-[4/5] lg:w-[82%]">
-        <Photo k={image} eager sizes="(min-width: 1024px) 40vw, 100vw" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgba(3,56,85,0.35))]" />
+        <HeroGraphic site={site} className="size-full" />
       </div>
       {chips[0] && <FloatChip chip={chips[0]} accent={accent} className="absolute right-3 top-5 sm:right-[-12px]" />}
       {chips[1] && <FloatChip chip={chips[1]} delay={1.2} className="absolute left-3 top-[38%] hidden sm:flex lg:left-[4%]" />}
