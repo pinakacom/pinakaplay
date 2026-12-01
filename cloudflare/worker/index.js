@@ -8,6 +8,17 @@
 
 const APEX = "pinakaplay.cloud";
 const SITES = new Set(["labs", "shop", "studio", "books"]);
+const RETIRED = {
+  labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work", "contact"],
+  shop: ["features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "pricing", "integrations", "early-access", "demo"],
+  studio: ["ai-content", "performance", "samples", "pricing", "audit"],
+  books: ["bookkeeping", "finance-accounting", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
+};
+
+export function retiredSection(site, pathname) {
+  const slug = pathname.replace(/^\/|\/$/g, "");
+  return RETIRED[site]?.includes(slug) ? slug.replaceAll("/", "-") : null;
+}
 
 /** Served from the apex root, never under a site prefix. */
 const ROOT_PREFIXES = ["/_next/", "/media/", "/brand/"];
@@ -58,6 +69,9 @@ export default {
 
     // Apex, www, or anything unrecognised: pass straight through.
     if (!site) return fetch(request);
+
+    const section = retiredSection(site, url.pathname);
+    if (section) return Response.redirect(`https://${url.host}/${url.search}#${section}`, 301);
 
     const target = `https://${APEX}${path}${url.search}`;
 

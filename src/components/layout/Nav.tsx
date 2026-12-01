@@ -38,12 +38,12 @@ export function Nav({ site }: { site: SiteKey }) {
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-white xl:hidden">
           <div className="container-x flex flex-col py-3">
             {meta.nav.map((n) => (
-              <SiteLink key={n.label} href={resolve(n.path, site)} className="py-3 font-sans text-base font-medium text-night">
+              <SiteLink key={n.label} href={resolve(n.path, site)} onClick={() => setOpen(false)} className="py-3 font-sans text-base font-medium text-night">
                 {n.label}
               </SiteLink>
             ))}
             <div className="mt-3 flex flex-col gap-2 pb-2">
-              <SiteLink href={resolve(meta.primaryCta.path, site)} className="btn-dark py-3">{meta.primaryCta.label}</SiteLink>
+              <SiteLink href={resolve(meta.primaryCta.path, site)} onClick={() => setOpen(false)} className="btn-dark py-3">{meta.primaryCta.label}</SiteLink>
             </div>
           </div>
         </nav>

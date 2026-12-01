@@ -101,7 +101,7 @@ export function LeadForm({
   return (
     <form ref={formRef} onSubmit={onSubmit} className="ui-card grid gap-4 p-6 md:grid-cols-2 md:p-8">
       {fields.map((f) => {
-        const id = `f-${f.name}`;
+        const id = `${uid}-${f.name}`;
         const wide = f.type === "textarea" || (fields.length % 2 === 1 && f === fields[fields.length - 1]);
         return (
           <div key={f.name} className={wide ? "md:col-span-2" : ""}>

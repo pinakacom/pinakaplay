@@ -1,17 +1,18 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { sectionFor } from "./lib/sites";
 
 const BASE = process.env.NEXT_PUBLIC_BASE_DOMAIN || "pinakaplay.cloud";
 const SITES = ["labs", "shop", "studio", "books"];
 
 /** Short addresses for ads, cards and sales emails → their real pages. */
 const SHORT_HOSTS: Record<string, string> = {
-  gcc: `https://labs.${BASE}/launchpad`,
-  launchpad: `https://labs.${BASE}/launchpad`,
+  gcc: `https://labs.${BASE}/#launchpad`,
+  launchpad: `https://labs.${BASE}/#launchpad`,
   tech: `https://labs.${BASE}`,
   commerce: `https://shop.${BASE}`,
   marketing: `https://studio.${BASE}`,
-  cfo: `https://books.${BASE}/virtual-cfo`,
+  cfo: `https://books.${BASE}/#virtual-cfo`,
 };
 
 export function proxy(request: NextRequest) {
@@ -28,9 +29,11 @@ export function proxy(request: NextRequest) {
   if (SHORT_HOSTS[sub]) return NextResponse.redirect(SHORT_HOSTS[sub], 301);
 
   if (SITES.includes(sub)) {
+    const section = sectionFor(sub as "labs" | "shop" | "studio" | "books", url.pathname);
+    if (section) return NextResponse.redirect(`https://${sub}.${BASE}/#${section}`, 301);
     // Old Launchpad addresses.
     if (url.pathname === "/gcc" || url.pathname === "/ai-team") {
-      return NextResponse.redirect(`https://${sub}.${BASE}/launchpad`, 301);
+      return NextResponse.redirect(`https://${sub}.${BASE}/#launchpad`, 301);
     }
     // Serve labs.pinakaplay.cloud/erp from /labs/erp.
     url.pathname = `/${sub}${url.pathname === "/" ? "" : url.pathname}`;

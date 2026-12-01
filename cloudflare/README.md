@@ -156,6 +156,13 @@ npm test          # 11 passing
 npx wrangler deploy
 ```
 
+Business detail routes have been consolidated into their home-page sections. The Worker now
+returns a 301 from old business URLs (including nested Shop solutions and form URLs) to the
+corresponding home-page fragment, preserving query strings. Deploy the Pages artifact and
+Worker together after review; until the Worker is updated, the exported old URLs serve
+noindex redirect-only fallback pages rather than duplicate content. Group/company pages
+remain separate.
+
 **DNS** — each subdomain needs a proxied record for the route to fire. A proxied `AAAA` → `100::`
 is the usual "Worker only, no origin" pattern; a proxied `CNAME` → `pinakaplay.cloud` also works.
 

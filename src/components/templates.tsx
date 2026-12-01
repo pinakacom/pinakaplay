@@ -1,5 +1,5 @@
 import type { HomeContent, PageContent } from "@/content/types";
-import type { SiteKey } from "@/lib/sites";
+import { type SiteKey, type BusinessSite } from "@/lib/sites";
 import { EXTRAS } from "@/content/extras";
 import { SiteShell } from "./layout/SiteShell";
 import { CtaBand, Diagram, Faq, Hero, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
@@ -50,17 +50,10 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
         </>
       ) : (
         <>
-          {/* Business pages: six anchored bands behind a sticky in-page menu.
-              tools -> overview -> services -> process -> proof */}
+          {/* Each business page contains its complete detail content on one continuous scroll. */}
           <SectionNav site={site} />
           <Marquee data={data.marquee} />
-          <div id="overview" className="scroll-mt-32"><Pillars data={data.pillars} site={site} /></div>
-          <CategoryBands site={site} />
-          <div id="process" className="scroll-mt-32">
-            <FlowDiagram data={x.flow} site={site} />
-            <Steps {...data.steps} />
-          </div>
-          <div id="proof" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
+          <CategoryBands site={site as BusinessSite} />
         </>
       )}
       <div id="trust" className="scroll-mt-32"><Trust items={data.trust} /></div>

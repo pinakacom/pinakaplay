@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  /* Pinaka logo colour — used for the logo mark and wordmark only. */
-  --color-blue: #0019ff;
-  --color-blue-deep: #0012b8;
-  --color-blue-mid: #6b79ff;
+  /* Colours sampled from the supplied Pinaka Play duo-tone light lockup. */
+  --color-blue: #0e5a85;
+  --color-blue-deep: #033855;
+  --color-blue-mid: #6cc4ee;
   --color-night: #033855;
   --color-night-deep: #03293e;
   --color-night-raised: #0b4566;
