@@ -20,7 +20,8 @@
   --color-paper: #ffffff;
   --color-frame: #f3f3f3;
   --color-slate: #4e5b63;
-  --color-mute: #71797e;
+  /* Was #71797e: 4.43:1 on paper and 3.97:1 on sand, below WCAG AA for the 11-13px text it is used on. */
+  --color-mute: #5b6469;
   --color-haze: #9fb6c3;
   --color-line: #eaedef;
 

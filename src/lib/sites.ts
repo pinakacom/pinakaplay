@@ -25,7 +25,12 @@ export const PARENT = {
   phoneHref: "tel:+919664369464",
   whatsapp: "https://wa.me/919664369464",
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME || "Pinaka Intelligence",
-  address: process.env.NEXT_PUBLIC_REGISTERED_ADDRESS || "10135, Prestige Primrose Hills, off Kanakapura Road, Bengaluru, Karnataka 560108, India",
+  /**
+   * Registered office shown in every footer. Deliberately empty by default: the previous
+   * default was a residential address, which must not be published as a registered office.
+   * Set NEXT_PUBLIC_REGISTERED_ADDRESS once the real address is confirmed.
+   */
+  address: process.env.NEXT_PUBLIC_REGISTERED_ADDRESS?.trim() || "",
 };
 
 /**
@@ -154,8 +159,12 @@ export const SITES: Record<SiteKey, SiteMeta> = {
 
 /** Resolve "site:/path" strings used in content files. Plain "/path" stays on the given default site. */
 export function resolve(target: string, defaultSite: SiteKey = "group"): string {
-  if (target.startsWith("http") || target.startsWith("mailto:") || target.startsWith("tel:") || target.startsWith("#")) return target;
+  if (/^(?:https?:\/\/|mailto:|tel:|#)/.test(target)) return target;
   const m = target.match(/^(group|labs|shop|studio|books):(.*)$/);
-  if (m) return href(m[1] as SiteKey, m[2] || "/");
-  return href(defaultSite, target);
+  const site = (m ? m[1] : defaultSite) as SiteKey;
+  const path = (m ? m[2] : target) || "/";
+  // Links within the current site stay relative: same origin, so next/link can navigate client-side.
+  // Cross-site links keep the full subdomain URL.
+  if (site === defaultSite) return slash(`${BASE_PATH}${path.startsWith("/") ? path : `/${path}`}`);
+  return href(site, path);
 }

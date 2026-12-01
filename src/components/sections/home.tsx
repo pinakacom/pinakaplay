@@ -6,6 +6,7 @@ import { HeroCollage } from "./visuals";
 import { Icon, IconTile } from "../Icon";
 import { HeroCard } from "../motion/HeroCard";
 import { LeadInline } from "../forms/LeadInline";
+import { SiteLink } from "../SiteLink";
 import { resolve, SITES, type SiteKey } from "@/lib/sites";
 import { asset } from "@/lib/sites";
 
@@ -21,9 +22,9 @@ export function Hero({ data, site, image, chips }: { data: HomeContent["hero"]; 
           </h1>
           <p className="mt-5 max-w-[460px] text-slate">{data.intro}</p>
           <LeadInline site={site} buttonLabel={meta.primaryCta.label} />
-          <a href={resolve(data.secondary?.path ?? meta.secondaryCta.path, site)} className="link-arrow mt-6 text-night">
+          <SiteLink href={resolve(data.secondary?.path ?? meta.secondaryCta.path, site)} className="link-arrow mt-6 text-night">
             {data.secondary?.label ?? meta.secondaryCta.label} <ArrowRight className="size-4" />
-          </a>
+          </SiteLink>
         </div>
         <HeroCollage image={image} chips={chips} site={site}>
           <HeroCard card={data.card} />
@@ -67,7 +68,7 @@ export function NotchedCards({ items, tone, site }: { items: Feature[]; tone: "i
         );
         const cls = `reveal block rounded-xl p-6 md:rounded-none md:px-8 md:py-7 ${ice ? "bg-ice" : "bg-night"} ${i === 0 ? "md:rounded-l-xl" : ""} ${i === items.length - 1 ? "md:rounded-r-xl" : ""}`;
         return f.path ? (
-          <a key={f.title} href={resolve(f.path, site)} className={`${cls} transition-transform hover:-translate-y-1`} style={{ transitionDelay: `${i * 100}ms` }}>{inner}</a>
+          <SiteLink key={f.title} href={resolve(f.path, site)} className={`${cls} transition-transform hover:-translate-y-1`} style={{ transitionDelay: `${i * 100}ms` }}>{inner}</SiteLink>
         ) : (
           <div key={f.title} className={cls} style={{ transitionDelay: `${i * 100}ms` }}>{inner}</div>
         );
@@ -120,8 +121,8 @@ export function Diagram({ data, site }: { data: HomeContent["diagram"]; site: Si
             </h2>
             <p className="mt-5 max-w-[480px] text-slate">{data.intro}</p>
             <div className="mt-7 flex flex-wrap items-center gap-5">
-              <a href={resolve(data.primary.path, site)} className="btn-dark">{data.primary.label}</a>
-              <a href={resolve(data.secondary.path, site)} className="link-arrow text-night">{data.secondary.label} <ArrowRight className="size-4" /></a>
+              <SiteLink href={resolve(data.primary.path, site)} className="btn-dark">{data.primary.label}</SiteLink>
+              <SiteLink href={resolve(data.secondary.path, site)} className="link-arrow text-night">{data.secondary.label} <ArrowRight className="size-4" /></SiteLink>
             </div>
           </div>
           <Dial center={data.center} inputs={data.inputs} />
@@ -206,16 +207,16 @@ export function Proof({ data, site }: { data: HomeContent["proof"]; site: SiteKe
             <h2 className="h-section mt-3 text-night">{data.title}</h2>
             <p className="mt-4 text-slate">{data.intro}</p>
           </div>
-          <a href={resolve(data.link.path, site)} className="link-arrow shrink-0 text-night">{data.link.label} <ArrowRight className="size-4" /></a>
+          <SiteLink href={resolve(data.link.path, site)} className="link-arrow shrink-0 text-night">{data.link.label} <ArrowRight className="size-4" /></SiteLink>
         </div>
         <div className="mt-10 grid gap-4 md:grid-cols-3">
           {data.items.map((p, i) => (
-            <a key={p.title} href={resolve(p.path, site)} className="reveal group flex flex-col rounded-2xl bg-sand p-6 transition-colors hover:bg-shell" style={{ transitionDelay: `${i * 80}ms` }}>
+            <SiteLink key={p.title} href={resolve(p.path, site)} className="reveal group flex flex-col rounded-2xl bg-sand p-6 transition-colors hover:bg-shell" style={{ transitionDelay: `${i * 80}ms` }}>
               <span className="pill self-start bg-white text-mute">{p.tag}</span>
               <h3 className="mt-6 text-[20px] leading-7 text-night">{p.title}</h3>
               <p className="mt-2 flex-1 text-[15px] text-slate">{p.text}</p>
               <span className="link-arrow mt-6 text-night">Read the plan <ArrowRight className="size-4" /></span>
-            </a>
+            </SiteLink>
           ))}
         </div>
       </div>
@@ -279,7 +280,7 @@ export function CtaBand({ title, sub, site }: { title: string; sub: string; site
         <div className="mx-auto mt-8 max-w-[520px]">
           <LeadInline site={site} buttonLabel={meta.primaryCta.label} dark />
         </div>
-        <a href={resolve(meta.secondaryCta.path, site)} className="btn-ice mt-5">{meta.secondaryCta.label}</a>
+        <SiteLink href={resolve(meta.secondaryCta.path, site)} className="btn-ice mt-5">{meta.secondaryCta.label}</SiteLink>
       </div>
     </section>
   );

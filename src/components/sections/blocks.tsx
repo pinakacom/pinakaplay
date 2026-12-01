@@ -5,6 +5,7 @@ import { FloatChip, Photo } from "./visuals";
 import { IconTile } from "../Icon";
 import { LeadForm } from "../forms/LeadForm";
 import { Faq, NotchedCards, Steps } from "./home";
+import { SiteLink } from "../SiteLink";
 import { resolve, href, SITES, type SiteKey } from "@/lib/sites";
 
 export function PageHero({ data, site, image, chips }: { data: PageContent["hero"]; site: SiteKey; image: ImgKey; chips: Chip[] }) {
@@ -20,8 +21,8 @@ export function PageHero({ data, site, image, chips }: { data: PageContent["hero
           </h1>
           <p className="mt-5 max-w-[560px] text-[17px] text-slate">{data.intro}</p>
           <div className="mt-8 flex flex-wrap items-center gap-5">
-            <a href={resolve(data.primary?.path ?? meta.primaryCta.path, site)} className="btn-primary h-11 px-5">{data.primary?.label ?? meta.primaryCta.label}</a>
-            {data.secondary && <a href={resolve(data.secondary.path, site)} className="link-arrow text-night">{data.secondary.label} <ArrowRight className="size-4" /></a>}
+            <SiteLink href={resolve(data.primary?.path ?? meta.primaryCta.path, site)} className="btn-primary h-11 px-5">{data.primary?.label ?? meta.primaryCta.label}</SiteLink>
+            {data.secondary && <SiteLink href={resolve(data.secondary.path, site)} className="link-arrow text-night">{data.secondary.label} <ArrowRight className="size-4" /></SiteLink>}
           </div>
         </div>
         <div className="relative">
@@ -84,7 +85,7 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
                 );
                 const cls = `reveal flex flex-col rounded-2xl border border-line bg-white p-6 ${f.path ? "transition-colors hover:border-night" : ""}`;
                 return f.path ? (
-                  <a key={f.title} href={resolve(f.path, site)} className={cls} style={{ transitionDelay: `${(i % 4) * 80}ms` }}>{inner}</a>
+                  <SiteLink key={f.title} href={resolve(f.path, site)} className={cls} style={{ transitionDelay: `${(i % 4) * 80}ms` }}>{inner}</SiteLink>
                 ) : (
                   <div key={f.title} className={cls} style={{ transitionDelay: `${(i % 4) * 80}ms` }}>{inner}</div>
                 );
@@ -198,7 +199,7 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
                       </li>
                     ))}
                   </ul>
-                  <a href={resolve(p.cta.path, site)} className={`${p.featured ? "btn-ice" : "btn-dark"} mt-7 h-11`}>{p.cta.label}</a>
+                  <SiteLink href={resolve(p.cta.path, site)} className={`${p.featured ? "btn-ice" : "btn-dark"} mt-7 h-11`}>{p.cta.label}</SiteLink>
                 </div>
               ))}
             </div>
@@ -330,7 +331,7 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
                 <h2 className="text-[26px] leading-8 text-white md:text-[30px] md:leading-9">{b.title}</h2>
                 <p className="mt-3 text-haze">{b.text}</p>
               </div>
-              <a href={resolve(b.cta.path, site)} className="btn-ice h-11 shrink-0 px-5">{b.cta.label} <ArrowRight className="size-4" /></a>
+              <SiteLink href={resolve(b.cta.path, site)} className="btn-ice h-11 shrink-0 px-5">{b.cta.label} <ArrowRight className="size-4" /></SiteLink>
             </div>
           </div>
         </section>
@@ -353,13 +354,13 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
             <Head eyebrow="Also from Pinaka" title={b.title} />
             <div className="mt-10 grid gap-4 md:grid-cols-3">
               {b.items.map((r) => (
-                <a key={r.title} href={href(r.site, r.path)} className="reveal group flex flex-col rounded-2xl border border-line bg-white p-6 transition-colors hover:border-night">
+                <SiteLink key={r.title} href={href(r.site, r.path)} className="reveal group flex flex-col rounded-2xl border border-line bg-white p-6 transition-colors hover:border-night">
                   <span className="h-1.5 w-10 rounded-full" style={{ background: SITES[r.site].accent }} />
                   <p className="eyebrow mt-5 text-mute">{SITES[r.site].name}</p>
                   <h3 className="mt-2 text-[19px] leading-7 text-night">{r.title}</h3>
                   <p className="mt-2 flex-1 text-[15px] text-slate">{r.text}</p>
                   <span className="link-arrow mt-5 text-night">Explore <ArrowRight className="size-4" /></span>
-                </a>
+                </SiteLink>
               ))}
             </div>
           </div>

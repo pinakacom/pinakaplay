@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Check, X, MessageCircle, MousePointer2, Sparkles } from "lucide-react";
 import type { HeroCard as HeroCardData } from "@/content/types";
 import { SITES, href } from "@/lib/sites";
+import { SiteLink } from "../SiteLink";
 import { useInView, usePrefersReducedMotion } from "./useInView";
 
 /** Animated product card shown in every hero. Loops while visible; shows the final state for reduced motion. */
@@ -191,7 +192,7 @@ function TilesCard({ card, s }: { card: Extract<HeroCardData, { kind: "tiles" }>
           const meta = SITES[it.site];
           const on = i < s;
           return (
-            <a
+            <SiteLink
               key={it.name}
               href={href(it.site, it.site === "labs" && it.name.includes("Launchpad") ? "/launchpad" : "/")}
               className="ui-card flex items-center gap-3 p-3 transition-all duration-500 hover:border-night"
@@ -202,7 +203,7 @@ function TilesCard({ card, s }: { card: Extract<HeroCardData, { kind: "tiles" }>
                 <span className="block font-sans text-[14px] font-semibold text-night">{it.name}</span>
                 <span className="block text-[12px] text-slate">{it.text}</span>
               </span>
-            </a>
+            </SiteLink>
           );
         })}
       </div>
