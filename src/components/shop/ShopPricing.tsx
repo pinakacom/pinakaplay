@@ -21,10 +21,12 @@ export function ShopPricing({
   plans,
   addons,
   notes,
+  custom,
 }: {
   plans: readonly Plan[];
   addons: readonly { name: string; price: string }[];
   notes: readonly string[];
+  custom?: { title: string; text: string; cta: { label: string; path: string } };
 }) {
   const [billing, setBilling] = useState<"monthly" | "yearly">("monthly");
 
@@ -76,6 +78,16 @@ export function ShopPricing({
           );
         })}
       </div>
+
+      {custom && (
+        <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-line bg-white p-6 md:flex-row md:items-center">
+          <div className="max-w-[620px]">
+            <h3 className="text-[18px] text-night">{custom.title}</h3>
+            <p className="mt-1 text-[14px] text-slate">{custom.text}</p>
+          </div>
+          <SiteLink href={resolve(custom.cta.path, "shop")} className="btn-dark h-11 shrink-0 px-5">{custom.cta.label}</SiteLink>
+        </div>
+      )}
 
       <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
         <div className="border-b border-line bg-frame px-5 py-3">

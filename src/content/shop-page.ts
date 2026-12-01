@@ -175,6 +175,7 @@ export const SHOP_PAGE = {
       { name: "F&B suite (QR ordering, KOT, kitchen display)", price: "₹1,499/month" },
       { name: "Mobile apps on Launch", price: "₹2,999/month" },
     ],
+    custom: { title: "Custom plan", text: "Multi-brand, high volume or custom integrations? We scope a plan around how your business runs.", cta: { label: "Talk to us", path: CALENDLY_URL } },
     notes: [
       "Free on every plan: migration, setup and onboarding.",
       "Payment gateway fees are charged by your gateway at their rates. Pinaka adds nothing on top.",
