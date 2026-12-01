@@ -1,5 +1,8 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { SITES, type SiteKey } from "@/lib/sites";
+import { asset } from "@/lib/sites";
+import { detailAccent } from "@/lib/detail-accents";
 import { Icon } from "../Icon";
 import { LeadInline } from "../forms/LeadInline";
 
@@ -159,13 +162,12 @@ function GradTile({ icon, size = 36, radius = 12, main, light }: { icon: string;
   );
 }
 
-const TW = ["#C7FFFF", "#99FFFF", "#F6F2EB", "#EDE7DD"];
-
-function PaletteTile({ icon, size = 28, radius = 9, i = 0, ink }: { icon: string; size?: number; radius?: number; i?: number; ink: string }) {
+function PaletteTile({ icon, size = 28, radius = 9, i = 0 }: { icon: string; size?: number; radius?: number; i?: number }) {
+  const accent = detailAccent(i);
   return (
     <span
       className="inline-flex shrink-0 items-center justify-center"
-      style={{ width: size, height: size, borderRadius: radius, background: TW[i % TW.length], color: ink }}
+      style={{ width: size, height: size, borderRadius: radius, background: accent.bg, color: accent.ink }}
     >
       <Icon name={icon} className="size-1/2" />
     </span>
@@ -241,38 +243,38 @@ function Mockup({ title, main, light, rail, children, className = "" }: { title:
 
 function LabsObject({ main, light }: { main: string; light: string }) {
   return (
-    <Mockup title="Labs console" main={main} light={light} rail={["layout", "cpu", "database", "workflow", "sparkles"]}>
-      <div className="grid grid-cols-3 gap-2.5">
-        <Kpi icon="file" label="Invoices" value="[n]" main={main} light={light} />
-        <Kpi icon="search" label="Matched" value="[n]" main={main} light={light} />
-        <Kpi icon="zap" label="Exceptions" value="[n]" main={main} light={light} />
-      </div>
-      <ul className="mt-3 space-y-2">
-        {["Pulled invoices", "Matched orders", "Flagged exceptions"].map((t) => (
-          <li key={t} className="flex items-center gap-2 text-[12.5px]" style={{ color: BODY }}>
-            <span className="flex size-4 items-center justify-center rounded-full text-white" style={{ background: GREEN }}>
-              <Icon name="check" className="size-2.5" strokeWidth={3} />
+    <div className="relative rounded-[28px] p-4 shadow-[0_30px_70px_-30px_rgba(3,56,85,0.35)] sm:p-6" style={{ background: `linear-gradient(135deg, ${main}, ${light})` }}>
+      <div role="img" aria-label="Illustration: data flows into Pinaka Labs AI infrastructure and out to ERP, products and an AI team" className="rounded-[20px] bg-white p-4 sm:p-6">
+        <div className="flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-wide text-night">
+          <span>Build with Pinaka Labs</span><span className="rounded-md bg-ice px-2 py-1 text-[10px]">Illustrative</span>
+        </div>
+        <div className="mt-5 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-2 rounded-xl bg-[#f2f7fa] px-2 py-4 text-center text-[11px] font-semibold text-night">
+            <Icon name="database" className="size-7 text-ocean" />Your data
+          </div>
+          <Icon name="arrow-right" className="size-5 shrink-0 text-ocean" />
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-2 rounded-xl bg-night px-2 py-3 text-center text-[11px] font-semibold text-white">
+            <Image src={asset("/brand/labs-tile-ocean.webp")} alt="" width={64} height={64} className="aspect-square h-auto w-full max-w-16" />
+            AI + ERP
+          </div>
+          <Icon name="arrow-right" className="size-5 shrink-0 text-ocean" />
+          <div className="flex min-w-0 flex-1 flex-col items-center gap-2 rounded-xl bg-ice px-2 py-3 text-center text-[11px] font-semibold text-night">
+            <Image src={asset("/brand/labs-tile-ice.webp")} alt="" width={64} height={64} className="aspect-square h-auto w-full max-w-16" />
+            Your product
+          </div>
+        </div>
+        <div className="mt-5 grid grid-cols-3 gap-2">
+          {[
+            { icon: "cpu", label: "AI agents" }, { icon: "code", label: "Engineering" },
+            { icon: "rocket", label: "Launchpad" },
+          ].map((item, i) => (
+            <span key={item.label} className="flex min-w-0 flex-col items-center gap-2 rounded-xl p-2 text-center text-[10px] font-semibold text-night sm:flex-row sm:text-[11px]" style={{ background: detailAccent(i).bg }}>
+              <span style={{ color: detailAccent(i).ink }}><Icon name={item.icon} className="size-4" /></span>{item.label}
             </span>
-            {t}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-3 flex items-center gap-2 rounded-lg px-3 py-2" style={{ border: `1px solid ${LINE}` }}>
-        <Skeleton w="60%" />
-        <span className="ml-auto flex size-6 items-center justify-center rounded-md text-white" style={{ background: NAVY }}>
-          <Icon name="arrow-right" className="size-3.5" />
-        </span>
+          ))}
+        </div>
       </div>
-      <div className="mt-2.5 flex items-center gap-2 rounded-lg px-3 py-2" style={{ background: "#F6F9FC" }}>
-        {["code", "users", "globe"].map((i) => (
-          <span key={i} className="flex size-6 items-center justify-center rounded-md bg-white" style={{ color: NAVY, border: `1px solid ${LINE}` }}>
-            <Icon name={i} className="size-3.5" />
-          </span>
-        ))}
-        <span className="ml-1 text-[12px] font-bold" style={{ color: NAVY }}>AI pod</span>
-        <span className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#DCFCE7", color: GREEN }}>Live</span>
-      </div>
-    </Mockup>
+    </div>
   );
 }
 
@@ -452,7 +454,7 @@ export function BusinessHero({ site }: { site: Site }) {
           {/* text */}
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.06em]" style={{ color: NAVY, boxShadow: "0 2px 10px -4px rgba(3,56,85,0.25)" }}>
-              <PaletteTile icon={h.eyebrowIcon} size={20} radius={7} i={0} ink={main} />
+              <PaletteTile icon={h.eyebrowIcon} size={20} radius={7} i={0} />
               {h.eyebrow}
             </span>
 
@@ -473,7 +475,7 @@ export function BusinessHero({ site }: { site: Site }) {
             <div className="mt-5 flex flex-wrap gap-2">
               {h.chips.map((c, ci) => (
                 <span key={c.label} className="inline-flex items-center gap-1.5 rounded-full bg-white py-1 pl-1 pr-3 text-[12px] font-bold" style={{ color: NAVY, boxShadow: "0 2px 10px -4px rgba(3,56,85,0.25)" }}>
-                  <PaletteTile icon={c.icon} size={28} radius={9} i={ci} ink={main} />
+                  <PaletteTile icon={c.icon} size={28} radius={9} i={ci} />
                   {c.label}
                 </span>
               ))}
@@ -501,7 +503,7 @@ export function BusinessHero({ site }: { site: Site }) {
                   ? { border: "1px solid transparent", background: `linear-gradient(135deg, ${NAVY}, ${light})` }
                   : { border: "1px solid #E7ECF2" }}
               >
-                <PaletteTile icon={t.icon} size={56} radius={18} i={i} ink={main} />
+                <PaletteTile icon={t.icon} size={56} radius={18} i={i} />
                 <p className="mt-4 text-[15px] font-bold" style={{ color: last ? "#fff" : NAVY }}>{t.label}</p>
               </div>
             );

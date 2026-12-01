@@ -40,6 +40,12 @@ export const IMG = {
   laptopWork: { id: 6893890, alt: "Working on a laptop at a clean desk" },
   factory: { id: 31212954, alt: "A worker in a textile factory in India" },
   factoryFloor: { id: 31091544, alt: "A worker on a busy manufacturing floor" },
+  bengaluruSkyline: { id: 36397550, alt: "Modern Bengaluru skyline with high-rise buildings" },
+  dubaiSkyline: { id: 37172827, alt: "Dubai skyline with the Burj Khalifa" },
+  singaporeSkyline: { id: 38283961, alt: "Singapore skyline and Marina Bay" },
+  newYorkSkyline: { id: 32715525, alt: "New York skyline with the Empire State Building" },
+  warehouseBoxes: { id: 27111449, alt: "Cardboard boxes on shelves in a warehouse" },
+  financeDesk: { id: 33175669, alt: "Calculator, pen and financial report on an empty desk" },
 } satisfies Record<string, Photo>;
 
 export type ImgKey = keyof typeof IMG;

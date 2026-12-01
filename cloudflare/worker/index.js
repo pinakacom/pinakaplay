@@ -18,6 +18,7 @@ const RETIRED = {
 
 export function retiredSection(site, pathname) {
   const slug = pathname.replace(/^\/|\/$/g, "");
+  if (site === "books" && slug === "finance-accounting") return "bookkeeping";
   return RETIRED[site]?.includes(slug) ? slug.replaceAll("/", "-") : null;
 }
 

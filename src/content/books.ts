@@ -17,7 +17,7 @@ const healthForm = {
 
 export const books: SiteContent = {
   home: {
-    meta: { title: "Pinaka Books: Bookkeeping, FP&A & Virtual CFO", description: "Monthly bookkeeping, finance and accounting, FP&A and a virtual CFO for growing Indian businesses. Books closed on time, every month." },
+    meta: { title: "Pinaka Books: Bookkeeping, FP&A & Virtual CFO", description: "Monthly bookkeeping, FP&A and a virtual CFO for growing Indian businesses. Books closed on time, every month." },
     hero: {
       eyebrow: "Pinaka Books",
       titleA: "Clean books, clear numbers,",
@@ -44,7 +44,7 @@ export const books: SiteContent = {
       intro: "The same four steps every month — so numbers arrive on time and decisions don't wait.",
       items: [
         { icon: "receipt", title: "Record", text: "Every transaction captured, categorised and matched.", path: "/bookkeeping" },
-        { icon: "check", title: "Close", text: "Books closed by a fixed date with compliance checked.", path: "/finance-accounting" },
+        { icon: "check", title: "Close", text: "Books closed by a fixed date with compliance checked.", path: "/bookkeeping" },
         { icon: "file-bar-chart", title: "Report", text: "A monthly MIS pack: P&L, cash and unit economics.", path: "/fpa" },
         { icon: "compass", title: "Advise", text: "A virtual CFO to turn numbers into decisions.", path: "/virtual-cfo" },
       ],
@@ -55,7 +55,6 @@ export const books: SiteContent = {
       intro: "Start with bookkeeping. Add compliance, planning and a CFO as you grow.",
       items: [
         { label: "Bookkeeping", icon: "book-open", title: "Books closed on time, every month.", text: "Entries, bank and card reconciliation, payables and receivables, expenses and payroll entries.", link: { label: "Bookkeeping", path: "/bookkeeping" }, rec: { title: "Automate bank feeds", badge: "Quick win", current: { label: "Statements collected", value: "Monthly PDFs" }, proposed: { label: "Proposed", value: "Daily bank feed" }, reason: "Daily feeds remove the biggest delay in the monthly close." } },
-        { label: "F&A", icon: "calculator", title: "Finance operations, handled.", text: "Month-end close, GST and TDS compliance support, vendor payments, invoicing and collections.", link: { label: "Finance & accounting", path: "/finance-accounting" }, rec: { title: "Chase overdue invoices", badge: "Action", current: { label: "Receivables over 60 days", value: "₹8.4L" }, proposed: { label: "Target in 30 days", value: "₹3.0L" }, reason: "Automated reminders at 7, 15 and 30 days, then a call. Sample data." } },
         { label: "FP&A", icon: "line-chart", title: "Plans and reports you can act on.", text: "Budgets, rolling forecasts, MIS dashboards, unit economics and investor reporting.", link: { label: "FP&A", path: "/fpa" }, rec: { title: "Close a loss-making outlet?", badge: "Analysis", current: { label: "Outlet 3 contribution (6 mo.)", value: "−₹1.2L / mo" }, proposed: { label: "Option", value: "Fix rent or exit" }, reason: "Food cost is in line; rent is 22% of sales. Renegotiate before exiting. Sample data." } },
         { label: "Virtual CFO", icon: "briefcase", title: "Senior finance leadership, part-time.", text: "Strategy, cash management, fundraising support, board decks and a finance team that scales.", link: { label: "Virtual CFO", path: "/virtual-cfo" }, rec: { title: "Extend runway before raising", badge: "CFO view", current: { label: "Runway at current burn", value: "9 months" }, proposed: { label: "With 3 changes", value: "14 months" }, reason: "Raise from strength: cut two tools, renegotiate one vendor, tighten collections. Sample data." } },
       ],
@@ -68,7 +67,7 @@ export const books: SiteContent = {
       inputs: ["Bank", "GST", "Sales"],
       cards: [
         { icon: "check", title: "Books you can trust", text: "Every account reconciled before the month is closed.", path: "/bookkeeping" },
-        { icon: "shield", title: "Compliance on time", text: "GST and TDS checked against your books every month.", path: "/finance-accounting" },
+        { icon: "shield", title: "Compliance on time", text: "GST and TDS checked against your books every month.", path: "/bookkeeping" },
         { icon: "file-bar-chart", title: "Monthly MIS", text: "P&L, cash and unit economics on a few pages.", path: "/sample-reports" },
         { icon: "compass", title: "Decisions, not data", text: "A CFO view on what the numbers mean for you.", path: "/virtual-cfo" },
       ],
@@ -131,29 +130,6 @@ export const books: SiteContent = {
       ],
     },
     {
-      slug: "finance-accounting",
-      meta: { title: "Finance & Accounting — Pinaka Books", description: "Month-end close, GST and TDS compliance support, payments, invoicing, collections and audit support." },
-      hero: { eyebrow: "Finance & accounting", titleA: "Finance operations,", titleB: "handled end to end.", intro: "From the month-end close to vendor payments and collections — run on a calendar with clear owners.", primary: { label: "Get a free books health-check", path: "/health-check" } },
-      blocks: [
-        { type: "features", title: "What we run", cols: 3, items: [
-          { icon: "calendar", title: "Month-end close", text: "Accruals, provisions and reconciliations on schedule." },
-          { icon: "shield", title: "GST and TDS support", text: "Returns prepared and checked against your books." },
-          { icon: "wallet", title: "Vendor payments", text: "Payment runs prepared for your approval." },
-          { icon: "receipt", title: "Invoicing and collections", text: "Invoices out on time; overdue accounts followed up." },
-          { icon: "file", title: "Audit support", text: "Schedules and documents ready for your auditors." },
-          { icon: "lock", title: "Internal controls", text: "Approval rules and checks that prevent leakage." },
-        ] },
-        { type: "table", title: "Monthly compliance calendar", intro: "A typical month. Dates follow current statutory due dates and are confirmed for your business.", columns: ["When", "What"], rows: [
-          ["Days 1–2", "Documents collected, bank feeds reviewed"],
-          ["By day 5", "Books closed"],
-          ["By TDS due date", "TDS computed and payment prepared"],
-          ["By GSTR-1 due date", "Outward supplies reconciled and return prepared"],
-          ["By GSTR-3B due date", "Input credit matched and return prepared"],
-          ["By day 7", "MIS pack delivered"],
-        ], note: "Statutory filing is completed by a qualified professional where required." },
-      ],
-    },
-    {
       slug: "fpa",
       meta: { title: "FP&A — Pinaka Books", description: "Budgets, rolling forecasts, MIS dashboards, unit economics, scenario models and investor reporting." },
       hero: { eyebrow: "FP&A", titleA: "Plans and reports", titleB: "you can act on.", intro: "Budgets, forecasts and unit economics that show what's working — and what to do next.", primary: { label: "See sample reports", path: "/sample-reports" } },
@@ -193,7 +169,7 @@ export const books: SiteContent = {
       blocks: [
         { type: "pricing", title: "Packages", note: "Your price is confirmed after the free health-check. Taxes extra.", plans: [
           { name: "Essentials", price: "Custom quote", note: "Bookkeeping", features: ["Monthly bookkeeping", "Bank and card reconciliation", "P&L, balance sheet, cash flow", "Fixed close date"], cta: { label: "Get a health-check", path: "/health-check" } },
-          { name: "Growth", price: "Custom quote", note: "Essentials plus F&A and compliance", features: ["Everything in Essentials", "GST and TDS support", "Payables and collections", "Monthly MIS pack"], cta: { label: "Get a health-check", path: "/health-check" }, featured: true },
+          { name: "Growth", price: "Custom quote", note: "Bookkeeping with compliance support", features: ["Everything in Essentials", "GST and TDS support", "Payables and collections", "Monthly MIS pack"], cta: { label: "Get a health-check", path: "/health-check" }, featured: true },
           { name: "Scale", price: "Custom quote", note: "Growth plus FP&A", features: ["Everything in Growth", "Budgets and forecasts", "Unit economics", "Investor reporting"], cta: { label: "Get a health-check", path: "/health-check" } },
           { name: "Virtual CFO", price: "Add-on", note: "On any package", features: ["2–6 days a month", "Strategy and cash", "Fundraising support", "Board decks"], cta: { label: "Book a CFO call", path: "/virtual-cfo" } },
         ] },

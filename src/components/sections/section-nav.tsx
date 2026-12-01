@@ -8,8 +8,6 @@ export const SECTION_CHANGE_EVENT = "pinaka:sectionchange";
 const GROUP_SECTIONS = [
   { id: "overview", label: "Overview" },
   { id: "services", label: "Businesses" },
-  { id: "process", label: "How we work" },
-  { id: "proof", label: "Playbooks" },
   { id: "trust", label: "Trust" },
   { id: "questions", label: "Questions" },
 ];

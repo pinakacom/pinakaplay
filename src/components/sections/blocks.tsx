@@ -7,6 +7,7 @@ import { LeadForm } from "../forms/LeadForm";
 import { Faq, NotchedCards, Steps } from "./home";
 import { SiteLink } from "../SiteLink";
 import { resolve, href, SITES, type SiteKey } from "@/lib/sites";
+import { detailAccent } from "@/lib/detail-accents";
 
 export function PageHero({ data, site, chips }: { data: PageContent["hero"]; site: SiteKey; chips: Chip[] }) {
   const meta = SITES[site];
@@ -77,7 +78,7 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
               {b.items.map((f, i) => {
                 const inner = (
                   <>
-                    <IconTile name={f.icon} bg={tint} />
+                    <IconTile name={f.icon} bg={site === "group" ? tint : detailAccent(i).bg} color={site === "group" ? "var(--color-night)" : detailAccent(i).ink} />
                     <h3 className="mt-6 text-[18px] leading-6 text-night">{f.title}</h3>
                     <p className="mt-2 flex-1 text-[15px] text-slate">{f.text}</p>
                     {f.path && <span className="link-arrow mt-5 text-night">Learn more <ArrowRight className="size-4" /></span>}
@@ -134,9 +135,9 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
             <div>
               <Head title={b.title} intro={b.intro} />
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-                {b.items.map((it) => (
+                {b.items.map((it, i) => (
                   <li key={it} className="reveal flex items-start gap-3 text-[15px] text-night">
-                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-night text-white"><Check className="size-3" strokeWidth={3} /></span>
+                    <span className="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full" style={site === "group" ? { background: "var(--color-night)", color: "#fff" } : { background: detailAccent(i).bg, color: detailAccent(i).ink }}><Check className="size-3" strokeWidth={3} /></span>
                     {it}
                   </li>
                 ))}

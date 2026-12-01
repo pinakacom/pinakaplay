@@ -9,6 +9,7 @@ import { LeadInline } from "../forms/LeadInline";
 import { SiteLink } from "../SiteLink";
 import { resolve, SITES, type SiteKey } from "@/lib/sites";
 import { asset } from "@/lib/sites";
+import { detailAccent } from "@/lib/detail-accents";
 
 export function Hero({ data, site, chips }: { data: HomeContent["hero"]; site: SiteKey; chips: Chip[] }) {
   const meta = SITES[site];
@@ -59,7 +60,7 @@ export function NotchedCards({ items, tone, site }: { items: Feature[]; tone: "i
       {items.map((f, i) => {
         const inner = (
           <>
-            <span className={`inline-flex size-8 items-center justify-center rounded-md ${ice ? "bg-night text-ice" : "bg-ice text-night"}`}>
+            <span className={`inline-flex size-8 items-center justify-center rounded-md ${site === "group" ? ice ? "bg-night text-ice" : "bg-ice text-night" : ""}`} style={site === "group" ? undefined : { background: detailAccent(i).bg, color: detailAccent(i).ink }}>
               <Icon name={f.icon} className="size-[17px]" />
             </span>
             <h3 className={`mt-8 text-[18px] leading-6 ${ice ? "text-night" : "text-white"}`}>{f.title}</h3>

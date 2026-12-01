@@ -82,8 +82,15 @@ test("old business pages have a matching in-page destination", () => {
   assert.equal(retiredSection("labs", "/erp/"), "erp");
   assert.equal(retiredSection("shop", "/solutions/d2c"), "solutions-d2c");
   assert.equal(retiredSection("books", "/health-check"), "health-check");
+  assert.equal(retiredSection("books", "/finance-accounting/"), "bookkeeping");
   assert.equal(retiredSection("labs", "/_next/static/a.js"), null);
   assert.equal(retiredSection("group", "/about"), null);
+});
+
+test("retired F&A URL redirects to the surviving bookkeeping section", async () => {
+  const res = await worker.fetch(new Request("https://books.pinakaplay.cloud/finance-accounting/?source=old"));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("Location"), "https://books.pinakaplay.cloud/?source=old#bookkeeping");
 });
 
 test("old page URL redirects before fetching the origin, preserving query", async () => {

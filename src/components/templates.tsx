@@ -2,52 +2,43 @@ import type { HomeContent, PageContent } from "@/content/types";
 import { type SiteKey, type BusinessSite } from "@/lib/sites";
 import { EXTRAS } from "@/content/extras";
 import { SiteShell } from "./layout/SiteShell";
-import { CtaBand, Diagram, Faq, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
+import { CtaBand, Faq, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
 import { BusinessHero } from "./sections/business-hero";
 import { GroupHero } from "./sections/group-hero";
 import { SectionNav } from "./sections/section-nav";
 import { CategoryBands } from "./sections/category-bands";
+import { BusinessScenes } from "./sections/business-scenes";
 import { SummaryTable } from "./sections/summary-table";
 import { Blocks, PageHero } from "./sections/blocks";
-import { AlsoFromPinaka, BusinessBento, FlowDiagram, IndustriesGrid, Spotlight } from "./sections/visuals";
+import { AlsoFromPinaka, FlowDiagram, IndustriesGrid, Spotlight } from "./sections/visuals";
 import { ProblemStory } from "./motion/ProblemStory";
 import { ProductTabs } from "./motion/ProductTabs";
 
 /**
- * Homepage order (Triple Whale rhythm + Shopify-style photo sections):
- * hero → tools → [business bento] → problem story → pillars → flow → spotlight → product tabs →
- * industries → spotlight → diagram → steps → spotlight → proof → trust → FAQ → CTA.
+ * Home pages share a shell; the group page is deliberately shorter than the four detailed business pages.
  */
 export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent }) {
   const x = EXTRAS[site];
   return (
-    <SiteShell site={site}>
+    <SiteShell site={site} hideAnnouncement={site === "group"}>
       {site === "group" ? (
         <>
           <GroupHero data={data.hero} />
-          <SummaryTable />
+          <SectionNav site={site} />
+          <div id="overview" data-nav-section="overview" className="scroll-mt-32"><SummaryTable /></div>
         </>
       ) : (
         <BusinessHero site={site} />
       )}
       {site === "group" ? (
         <>
-          <SectionNav site={site} />
           <Marquee data={data.marquee} />
-          <div id="overview" data-nav-section="overview" className="scroll-mt-32">{x.showcase && <BusinessBento data={x.showcase} />}</div>
-          <ProblemStory {...data.problem} />
+          <div data-nav-section=""><ProblemStory {...data.problem} /></div>
           <div id="services" data-nav-section="services" className="scroll-mt-32"><Pillars data={data.pillars} site={site} /></div>
-          <div id="process" data-nav-section="process" className="scroll-mt-32">
-            <FlowDiagram data={x.flow} site={site} />
-            <Spotlight data={x.spotlights[0]} site={site} tone="paper" />
+          <div data-nav-section="">
+            <IndustriesGrid data={x.industries} site={site} />
+            <Spotlight data={x.spotlights[2]} site={site} tone="sand" />
           </div>
-          <ProductTabs data={data.tabs} site={site} />
-          <IndustriesGrid data={x.industries} site={site} />
-          <Spotlight data={x.spotlights[1]} site={site} tone="night" flip />
-          <Diagram data={data.diagram} site={site} />
-          <Steps {...data.steps} />
-          <Spotlight data={x.spotlights[2]} site={site} tone="sand" />
-          <div id="proof" data-nav-section="proof" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
         </>
       ) : (
         <>
@@ -58,6 +49,7 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
             <Pillars data={data.pillars} site={site} />
             <ProductTabs data={data.tabs} site={site} />
           </div>
+          <div data-nav-section=""><BusinessScenes site={site as BusinessSite} /></div>
           <div id="services" className="scroll-mt-32"><CategoryBands site={site as BusinessSite} /></div>
           <div id="process" data-nav-section="" className="scroll-mt-32">
             <FlowDiagram data={x.flow} site={site} />

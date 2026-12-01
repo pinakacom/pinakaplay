@@ -21,13 +21,15 @@ export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
   labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work", "contact"],
   shop: ["features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "pricing", "integrations", "early-access", "demo"],
   studio: ["ai-content", "performance", "samples", "pricing", "audit"],
-  books: ["bookkeeping", "finance-accounting", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
+  books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
 };
 
 export const sectionId = (slug: string) => slug.replaceAll("/", "-");
 export function sectionFor(site: SiteKey, path: string): string | undefined {
   if (site === "group") return;
   const slug = path.replace(/^\/|\/$/g, "");
+  // Retired F&A offering: keep old links landing at the nearest surviving service.
+  if (site === "books" && slug === "finance-accounting") return "bookkeeping";
   return BUSINESS_SECTIONS[site].includes(slug) ? sectionId(slug) : undefined;
 }
 
@@ -172,7 +174,6 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     description: "Clean books, clear numbers, CFO-level decisions — from bookkeeping to virtual CFO.",
     nav: [
       { label: "Bookkeeping", path: "books:/bookkeeping" },
-      { label: "F&A", path: "books:/finance-accounting" },
       { label: "FP&A", path: "books:/fpa" },
       { label: "Virtual CFO", path: "books:/virtual-cfo" },
       { label: "Pricing", path: "books:/pricing" },

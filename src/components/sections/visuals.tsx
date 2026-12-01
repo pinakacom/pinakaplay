@@ -6,6 +6,7 @@ import { HeroGraphic } from "./hero-graphic";
 import { Icon } from "../Icon";
 import { SiteLink } from "../SiteLink";
 import { href, resolve, SITES, type SiteKey } from "@/lib/sites";
+import { detailAccent } from "@/lib/detail-accents";
 
 /** Open-source photo (Pexels CDN) with responsive sizes. */
 export function Photo({ k, className = "", sizes = "(min-width: 1024px) 50vw, 100vw", eager = false }: { k: ImgKey; className?: string; sizes?: string; eager?: boolean }) {
@@ -123,9 +124,9 @@ export function FlowDiagram({ data, site }: { data: SiteExtras["flow"]; site: Si
                   <span className="flow-dot" style={{ background: accent, animationDelay: `${i * 0.6}s` }} />
                 </span>
               )}
-              <div className="relative z-10 flex size-[56px] shrink-0 items-center justify-center rounded-2xl border border-line bg-white text-night shadow-[0_6px_20px_-12px_rgba(3,56,85,0.4)] md:size-[88px] md:rounded-3xl">
+              <div className="relative z-10 flex size-[56px] shrink-0 items-center justify-center rounded-2xl border border-line shadow-[0_6px_20px_-12px_rgba(3,56,85,0.4)] md:size-[88px] md:rounded-3xl" style={site === "group" ? { background: "#fff", color: "var(--color-night)" } : { background: detailAccent(i).bg, color: detailAccent(i).ink }}>
                 <Icon name={n.icon} className="size-6 md:size-8" />
-                <span className="absolute -right-1.5 -top-1.5 inline-flex size-6 items-center justify-center rounded-full font-sans text-[11px] font-semibold text-white" style={{ background: accent }}>{i + 1}</span>
+                <span className="absolute -right-1.5 -top-1.5 inline-flex size-6 items-center justify-center rounded-full font-sans text-[11px] font-semibold text-white" style={{ background: site === "group" ? accent : detailAccent(i).ink }}>{i + 1}</span>
               </div>
               <div className="ml-5 pb-6 md:ml-0 md:mt-5 md:px-4 md:text-center">
                 <h3 className="text-[18px] leading-6 text-night">{n.label}</h3>

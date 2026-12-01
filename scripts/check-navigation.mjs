@@ -5,7 +5,7 @@ const sections = {
   labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work"],
   shop: ["features", "solutions", "pricing", "integrations", "early-access"],
   studio: ["ai-content", "performance", "samples", "pricing"],
-  books: ["bookkeeping", "finance-accounting", "fpa", "virtual-cfo", "pricing", "industries"],
+  books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries"],
 };
 
 for (const [site, menu] of Object.entries(sections)) {
@@ -22,12 +22,31 @@ for (const [site, menu] of Object.entries(sections)) {
   }
   assert.ok(html.includes("data-nav-section=\"\""), `${site}: no unlisted scroll markers`);
   assert.ok(html.includes("<form"), `${site}: missing lead form`);
+  assert.ok(!html.includes('aria-label="Main"'), `${site}: duplicate header section menu`);
+  assert.ok(html.includes('aria-label="City and work photography"'), `${site}: missing two-photo interlude`);
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 1, `${site}: retired detail URLs in sitemap`);
 }
 
+const booksHtml = readFileSync("out/books/index.html", "utf8");
+assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");
+assert.ok(!booksHtml.includes("Finance operations, handled."), "books: removed F&A offering copy still present");
+
 const groupHtml = readFileSync("out/index.html", "utf8");
-for (const id of ["overview", "services", "process", "proof", "trust", "questions"]) {
+for (const id of ["overview", "services", "trust", "questions"]) {
   assert.ok(groupHtml.includes(`id="${id}"`) && groupHtml.includes(`href="#${id}"`), `group: missing #${id}`);
+}
+for (const removed of [
+  "Five ways to start. One partner behind all of them.",
+  "Every sale flows through your whole business.",
+  "Your AI team in India",
+  "Start with the business you need today.",
+  "Be one of our first clients",
+  "Four vendors give you four versions of the truth.",
+  "Start small.",
+  "Playbooks, not promises.",
+  "Become a founding client",
+]) {
+  assert.ok(!groupHtml.includes(removed), `group: removed section still rendered: ${removed}`);
 }
 for (const name of ["Labs", "Launchpad", "Shop", "Studio", "Books"]) {
   assert.ok(groupHtml.includes(name), `group hero: missing ${name} tile`);
@@ -39,4 +58,6 @@ assert.match(groupHtml, /href="(?:https:\/\/labs\.pinakaplay\.cloud\/|\/labs\/?)
 const oldPage = readFileSync("out/labs/erp/index.html", "utf8");
 assert.ok(oldPage.includes("noindex"), "legacy page must not be indexed");
 assert.ok(oldPage.includes("http-equiv=\"refresh\""), "legacy page must redirect without JavaScript");
+const oldBooksPage = readFileSync("out/books/finance-accounting/index.html", "utf8");
+assert.ok(oldBooksPage.includes("noindex") && oldBooksPage.includes("#bookkeeping"), "retired Books URL needs a noindex bookkeeping fallback");
 console.log("Navigation, supplemental content, forms, sitemap and legacy redirects: passed.");

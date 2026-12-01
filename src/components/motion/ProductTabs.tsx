@@ -6,6 +6,7 @@ import type { HomeContent } from "@/content/types";
 import { IconTile } from "../Icon";
 import { SiteLink } from "../SiteLink";
 import { resolve, type SiteKey } from "@/lib/sites";
+import { detailAccent } from "@/lib/detail-accents";
 import { useInView, usePrefersReducedMotion } from "./useInView";
 
 const DURATION = 6000;
@@ -44,7 +45,7 @@ export function ProductTabs({ data, site }: { data: HomeContent["tabs"]; site: S
           onFocus={() => setPaused(true)}
           onBlur={() => setPaused(false)}
         >
-          <div role="tablist" aria-label={data.title} className={`grid grid-cols-2 gap-2 ${data.items.length === 5 ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
+          <div role="tablist" aria-label={data.title} className={`grid grid-cols-2 gap-2 ${data.items.length === 5 ? "md:grid-cols-5" : data.items.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
             {data.items.map((t, i) => (
               <button
                 key={t.label}
@@ -71,12 +72,12 @@ export function ProductTabs({ data, site }: { data: HomeContent["tabs"]; site: S
             style={{ animation: "fadein 250ms ease-out" }}
           >
             <div>
-              <IconTile name={item.icon} />
+              <IconTile name={item.icon} bg={site === "group" ? "var(--color-ice)" : detailAccent(active).bg} color={site === "group" ? "var(--color-night)" : detailAccent(active).ink} />
               <h3 className="mt-6 text-[28px] leading-[34px] text-night md:text-[32px] md:leading-[38px]">{item.title}</h3>
               <p className="mt-4 max-w-[440px] text-slate">{item.text}</p>
               <SiteLink href={resolve(item.link.path, site)} className="btn-dark mt-6">{item.link.label} <ArrowRight className="size-4" /></SiteLink>
             </div>
-            <Rec rec={item.rec} />
+            <Rec rec={item.rec} accent={site === "group" ? undefined : detailAccent(active).ink} />
           </div>
         </div>
       </div>
@@ -85,12 +86,12 @@ export function ProductTabs({ data, site }: { data: HomeContent["tabs"]; site: S
   );
 }
 
-function Rec({ rec }: { rec: HomeContent["tabs"]["items"][number]["rec"] }) {
+function Rec({ rec, accent }: { rec: HomeContent["tabs"]["items"][number]["rec"]; accent?: string }) {
   return (
     <div className="ui-card p-5" role="img" aria-label={`Sample recommendation: ${rec.title}`}>
       <div className="flex items-start justify-between gap-3">
         <p className="flex items-center gap-2 font-sans text-[14px] font-semibold text-night">
-          <Sparkles className="size-4" /> {rec.title}
+          <Sparkles className="size-4" style={{ color: accent }} /> {rec.title}
         </p>
         <span className="shrink-0 rounded bg-[#FEF3C7] px-1.5 py-0.5 text-[11px] font-semibold text-[#92400E]">{rec.badge}</span>
       </div>

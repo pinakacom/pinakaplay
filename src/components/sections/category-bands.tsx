@@ -1,5 +1,6 @@
 import { CONTENT } from "@/content";
 import { SITES, sectionId, type BusinessSite } from "@/lib/sites";
+import { detailAccent } from "@/lib/detail-accents";
 import { Icon } from "../Icon";
 import { Blocks } from "./blocks";
 
@@ -8,7 +9,7 @@ const ICON: Record<string, string> = {
   playbooks: "book-open", "how-we-work": "workflow", features: "layout",
   solutions: "layers", pricing: "receipt", integrations: "plug", "early-access": "zap",
   "ai-content": "sparkles", performance: "trending-up", samples: "image",
-  bookkeeping: "file", "finance-accounting": "scale", fpa: "file-bar-chart",
+  bookkeeping: "file", fpa: "file-bar-chart",
   "virtual-cfo": "piggy-bank", industries: "building",
 };
 
@@ -16,12 +17,12 @@ const ICON: Record<string, string> = {
 export function CategoryBands({ site }: { site: BusinessSite }) {
   const pages = CONTENT[site].pages;
   const navLabels = new Map(SITES[site].nav.map((n) => [n.path.split(":/")[1], n.label]));
-  const accent = SITES[site].accent;
 
   return (
     <div>
       {pages.map((page, i) => {
         const id = sectionId(page.slug);
+        const accent = detailAccent(i);
         const label = navLabels.get(page.slug) ?? page.hero.eyebrow;
         // Shop's nested solutions belong under the Solutions menu item. Other unlisted
         // sections (contact, demos, audits and reports) remain in the scroll with no active tab.
@@ -31,10 +32,10 @@ export function CategoryBands({ site }: { site: BusinessSite }) {
             <div className="border-t border-line bg-paper">
               <div className="container-x grid gap-6 py-12 md:grid-cols-[220px_1fr] md:gap-12 md:py-16">
                 <div>
-                  <span className="inline-flex size-11 items-center justify-center rounded-xl text-white" style={{ backgroundColor: accent }}>
+                  <span className="inline-flex size-11 items-center justify-center rounded-xl" style={{ backgroundColor: accent.bg, color: accent.ink }}>
                     <Icon name={ICON[page.slug] ?? "sparkles"} className="size-5" />
                   </span>
-                  <p className="mt-4 text-xs font-bold" style={{ color: accent }}>{String(i + 1).padStart(2, "0")}</p>
+                  <p className="mt-4 text-xs font-bold" style={{ color: accent.ink }}>{String(i + 1).padStart(2, "0")}</p>
                   <h2 id={`${id}-title`} className="mt-1 text-[26px] leading-tight text-night">{label}</h2>
                 </div>
                 <div>
