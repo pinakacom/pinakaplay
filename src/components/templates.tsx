@@ -31,19 +31,22 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
       )}
       {site === "group" ? (
         <>
+          <SectionNav site={site} />
           <Marquee data={data.marquee} />
-          {x.showcase && <BusinessBento data={x.showcase} />}
+          <div id="overview" className="scroll-mt-32">{x.showcase && <BusinessBento data={x.showcase} />}</div>
           <ProblemStory {...data.problem} />
-          <Pillars data={data.pillars} site={site} />
-          <FlowDiagram data={x.flow} site={site} />
-          <Spotlight data={x.spotlights[0]} site={site} tone="paper" />
+          <div id="services" className="scroll-mt-32"><Pillars data={data.pillars} site={site} /></div>
+          <div id="process" className="scroll-mt-32">
+            <FlowDiagram data={x.flow} site={site} />
+            <Spotlight data={x.spotlights[0]} site={site} tone="paper" />
+          </div>
           <ProductTabs data={data.tabs} site={site} />
           <IndustriesGrid data={x.industries} site={site} />
           <Spotlight data={x.spotlights[1]} site={site} tone="night" flip />
           <Diagram data={data.diagram} site={site} />
           <Steps {...data.steps} />
           <Spotlight data={x.spotlights[2]} site={site} tone="sand" />
-          <Proof data={data.proof} site={site} />
+          <div id="proof" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
         </>
       ) : (
         <>
