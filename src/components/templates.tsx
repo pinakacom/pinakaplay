@@ -3,6 +3,7 @@ import type { SiteKey } from "@/lib/sites";
 import { EXTRAS } from "@/content/extras";
 import { SiteShell } from "./layout/SiteShell";
 import { CtaBand, Diagram, Faq, Hero, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
+import { BusinessHero } from "./sections/business-hero";
 import { Blocks, PageHero } from "./sections/blocks";
 import { AlsoFromPinaka, BusinessBento, FlowDiagram, IndustriesGrid, Spotlight } from "./sections/visuals";
 import { ProblemStory } from "./motion/ProblemStory";
@@ -17,7 +18,11 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
   const x = EXTRAS[site];
   return (
     <SiteShell site={site}>
-      <Hero data={data.hero} site={site} chips={x.heroChips} />
+      {site === "group" ? (
+        <Hero data={data.hero} site={site} chips={x.heroChips} />
+      ) : (
+        <BusinessHero site={site} />
+      )}
       <Marquee data={data.marquee} />
       {x.showcase && <BusinessBento data={x.showcase} />}
       <ProblemStory {...data.problem} />
