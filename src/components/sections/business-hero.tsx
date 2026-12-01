@@ -4,39 +4,55 @@ import { Icon } from "../Icon";
 import { LeadInline } from "../forms/LeadInline";
 
 /**
- * Business hero: copy on the left, a working product object on the right.
+ * Business hero, built to the Pinaka Play style and graphic guide.
  *
- * No photography — the object is the proof. The four console variants below are drawn from the
- * approved hero concepts: an agent run, a month-end close, a storefront and a campaign console.
+ * One main colour per page, everything else navy/grey. Text is kept to the guide's minimum:
+ * eyebrow, two-line headline, one-line subtitle, one form, three icon chips. The mockup and
+ * the icons carry the rest.
  */
 
-type Chip = { icon: string; label: string; tone: "dark" | "green" | "light" };
-type Tile = { icon: string; label: string };
+const HERO_BG: Record<Exclude<SiteKey, "group">, string> = {
+  labs: "#EDF1F6",
+  shop: "#EAF2F9",
+  studio: "#E6F7FA",
+  books: "#ECF0F8",
+};
 
+const NAVY = "#0A3A5A";
+const BODY = "#3E5468";
+const MUTED = "#64748B";
+const LINE = "#E5E7EB";
+const GREEN = "#15803D";
+
+type Site = Exclude<SiteKey, "group">;
+
+type Chip = { icon: string; label: string };
 type Hero = {
+  name: string;
   eyebrow: string;
-  icon: string;
+  eyebrowIcon: string;
   titleA: string;
   titleB: string;
   sub: string;
-  pills: Tile[];
   cta: string;
-  tiles: Tile[];
+  chips: Chip[];
+  tiles: Chip[];
 };
 
-const HERO: Record<Exclude<SiteKey, "group">, Hero> = {
+const HERO: Record<Site, Hero> = {
   labs: {
+    name: "Labs",
     eyebrow: "Pinaka Labs",
-    icon: "cpu",
+    eyebrowIcon: "cpu",
     titleA: "Put AI to work.",
     titleB: "ERP, products and your AI team.",
     sub: "AI infrastructure, ERP and an AI team in India.",
-    pills: [
+    cta: "Talk to Labs",
+    chips: [
       { icon: "cpu", label: "AI agents" },
       { icon: "database", label: "ERP" },
       { icon: "globe", label: "GCC in India" },
     ],
-    cta: "Talk to Labs",
     tiles: [
       { icon: "cpu", label: "AI infrastructure" },
       { icon: "database", label: "ERP" },
@@ -45,36 +61,38 @@ const HERO: Record<Exclude<SiteKey, "group">, Hero> = {
     ],
   },
   shop: {
+    name: "Shop",
     eyebrow: "Pinaka Shop",
-    icon: "shopping-bag",
+    eyebrowIcon: "store",
     titleA: "Sell everywhere.",
     titleB: "One commerce platform.",
     sub: "Commerce for D2C, retail and F&B.",
-    pills: [
-      { icon: "shopping-bag", label: "D2C" },
-      { icon: "store", label: "Retail" },
+    cta: "Talk to Shop",
+    chips: [
+      { icon: "store", label: "D2C" },
+      { icon: "boxes", label: "Retail" },
       { icon: "utensils", label: "F&B" },
     ],
-    cta: "Talk to Shop",
     tiles: [
       { icon: "store", label: "Storefront" },
       { icon: "credit-card", label: "Payments" },
       { icon: "package", label: "Operations" },
-      { icon: "boxes", label: "Inventory" },
+      { icon: "shopping-bag", label: "Inventory" },
     ],
   },
   studio: {
+    name: "Studio",
     eyebrow: "Pinaka Studio",
-    icon: "sparkles",
+    eyebrowIcon: "sparkles",
     titleA: "Content that sells.",
     titleB: "Campaigns that scale.",
     sub: "AI content and performance marketing.",
-    pills: [
+    cta: "Talk to Studio",
+    chips: [
       { icon: "sparkles", label: "AI content" },
       { icon: "image", label: "Media" },
       { icon: "target", label: "Ads" },
     ],
-    cta: "Talk to Studio",
     tiles: [
       { icon: "sparkles", label: "AI content" },
       { icon: "image", label: "Media" },
@@ -83,17 +101,18 @@ const HERO: Record<Exclude<SiteKey, "group">, Hero> = {
     ],
   },
   books: {
+    name: "Books",
     eyebrow: "Pinaka Books",
-    icon: "book-open",
+    eyebrowIcon: "book-open",
     titleA: "Books you can trust.",
     titleB: "Numbers you can steer by.",
     sub: "Bookkeeping to virtual CFO.",
-    pills: [
+    cta: "Talk to Books",
+    chips: [
       { icon: "file", label: "Bookkeeping" },
       { icon: "file-bar-chart", label: "FP&A" },
       { icon: "piggy-bank", label: "Virtual CFO" },
     ],
-    cta: "Talk to Books",
     tiles: [
       { icon: "file", label: "Bookkeeping" },
       { icon: "scale", label: "Reconciliation" },
@@ -103,341 +122,361 @@ const HERO: Record<Exclude<SiteKey, "group">, Hero> = {
   },
 };
 
-/* ---------- shared bits ---------- */
+const FLOATERS: Record<Site, Chip[]> = {
+  labs: [
+    { icon: "check", label: "Invoice reconciled" },
+    { icon: "database", label: "ERP synced" },
+    { icon: "rocket", label: "AI pod live" },
+  ],
+  shop: [
+    { icon: "check", label: "Order paid · UPI" },
+    { icon: "trending-up", label: "Price updated" },
+    { icon: "truck", label: "Out for delivery" },
+  ],
+  studio: [
+    { icon: "image", label: "New creative ready" },
+    { icon: "search", label: "Ads learning phase" },
+    { icon: "calendar", label: "Reel scheduled" },
+  ],
+  books: [
+    { icon: "check", label: "Books closed" },
+    { icon: "file-bar-chart", label: "CFO review" },
+    { icon: "landmark", label: "Bank reconciled" },
+  ],
+};
 
-function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
+/* ---------- primitives ---------- */
+
+function GradTile({ icon, size = 36, radius = 12, main, light }: { icon: string; size?: number; radius?: number; main: string; light: string }) {
   return (
-    <div className={`rounded-2xl border border-line bg-white shadow-[0_18px_50px_-24px_rgba(3,56,85,0.35)] ${className}`}>
-      {children}
-    </div>
+    <span
+      className="inline-flex shrink-0 items-center justify-center text-white"
+      style={{ width: size, height: size, borderRadius: radius, background: `linear-gradient(135deg, ${main}, ${light})` }}
+    >
+      <Icon name={icon} className="size-1/2" />
+    </span>
   );
 }
 
-function FloatingChip({ chip, className }: { chip: Chip; className: string }) {
-  const tone =
-    chip.tone === "green"
-      ? "bg-up text-white"
-      : chip.tone === "dark"
-        ? "bg-night text-white"
-        : "bg-white text-night border border-line";
+function Floating({ chip, navy, className, main, light }: { chip: Chip; navy: boolean; className: string; main: string; light: string }) {
   return (
-    <div className={`absolute flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-[12.5px] font-semibold shadow-[0_10px_30px_-12px_rgba(3,56,85,0.45)] ${tone} ${className}`}>
-      <span className={`inline-flex size-6 items-center justify-center rounded-md ${chip.tone === "light" ? "bg-frame" : "bg-white/15"}`}>
-        <Icon name={chip.icon} className="size-3.5" />
-      </span>
+    <div
+      className={`absolute hidden min-[900px]:flex items-center gap-2 whitespace-nowrap rounded-[14px] px-2.5 py-2 text-[11.5px] font-bold shadow-[0_14px_34px_-14px_rgba(3,56,85,0.45)] ${className}`}
+      style={navy ? { background: NAVY, color: "#fff" } : { background: "#fff", color: NAVY, border: `1px solid ${LINE}` }}
+    >
+      <GradTile icon={chip.icon} size={22} radius={8} main={main} light={light} />
       {chip.label}
     </div>
   );
 }
 
-function WindowChrome({ title }: { title: string }) {
+function Skeleton({ w, navy = false }: { w: string; navy?: boolean }) {
+  return <span className="block h-2 rounded-full" style={{ width: w, background: navy ? "rgba(10,58,90,0.75)" : "#E2E8F0" }} />;
+}
+
+function Rail({ main, light, items }: { main: string; light: string; items: string[] }) {
   return (
-    <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-      <span className="flex gap-1.5">
-        <span className="size-2.5 rounded-full bg-line" />
-        <span className="size-2.5 rounded-full bg-line" />
-        <span className="size-2.5 rounded-full bg-line" />
-      </span>
-      <span className="ml-2 font-sans text-[12.5px] font-semibold text-slate">{title}</span>
+    <div className="hidden w-[58px] shrink-0 flex-col items-center gap-3 py-4 sm:flex" style={{ background: "#F6F9FC" }}>
+      {items.map((ic, i) => (
+        <span key={ic + i} className="flex size-8 items-center justify-center rounded-[10px]" style={i === 0 ? { background: `linear-gradient(135deg, ${main}, ${light})`, color: "#fff" } : { color: MUTED }}>
+          <Icon name={ic} className="size-[17px]" />
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Kpi({ icon, label, value, main, light }: { icon: string; label: string; value: string; main: string; light: string }) {
+  return (
+    <div className="rounded-xl p-3" style={{ border: "1px solid #EEF0F3" }}>
+      <GradTile icon={icon} size={28} radius={9} main={main} light={light} />
+      <p className="mt-2 text-[9.5px] font-bold uppercase tracking-[0.06em]" style={{ color: MUTED }}>{label}</p>
+      <p className="font-mono text-[15px] font-bold" style={{ color: NAVY }}>{value}</p>
+    </div>
+  );
+}
+
+/** White card on a gradient backplate with a navy circle peeking out. */
+function Mockup({ title, main, light, rail, children, className = "" }: { title: string; main: string; light: string; rail?: string[]; children: ReactNode; className?: string }) {
+  return (
+    <div className={`relative ${className}`}>
+      {/* backplate */}
+      <div className="absolute -top-5 bottom-6 -right-4 left-10 rounded-[32px]" style={{ background: `linear-gradient(135deg, ${main}, ${light})` }} aria-hidden="true" />
+      <div className="absolute -bottom-7 -right-5 size-[120px] rounded-full opacity-90" style={{ background: NAVY }} aria-hidden="true" />
+      {/* card */}
+      <div className="relative overflow-hidden rounded-[18px] bg-white shadow-[0_30px_70px_-30px_rgba(3,56,85,0.55)]" style={{ border: `1px solid ${LINE}` }}>
+        <div className="flex items-center gap-2 px-4 py-3" style={{ borderBottom: `1px solid ${LINE}` }}>
+          <span className="flex gap-1.5">
+            <span className="size-2 rounded-full" style={{ background: "#D8DEE6" }} />
+            <span className="size-2 rounded-full" style={{ background: "#D8DEE6" }} />
+            <span className="size-2 rounded-full" style={{ background: "#D8DEE6" }} />
+          </span>
+          <span className="ml-1 font-sans text-[12px] font-bold" style={{ color: BODY }}>{title}</span>
+          <span className="ml-2 rounded px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.08em]" style={{ background: "#F1F5F9", color: MUTED }}>Illustrative</span>
+        </div>
+        <div className="flex">
+          {rail ? <Rail main={main} light={light} items={rail} /> : null}
+          <div className="min-w-0 flex-1 p-4">{children}</div>
+        </div>
+      </div>
     </div>
   );
 }
 
 /* ---------- objects ---------- */
 
-function AgentConsole({ accent }: { accent: string }) {
-  const stats = [
-    { icon: "file", label: "INVOICES", value: "[n]" },
-    { icon: "search", label: "MATCHED", value: "[n]" },
-    { icon: "zap", label: "EXCEPTIONS", value: "[n]" },
+function LabsObject({ main, light }: { main: string; light: string }) {
+  return (
+    <Mockup title="Labs console" main={main} light={light} rail={["layout", "cpu", "database", "workflow", "sparkles"]}>
+      <div className="grid grid-cols-3 gap-2.5">
+        <Kpi icon="file" label="Invoices" value="[n]" main={main} light={light} />
+        <Kpi icon="search" label="Matched" value="[n]" main={main} light={light} />
+        <Kpi icon="zap" label="Exceptions" value="[n]" main={main} light={light} />
+      </div>
+      <ul className="mt-3 space-y-2">
+        {["Pulled invoices", "Matched orders", "Flagged exceptions"].map((t) => (
+          <li key={t} className="flex items-center gap-2 text-[12.5px]" style={{ color: BODY }}>
+            <span className="flex size-4 items-center justify-center rounded-full text-white" style={{ background: GREEN }}>
+              <Icon name="check" className="size-2.5" strokeWidth={3} />
+            </span>
+            {t}
+          </li>
+        ))}
+      </ul>
+      <div className="mt-3 flex items-center gap-2 rounded-lg px-3 py-2" style={{ border: `1px solid ${LINE}` }}>
+        <Skeleton w="60%" />
+        <span className="ml-auto flex size-6 items-center justify-center rounded-md text-white" style={{ background: NAVY }}>
+          <Icon name="arrow-right" className="size-3.5" />
+        </span>
+      </div>
+      <div className="mt-2.5 flex items-center gap-2 rounded-lg px-3 py-2" style={{ background: "#F6F9FC" }}>
+        {["code", "users", "globe"].map((i) => (
+          <span key={i} className="flex size-6 items-center justify-center rounded-md bg-white" style={{ color: NAVY, border: `1px solid ${LINE}` }}>
+            <Icon name={i} className="size-3.5" />
+          </span>
+        ))}
+        <span className="ml-1 text-[12px] font-bold" style={{ color: NAVY }}>AI pod</span>
+        <span className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#DCFCE7", color: GREEN }}>Live</span>
+      </div>
+    </Mockup>
+  );
+}
+
+function BooksObject({ main, light }: { main: string; light: string }) {
+  return (
+    <Mockup title="Books · month-end close" main={main} light={light} rail={["layout", "file", "calendar", "line-chart", "users"]}>
+      <div className="grid grid-cols-3 gap-2.5">
+        <Kpi icon="wallet" label="Cash" value="[Cash]" main={main} light={light} />
+        <Kpi icon="receipt" label="Receivables" value="[Amount]" main={main} light={light} />
+        <Kpi icon="clock" label="Runway" value="[n] mo" main={main} light={light} />
+      </div>
+      <div className="mt-3 rounded-xl p-3" style={{ border: "1px solid #EEF0F3" }}>
+        <div className="flex items-center justify-between text-[9.5px] font-bold uppercase tracking-[0.06em]" style={{ color: MUTED }}>
+          <span>Cash</span><span>Forecast</span>
+        </div>
+        <svg viewBox="0 0 300 56" className="mt-1 w-full" aria-hidden="true">
+          <defs>
+            <linearGradient id="cashfill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stopColor={main} stopOpacity="0.22" />
+              <stop offset="100%" stopColor={main} stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <path d="M0 46 L45 42 L90 44 L135 34 L180 30 L225 24 L225 56 L0 56 Z" fill="url(#cashfill)" />
+          <path d="M0 46 L45 42 L90 44 L135 34 L180 30 L225 24" fill="none" stroke={main} strokeWidth="2" />
+          <path d="M225 24 L300 12" fill="none" stroke={main} strokeWidth="2" strokeDasharray="4 3" />
+          <circle cx="225" cy="24" r="3.5" fill="#fff" stroke={main} strokeWidth="2" />
+        </svg>
+      </div>
+      <ul className="mt-3 space-y-2">
+        {["Bank reconciled", "Expenses sorted", "Report drafted"].map((t) => (
+          <li key={t} className="flex items-center gap-2 text-[12.5px]" style={{ color: BODY }}>
+            <span className="flex size-4 items-center justify-center rounded-full text-white" style={{ background: main }}>
+              <Icon name="check" className="size-2.5" strokeWidth={3} />
+            </span>
+            {t}
+          </li>
+        ))}
+      </ul>
+    </Mockup>
+  );
+}
+
+function StudioObject({ main, light }: { main: string; light: string }) {
+  const cards = [
+    { icon: "clapperboard", label: "Reel" },
+    { icon: "image", label: "Static" },
+    { icon: "file", label: "Copy" },
+    { icon: "image", label: "Video" },
   ];
   return (
-    <div className="relative">
-      <div className="rounded-[26px] p-2" style={{ background: accent }}>
-        <Card className="overflow-hidden">
-          <WindowChrome title="Labs console" />
-          <div className="grid grid-cols-3 gap-3 p-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-xl border border-line p-3">
-                <span className="inline-flex size-7 items-center justify-center rounded-lg bg-frame text-night">
-                  <Icon name={s.icon} className="size-3.5" />
-                </span>
-                <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-mute">{s.label}</p>
-                <p className="font-mono text-[18px] font-semibold text-night">{s.value}</p>
-              </div>
-            ))}
-          </div>
-          <div className="px-4 pb-4">
-            <ul className="space-y-2">
-              {["Pulled invoices", "Matched orders", "Flagged exceptions"].map((t) => (
-                <li key={t} className="flex items-center gap-2 text-[13px] text-slate">
-                  <span className="inline-flex size-4 items-center justify-center rounded-full bg-up text-white">
-                    <Icon name="check" className="size-2.5" strokeWidth={3} />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-3 flex items-center gap-2 rounded-lg border border-line px-3 py-2">
-              <span className="text-[12.5px] text-mute">Ask your ERP…</span>
-              <span className="ml-auto inline-flex size-6 items-center justify-center rounded-md text-white" style={{ background: accent }}>
-                <Icon name="arrow-right" className="size-3.5" />
-              </span>
-            </div>
-            <div className="mt-3 flex items-center gap-2 rounded-lg bg-frame px-3 py-2">
-              {["code", "users", "globe"].map((i) => (
-                <span key={i} className="inline-flex size-6 items-center justify-center rounded-md bg-white text-night">
-                  <Icon name={i} className="size-3.5" />
-                </span>
-              ))}
-              <span className="ml-1 text-[12.5px] font-semibold text-night">AI pod</span>
-            </div>
-          </div>
-        </Card>
+    <Mockup title="Studio · campaigns" main={main} light={light}>
+      <div className="flex gap-1.5">
+        {["Content", "Media", "Performance"].map((t, i) => (
+          <span key={t} className="rounded-md px-2.5 py-1 text-[11px] font-bold" style={i === 0 ? { background: `linear-gradient(135deg, ${main}, ${light})`, color: "#fff" } : { background: "#F1F5F9", color: MUTED }}>{t}</span>
+        ))}
       </div>
-    </div>
+      <div className="mt-3 grid grid-cols-3 gap-2.5">
+        <div className="col-span-2 grid grid-cols-2 gap-2">
+          {cards.map((c) => (
+            <div key={c.label} className="rounded-lg p-2 text-[10.5px] font-bold text-white" style={{ background: `linear-gradient(135deg, ${main}, ${light})`, opacity: 0.92 }}>
+              <span className="flex items-center gap-1"><Icon name={c.icon} className="size-3" />{c.label}</span>
+              <span className="mt-5 block opacity-70"><Skeleton w="70%" navy /></span>
+            </div>
+          ))}
+        </div>
+        <div className="rounded-lg p-2" style={{ border: "1px solid #EEF0F3" }}>
+          <p className="text-[9px] font-bold uppercase tracking-[0.06em]" style={{ color: MUTED }}>ROAS</p>
+          <p className="font-mono text-[15px] font-bold" style={{ color: NAVY }}>[ROAS]</p>
+          <svg viewBox="0 0 100 34" className="mt-1 w-full" aria-hidden="true">
+            <path d="M0 30 L20 26 L40 22 L60 16 L80 11 L100 6" fill="none" stroke={main} strokeWidth="2" />
+          </svg>
+        </div>
+      </div>
+      <div className="mt-3 rounded-xl p-3" style={{ border: `1px solid ${LINE}` }}>
+        <p className="text-[12px]" style={{ color: BODY }}>Shift budget to Campaign B.</p>
+        <div className="mt-2 flex gap-1.5">
+          <span className="rounded-md px-2.5 py-1 text-[11px] font-bold text-white" style={{ background: NAVY }}>Approve</span>
+          <span className="rounded-md px-2.5 py-1 text-[11px] font-bold" style={{ color: NAVY, border: `1px solid ${LINE}` }}>Reject</span>
+          <span className="rounded-md px-2.5 py-1 text-[11px] font-bold" style={{ color: NAVY, border: `1px solid ${LINE}` }}>Discuss</span>
+        </div>
+      </div>
+    </Mockup>
   );
 }
 
-function LedgerConsole({ accent }: { accent: string }) {
-  const stats = [
-    { icon: "wallet", label: "CASH", value: "[Cash]" },
-    { icon: "receipt", label: "RECEIVABLES", value: "[Amount]" },
-    { icon: "clock", label: "RUNWAY", value: "[n] mo" },
-  ];
+function ShopObject({ main, light }: { main: string; light: string }) {
   return (
-    <div className="relative">
-      <div className="rounded-[26px] p-2" style={{ background: accent }}>
-        <Card className="overflow-hidden">
-          <WindowChrome title="Books · month-end close" />
-          <div className="grid grid-cols-3 gap-3 p-4">
-            {stats.map((s) => (
-              <div key={s.label} className="rounded-xl border border-line p-3">
-                <span className="inline-flex size-7 items-center justify-center rounded-lg text-white" style={{ background: accent }}>
-                  <Icon name={s.icon} className="size-3.5" />
-                </span>
-                <p className="mt-2 text-[10.5px] font-semibold uppercase tracking-wide text-mute">{s.label}</p>
-                <p className="font-mono text-[15px] font-semibold text-night">{s.value}</p>
-              </div>
-            ))}
-          </div>
-          <div className="px-4">
-            <div className="rounded-xl border border-line p-3">
-              <div className="flex items-center justify-between text-[10.5px] uppercase tracking-wide text-mute">
-                <span>Cash</span><span>Forecast</span>
-              </div>
-              <svg viewBox="0 0 300 60" className="mt-1 w-full" aria-hidden="true">
-                <path d="M0 44 L40 40 L80 42 L120 34 L160 30 L200 26 L240 20 L300 12" fill="none" stroke={accent} strokeWidth="2" />
-                <path d="M240 20 L300 12" fill="none" stroke={accent} strokeWidth="2" strokeDasharray="4 3" />
-                <circle cx="240" cy="20" r="3" fill="#fff" stroke={accent} strokeWidth="2" />
-              </svg>
-            </div>
-          </div>
-          <div className="p-4 pt-3">
-            <ul className="space-y-2">
-              {["Bank reconciled", "Expenses sorted", "Report drafted"].map((t) => (
-                <li key={t} className="flex items-center gap-2 text-[13px] text-slate">
-                  <span className="inline-flex size-4 items-center justify-center rounded-full text-white" style={{ background: accent }}>
-                    <Icon name="check" className="size-2.5" strokeWidth={3} />
-                  </span>
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Card>
+    <Mockup title="yourbrand.in" main={main} light={light}>
+      <div className="flex items-center gap-2">
+        <span className="h-2 w-8 rounded-full" style={{ background: main }} />
+        <span className="h-6 flex-1 rounded-md" style={{ background: "#F1F5F9" }} />
+        <span className="flex size-6 items-center justify-center rounded-md" style={{ color: MUTED }}><Icon name="search" className="size-3.5" /></span>
+        <span className="flex size-6 items-center justify-center rounded-md" style={{ color: MUTED }}><Icon name="shopping-bag" className="size-3.5" /></span>
       </div>
-    </div>
-  );
-}
-
-function StudioConsole({ accent }: { accent: string }) {
-  return (
-    <div className="relative">
-      <div className="rounded-[26px] p-2" style={{ background: accent }}>
-        <Card className="overflow-hidden">
-          <WindowChrome title="Studio · campaigns" />
-          <div className="p-4">
-            <div className="flex gap-2">
-              {["Content", "Media", "Performance"].map((t, i) => (
-                <span key={t} className={`rounded-md px-2.5 py-1 text-[11.5px] font-semibold ${i === 0 ? "text-white" : "bg-frame text-slate"}`} style={i === 0 ? { background: accent } : undefined}>
-                  {t}
-                </span>
-              ))}
-            </div>
-            <div className="mt-3 grid grid-cols-3 gap-3">
-              <div className="col-span-2 grid grid-cols-2 gap-2">
-                {[
-                  { icon: "clapperboard", label: "Reel" },
-                  { icon: "image", label: "Static" },
-                  { icon: "file", label: "Copy" },
-                  { icon: "image", label: "Video" },
-                ].map((c) => (
-                  <div key={c.label} className="rounded-lg p-2 text-[11px] font-semibold text-white" style={{ background: `color-mix(in srgb, ${accent} 78%, #033855)` }}>
-                    <span className="mb-4 flex items-center gap-1"><Icon name={c.icon} className="size-3" />{c.label}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="rounded-lg border border-line p-2">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-mute">ROAS</p>
-                <p className="font-mono text-[16px] font-semibold text-night">[ROAS]</p>
-                <svg viewBox="0 0 100 40" className="mt-1 w-full" aria-hidden="true">
-                  <path d="M0 34 L20 30 L40 26 L60 20 L80 14 L100 8" fill="none" stroke={accent} strokeWidth="2" />
-                </svg>
-              </div>
-            </div>
-            <div className="mt-3 rounded-xl border border-line p-3">
-              <p className="text-[12.5px] text-slate">Shift budget to Campaign B.</p>
-              <div className="mt-2 flex gap-2">
-                <span className="rounded-md px-2.5 py-1 text-[11.5px] font-semibold text-white" style={{ background: accent }}>Approve</span>
-                <span className="rounded-md border border-line px-2.5 py-1 text-[11.5px] font-semibold text-night">Reject</span>
-                <span className="rounded-md border border-line px-2.5 py-1 text-[11.5px] font-semibold text-night">Discuss</span>
-              </div>
-            </div>
-          </div>
-        </Card>
+      <div className="mt-2.5 rounded-lg p-4 text-white" style={{ background: `linear-gradient(135deg, ${main}, ${light})` }}>
+        <p className="text-[14px] font-bold">New season</p>
+        <span className="mt-5 flex size-7 items-center justify-center rounded-md bg-white/20"><Icon name="shopping-bag" className="size-4" /></span>
       </div>
-    </div>
-  );
-}
-
-function StorefrontConsole({ accent }: { accent: string }) {
-  return (
-    <div className="relative">
-      <div className="rounded-[26px] p-2" style={{ background: accent }}>
-        <Card className="overflow-hidden">
-          <WindowChrome title="yourbrand.in" />
-          <div className="p-4">
-            <div className="flex items-center gap-2">
-              <span className="h-2 w-10 rounded-full" style={{ background: accent }} />
-              <span className="h-6 flex-1 rounded-md bg-frame" />
-            </div>
-            <div className="mt-3 rounded-lg p-4 text-white" style={{ background: accent }}>
-              <p className="text-[15px] font-semibold">New season</p>
-              <span className="mt-6 inline-flex size-8 items-center justify-center rounded-md bg-white/20">
-                <Icon name="shopping-bag" className="size-4" />
-              </span>
-            </div>
-            <div className="mt-3 grid grid-cols-3 gap-2">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="rounded-lg p-2" style={{ background: `color-mix(in srgb, ${accent} 16%, #ffffff)` }}>
-                  <span className="mb-6 flex items-center justify-center text-slate"><Icon name={["package", "boxes", "shopping-bag"][i]} className="size-4" /></span>
-                  <span className="block h-1.5 w-8 rounded-full" style={{ background: accent, opacity: 0.5 }} />
-                </div>
-              ))}
-            </div>
+      <div className="mt-2.5 grid grid-cols-3 gap-2">
+        {["package", "boxes", "shopping-bag"].map((ic) => (
+          <div key={ic} className="rounded-lg p-2" style={{ background: "#F6F9FC" }}>
+            <span className="flex items-center justify-center" style={{ color: MUTED }}><Icon name={ic} className="size-4" /></span>
+            <span className="mt-4 block"><Skeleton w="60%" /></span>
+            <span className="mt-1.5 block"><Skeleton w="40%" navy /></span>
           </div>
-        </Card>
+        ))}
+      </div>
+      <div className="mt-2.5 flex items-center gap-2 rounded-lg px-3 py-2" style={{ background: "#F6F9FC" }}>
+        <span className="flex size-6 items-center justify-center rounded-md text-white" style={{ background: NAVY }}><Icon name="qr-code" className="size-3.5" /></span>
+        <span className="text-[11.5px] font-bold" style={{ color: NAVY }}>Pay · UPI</span>
+        <span className="ml-auto rounded-full px-2 py-0.5 text-[10px] font-bold" style={{ background: "#DCFCE7", color: GREEN }}>Paid</span>
       </div>
       {/* phone */}
-      <div className="absolute -bottom-10 -right-4 hidden w-[94px] rounded-[18px] border border-line bg-white p-2 shadow-[0_18px_40px_-18px_rgba(3,56,85,0.5)] sm:block">
-        <div className="rounded-[12px] p-2" style={{ background: `color-mix(in srgb, ${accent} 18%, #ffffff)` }}>
-          <span className="flex h-10 items-center justify-center text-slate"><Icon name="shopping-bag" className="size-5" /></span>
+      <div className="absolute -bottom-8 right-3 hidden w-[120px] rounded-[20px] bg-white p-1.5 min-[900px]:block" style={{ border: `3px solid ${NAVY}` }}>
+        <span className="mx-auto mb-1 block h-1 w-8 rounded-full" style={{ background: "#D8DEE6" }} />
+        <div className="rounded-[13px] p-2" style={{ background: "#F6F9FC" }}>
+          <span className="flex h-9 items-center justify-center" style={{ color: MUTED }}><Icon name="shopping-bag" className="size-4" /></span>
+          <div className="mt-1.5 rounded-md py-1 text-center text-[9px] font-bold text-white" style={{ background: GREEN }}>Pay · UPI</div>
         </div>
-        <div className="mt-2 rounded-md bg-up py-1 text-center text-[9.5px] font-semibold text-white">Pay · UPI</div>
       </div>
-    </div>
+    </Mockup>
   );
 }
 
-const OBJECTS: Record<Exclude<SiteKey, "group">, (p: { accent: string }) => ReactNode> = {
-  labs: AgentConsole,
-  books: LedgerConsole,
-  studio: StudioConsole,
-  shop: StorefrontConsole,
+const OBJECTS: Record<Site, (p: { main: string; light: string }) => ReactNode> = {
+  labs: LabsObject,
+  books: BooksObject,
+  studio: StudioObject,
+  shop: ShopObject,
 };
 
-const CHIPS: Record<Exclude<SiteKey, "group">, Chip[]> = {
-  labs: [
-    { icon: "check", label: "Invoice reconciled", tone: "dark" },
-    { icon: "database", label: "ERP synced", tone: "dark" },
-    { icon: "rocket", label: "AI pod live", tone: "light" },
-  ],
-  books: [
-    { icon: "check", label: "Books closed", tone: "dark" },
-    { icon: "file-bar-chart", label: "CFO review", tone: "dark" },
-    { icon: "landmark", label: "Bank reconciled", tone: "light" },
-  ],
-  studio: [
-    { icon: "image", label: "New creative ready", tone: "dark" },
-    { icon: "search", label: "Ads learning phase", tone: "dark" },
-    { icon: "calendar", label: "Reel scheduled", tone: "light" },
-  ],
-  shop: [
-    { icon: "check", label: "Order paid · UPI", tone: "green" },
-    { icon: "trending-up", label: "Price updated", tone: "dark" },
-    { icon: "truck", label: "Out for delivery", tone: "light" },
-  ],
+const FLOAT_POS: Record<Site, [string, string, string]> = {
+  labs: ["-top-7 right-6", "-left-10 top-[42%]", "-bottom-7 right-12"],
+  shop: ["-top-7 right-6", "-left-10 top-[50%]", "-bottom-6 left-2"],
+  studio: ["-top-7 right-6", "-left-10 top-[40%]", "-bottom-7 right-12"],
+  books: ["-top-7 right-6", "-left-10 top-[48%]", "-bottom-7 right-10"],
 };
 
-const CHIP_POS: Record<Exclude<SiteKey, "group">, [string, string, string]> = {
-  labs: ["-top-4 -right-2", "right-full top-[44%] -mr-4", "-bottom-6 right-8"],
-  books: ["-top-4 -right-2", "right-full top-[50%] -mr-4", "-bottom-6 right-6"],
-  studio: ["-top-4 -right-2", "right-full top-[42%] -mr-4", "-bottom-6 right-8"],
-  shop: ["-top-4 -right-2", "right-full top-[52%] -mr-4", "-bottom-4 left-2"],
-};
-
-export function BusinessHero({ site }: { site: Exclude<SiteKey, "group"> }) {
+export function BusinessHero({ site }: { site: Site }) {
   const h = HERO[site];
-  const accent = SITES[site].accent;
-  const chips = CHIPS[site];
-  const pos = CHIP_POS[site];
+  const main = SITES[site].accent;
+  const light = SITES[site].accentLight;
+  const bg = HERO_BG[site];
   const Object = OBJECTS[site];
+  const floaters = FLOATERS[site];
+  const pos = FLOAT_POS[site];
 
   return (
-    <section className="relative overflow-hidden bg-[#f5f7fa]">
-      {/* dot grid + accent wash */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgba(3,56,85,0.10)_1px,transparent_1px)] [background-size:18px_18px] [mask-image:radial-gradient(120%_100%_at_70%_35%,#000_35%,transparent_85%)]" />
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 size-[620px] rounded-full opacity-[0.10] blur-3xl" style={{ background: accent }} />
+    <section
+      className="relative overflow-hidden"
+      style={{ background: `linear-gradient(180deg, ${bg} 0%, #ffffff 100%)` }}
+    >
+      {/* glow top right */}
+      <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 size-[560px] rounded-full opacity-[0.24] blur-[100px]" style={{ background: main }} />
+      {/* navy glow bottom left */}
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-24 size-[420px] rounded-full opacity-[0.10] blur-[100px]" style={{ background: NAVY }} />
+      {/* dot grid 26px */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(115%_95%_at_65%_30%,#000_30%,transparent_80%)]" style={{ color: `color-mix(in srgb, ${main} 22%, transparent)` }} />
 
-      <div className="container-x relative">
-        <div className="grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[0.95fr_1.05fr]">
+      <div className="relative mx-auto w-full max-w-[1200px] px-8">
+        <div className="grid items-center gap-16 py-14 md:py-20 lg:grid-cols-[minmax(400px,1fr)_minmax(520px,1.15fr)]">
+          {/* text */}
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-night">
-              <Icon name={h.icon} className="size-3.5" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.06em]" style={{ color: NAVY, boxShadow: "0 2px 10px -4px rgba(3,56,85,0.25)" }}>
+              <GradTile icon={h.eyebrowIcon} size={20} radius={7} main={main} light={light} />
               {h.eyebrow}
             </span>
 
-            <h1 className="h-display mt-6 text-night">
+            <h1 className="mt-6 text-[38px] font-extrabold leading-[1.05] tracking-[-0.03em] md:text-[46px] lg:text-[58px]" style={{ color: NAVY }}>
               {h.titleA}
               <br />
-              <span style={{ color: accent }}>{h.titleB}</span>
+              <span style={{ backgroundImage: `linear-gradient(135deg, ${main}, ${light})`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
+                {h.titleB}
+              </span>
             </h1>
 
-            <p className="mt-5 max-w-[440px] text-[17px] text-slate">{h.sub}</p>
+            <p className="mt-4 max-w-[500px] text-[18px] font-medium" style={{ color: BODY }}>{h.sub}</p>
 
-            <div className="mt-7 max-w-[440px]">
+            <div className="mt-7 max-w-[460px]">
               <LeadInline site={site} buttonLabel={h.cta} />
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2">
-              {h.pills.map((p) => (
-                <span key={p.label} className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-[12px] font-semibold text-night">
-                  <span style={{ color: accent }}><Icon name={p.icon} className="size-3.5" /></span>
-                  {p.label}
+              {h.chips.map((c) => (
+                <span key={c.label} className="inline-flex items-center gap-1.5 rounded-full bg-white py-1 pl-1 pr-3 text-[12px] font-bold" style={{ color: NAVY, boxShadow: "0 2px 10px -4px rgba(3,56,85,0.25)" }}>
+                  <GradTile icon={c.icon} size={24} radius={8} main={main} light={light} />
+                  {c.label}
                 </span>
               ))}
             </div>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[520px] lg:max-w-none">
-            <Object accent={accent} />
-            {chips.map((c, i) => (
-              <FloatingChip key={c.label} chip={c} className={`${pos[i]} ${i === 1 ? "hidden md:flex" : ""}`} />
+          {/* object */}
+          <div className="relative mx-auto w-full max-w-[560px] lg:mr-0">
+            <Object main={main} light={light} />
+            {floaters.map((f, i) => (
+              <Floating key={f.label} chip={f} navy={i === 1} className={pos[i]} main={main} light={light} />
             ))}
           </div>
         </div>
 
-        {/* supporting content: the four things this business does */}
-        <div className="grid gap-3 pb-14 sm:grid-cols-2 lg:grid-cols-4">
-          {h.tiles.map((t) => (
-            <div key={t.label} className="flex items-center gap-3 rounded-2xl border border-line bg-white p-4">
-              <span className="inline-flex size-10 items-center justify-center rounded-xl text-white" style={{ background: accent }}>
-                <Icon name={t.icon} className="size-5" />
-              </span>
-              <span className="font-sans text-[14.5px] font-semibold text-night">{t.label}</span>
-            </div>
-          ))}
+        {/* capability strip */}
+        <div className="grid grid-cols-1 gap-5 pb-14 sm:grid-cols-2 lg:grid-cols-4">
+          {h.tiles.map((t, i) => {
+            const last = i === h.tiles.length - 1;
+            return (
+              <div
+                key={t.label}
+                className="rounded-[20px] bg-white p-5"
+                style={last
+                  ? { border: "1px solid transparent", background: `linear-gradient(135deg, ${NAVY}, ${light})` }
+                  : { border: "1px solid #E7ECF2" }}
+              >
+                <GradTile icon={t.icon} size={48} radius={16} main={main} light={light} />
+                <p className="mt-4 text-[15px] font-bold" style={{ color: last ? "#fff" : NAVY }}>{t.label}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

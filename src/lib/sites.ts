@@ -54,6 +54,8 @@ export type SiteMeta = {
   name: string;
   short: string;
   accent: string;
+  /** Lighter pair of the accent, used for the 135° gradient. */
+  accentLight: string;
   accentTint: string;
   description: string;
   nav: { label: string; path: string }[];
@@ -68,6 +70,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     name: "Pinaka Play",
     short: "Play",
     accent: "#007ABD",
+    accentLight: "#3F8FD6",
     accentTint: "#E8FFFF",
     description: "Build. Sell. Grow. Run. One partner for your tech, commerce, marketing and finance.",
     nav: [
@@ -86,8 +89,9 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     key: "labs",
     name: "Pinaka Labs",
     short: "Labs",
-    accent: "#6C3BFF",
-    accentTint: "#EFE9FF",
+    accent: "#334155",
+    accentLight: "#64748B",
+    accentTint: "#E2E8F0",
     description: "AI infrastructure, ERP and product engineering — built to run. Plus Launchpad: your AI team and GCC in India.",
     nav: [
       { label: "AI Infrastructure", path: "labs:/ai-infrastructure" },
@@ -105,8 +109,9 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     key: "shop",
     name: "Pinaka Shop",
     short: "Shop",
-    accent: "#F2552C",
-    accentTint: "#FDEBE5",
+    accent: "#0369A1",
+    accentLight: "#3F8FD6",
+    accentTint: "#D3ECFF",
     description: "One platform to sell online, in-store and at the counter — for D2C, retail and F&B.",
     nav: [
       { label: "Features", path: "shop:/features" },
@@ -123,8 +128,9 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     key: "studio",
     name: "Pinaka Studio",
     short: "Studio",
-    accent: "#D61F86",
-    accentTint: "#FBE6F1",
+    accent: "#0E7490",
+    accentLight: "#22A7C5",
+    accentTint: "#CFF7FC",
     description: "AI-native content and performance marketing — more creatives, better ROAS.",
     nav: [
       { label: "AI Content", path: "studio:/ai-content" },
@@ -140,8 +146,9 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     key: "books",
     name: "Pinaka Books",
     short: "Books",
-    accent: "#0E8F63",
-    accentTint: "#E3F4EC",
+    accent: "#1D4ED8",
+    accentLight: "#5B7FE8",
+    accentTint: "#E6EBF5",
     description: "Clean books, clear numbers, CFO-level decisions — from bookkeeping to virtual CFO.",
     nav: [
       { label: "Bookkeeping", path: "books:/bookkeeping" },
