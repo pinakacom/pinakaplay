@@ -5,6 +5,7 @@ import { SiteShell } from "./layout/SiteShell";
 import { CtaBand, Diagram, Faq, Hero, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
 import { BusinessHero } from "./sections/business-hero";
 import { SectionNav } from "./sections/section-nav";
+import { CategoryBands } from "./sections/category-bands";
 import { SummaryTable } from "./sections/summary-table";
 import { Blocks, PageHero } from "./sections/blocks";
 import { AlsoFromPinaka, BusinessBento, FlowDiagram, IndustriesGrid, Spotlight } from "./sections/visuals";
@@ -54,7 +55,7 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
           <SectionNav site={site} />
           <Marquee data={data.marquee} />
           <div id="overview" className="scroll-mt-32"><Pillars data={data.pillars} site={site} /></div>
-          <div id="services" className="scroll-mt-32"><ProductTabs data={data.tabs} site={site} /></div>
+          <CategoryBands site={site} />
           <div id="process" className="scroll-mt-32">
             <FlowDiagram data={x.flow} site={site} />
             <Steps {...data.steps} />
