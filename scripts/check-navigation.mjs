@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const sections = {
-  labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work"],
+  labs: ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"],
   shop: ["features", "solutions", "pricing", "integrations", "early-access"],
   studio: ["ai-content", "performance", "samples", "pricing"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries"],
@@ -17,7 +17,8 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes(`href="#${id}"`), `${site}: missing #${id} navigation`);
     assert.ok(html.includes(`data-nav-section="${id}"`), `${site}: missing #${id} scroll marker`);
   }
-  for (const id of ["overview", "process", "proof", "trust", "questions"]) {
+  const unlisted = site === "labs" ? ["process", "trust", "questions"] : ["overview", "process", "proof", "trust", "questions"];
+  for (const id of unlisted) {
     assert.ok(html.includes(`id="${id}"`), `${site}: missing unlisted #${id} content`);
   }
   assert.ok(html.includes("data-nav-section=\"\""), `${site}: no unlisted scroll markers`);
@@ -26,6 +27,21 @@ for (const [site, menu] of Object.entries(sections)) {
   assert.ok(html.includes('aria-label="City and work photography"'), `${site}: missing two-photo interlude`);
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 1, `${site}: retired detail URLs in sitemap`);
 }
+
+const labsHtml = readFileSync("out/labs/index.html", "utf8");
+const labOrder = ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"].map((id) => labsHtml.indexOf(`id="${id}"`));
+assert.ok(labOrder.every((at, i) => at > -1 && (i === 0 || at > labOrder[i - 1])), "labs: services out of order");
+assert.ok(labsHtml.includes('href="#ai-infrastructure"') && labsHtml.includes('href="#erp"'), "labs: menu order missing services");
+assert.ok(labsHtml.indexOf('href="#erp"') > labsHtml.indexOf('href="#launchpad"'), "labs: ERP must be the last service in the menu");
+assert.ok(!labsHtml.includes('id="overview"') && !labsHtml.includes('id="proof"'), "labs: redundant overview or playbooks block still rendered");
+assert.ok(labsHtml.includes("AI-Native ERP Data Platform"), "labs: ERP platform label missing");
+assert.ok(labsHtml.includes("Open-source core") && labsHtml.includes("Scales with you"), "labs: ERP platform choices missing");
+assert.ok(labsHtml.includes("Industries we know"), "labs: ERP industry photos missing");
+assert.ok(labsHtml.includes("media/pexels/packing-") && labsHtml.includes("media/pexels/kitchen-"), "labs: ERP industry images missing");
+for (const vendor of ["Odoo", "NetSuite", "SAP Business One", "Zoho", "Dynamics"]) {
+  assert.ok(!labsHtml.includes(vendor), `labs: ERP vendor name still present: ${vendor}`);
+}
+assert.ok(!labsHtml.includes("Industries and what matters to them"), "labs: ERP industry table still present");
 
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");

@@ -13,15 +13,15 @@ const contactForm = (title: string, subject: string, submit: string) => ({
 
 export const labs: SiteContent = {
   home: {
-    meta: { title: "Pinaka Labs — AI infrastructure, ERP & product engineering", description: "Take AI from pilot to production, roll out an ERP your team uses, build products — and set up your AI team or GCC in India with Launchpad." },
+    meta: { title: "Pinaka Labs — AI infrastructure, products & AI-native ERP", description: "AI infrastructure, product engineering and Launchpad — plus an AI-native ERP data platform that is open-source and scalable." },
     hero: {
       eyebrow: "Pinaka Labs",
       titleA: "AI, ERP and products —",
       titleB: "built to run, not just to demo.",
-      intro: "We design, build and support the systems growing companies run on: AI infrastructure and agents, AI-native ERP and new products. And with Launchpad, we build your AI team or GCC in India.",
+      intro: "We design, build and support the systems growing companies run on: AI infrastructure and agents, new products, Launchpad — and an open-source, scalable ERP data platform with AI built in.",
       card: { kind: "chat", prompt: "Why is our AI pilot still not in production?", title: "Here's the shortest path to production.", items: ["Fix the data pipeline feeding the model", "Add evaluation and guardrails before launch", "Roll out to one team, then scale"] },
     },
-    marquee: { label: "Platforms our engineers work with", items: ["AWS", "Microsoft Azure", "Google Cloud", "Kubernetes", "PostgreSQL", "Odoo", "NetSuite", "SAP Business One", "Zoho", "Microsoft Dynamics", "Python", "TypeScript"] },
+    marquee: { label: "Platforms our engineers work with", items: ["AWS", "Microsoft Azure", "Google Cloud", "Kubernetes", "PostgreSQL", "Python", "TypeScript", "Open-source ERP", "Enterprise ERP", "Cloud ERP", "Data platforms"] },
     problem: {
       eyebrow: "For CTOs, founders and operations heads",
       title: "Stop running the business on workarounds.",
@@ -50,7 +50,7 @@ export const labs: SiteContent = {
       intro: "Start with one. They share the same team, standards and support.",
       items: [
         { label: "AI Infrastructure", icon: "cpu", title: "Take AI from pilot to production.", text: "LLM and GenAI deployment, data pipelines, MLOps, cloud and GPU setup, security and governance.", link: { label: "AI infrastructure", path: "/ai-infrastructure" }, rec: { title: "Add evaluation before launch", badge: "Recommended", current: { label: "Answer quality checked", value: "Manually" }, proposed: { label: "Proposed", value: "Automated evals" }, reason: "Automated tests on 200 real questions catch regressions before users do." } },
-        { label: "ERP", icon: "boxes", title: "An ERP your team actually uses.", text: "Selection, implementation, data migration, integrations and AI add-ons on Odoo, NetSuite, SAP Business One, Zoho and Dynamics.", link: { label: "ERP services", path: "/erp" }, rec: { title: "Automate purchase approvals", badge: "Quick win", current: { label: "Approval route", value: "WhatsApp" }, proposed: { label: "Proposed", value: "In-ERP workflow" }, reason: "Approvals in the ERP keep an audit trail and update stock commitments instantly." } },
+        { label: "ERP", icon: "boxes", title: "An ERP your team actually uses.", text: "Selection, implementation, data migration, integrations and AI add-ons on open-source or enterprise platforms.", link: { label: "ERP services", path: "/erp" }, rec: { title: "Automate purchase approvals", badge: "Quick win", current: { label: "Approval route", value: "WhatsApp" }, proposed: { label: "Proposed", value: "In-ERP workflow" }, reason: "Approvals in the ERP keep an audit trail and update stock commitments instantly." } },
         { label: "Product", icon: "layout", title: "From idea to shipped product.", text: "Product strategy, UX and UI, MVP builds, AI features and scale-up engineering.", link: { label: "Product services", path: "/product" }, rec: { title: "Cut MVP scope", badge: "Discovery output", current: { label: "Planned features", value: "24" }, proposed: { label: "Launch with", value: "7" }, reason: "Seven features cover the core job. Ship them, then let usage decide the rest." } },
         { label: "Launchpad", icon: "rocket", title: "AI pods, nano GCCs and GCCs in India.", text: "Start with AI pods, grow into a nano GCC, then into your own GCC. We build, run and transfer.", link: { label: "Explore Launchpad", path: "/launchpad" }, rec: { title: "Start with an AI pod", badge: "Recommended", current: { label: "Hiring alone", value: "6+ months" }, proposed: { label: "With Launchpad", value: "Pod in weeks" }, reason: "Prove two use cases with a pod, then scale into a team without re-hiring." } },
       ],
@@ -94,7 +94,7 @@ export const labs: SiteContent = {
     },
     faq: [
       { q: "Do you work with our existing team?", a: "Yes. Most projects are joint: we bring the specialists you don't have and leave your team stronger." },
-      { q: "Which ERP should we choose?", a: "It depends on your size, industry and budget. Our ERP fit check compares the options for your business before you commit." },
+      { q: "Which ERP should we choose?", a: "It depends on your size, industry and budget. Our ERP fit check compares open-source and enterprise options for your business before you commit." },
       { q: "Where does our data live?", a: "In your cloud account, under your control. We work with access you grant and can revoke." },
       { q: "How do you price?", a: "A fixed price for the first step, then sprint-based or retainer pricing. No open-ended time-and-materials surprises." },
     ],
@@ -134,16 +134,16 @@ export const labs: SiteContent = {
     },
     {
       slug: "erp",
-      meta: { title: "ERP — Pinaka Labs", description: "ERP selection, implementation, migration, integrations and AI add-ons on Odoo, NetSuite, SAP Business One, Zoho and Dynamics." },
-      hero: { eyebrow: "ERP", titleA: "An ERP your team", titleB: "actually uses.", intro: "We help you choose the right ERP, roll it out in phases and connect it to everything else — so the team stops exporting to Excel.", primary: { label: "Get an ERP fit check", path: "/contact" }, secondary: { label: "See the F&B rollout playbook", path: "/playbooks" } },
+      meta: { title: "AI-Native ERP Data Platform — Pinaka Labs", description: "ERP selection, implementation, data migration, integrations and AI add-ons on open-source or enterprise platforms — scalable to your processes and budget." },
+      hero: { eyebrow: "AI-Native ERP Data Platform", titleA: "AI-Native ERP Data Platform.", titleB: "Open-source. Scalable.", intro: "We select, implement and support an ERP data platform around your processes — with AI built in, not bolted on.", primary: { label: "Get an ERP fit check", path: "/contact" }, secondary: { label: "See the F&B rollout playbook", path: "/playbooks" } },
       blocks: [
-        { type: "features", title: "Platforms we implement", cols: 4, items: [
-          { icon: "boxes", title: "Odoo", text: "Flexible and affordable for growing businesses." },
-          { icon: "boxes", title: "NetSuite", text: "Cloud ERP for scaling, multi-entity companies." },
-          { icon: "boxes", title: "SAP Business One", text: "Structured ERP for manufacturing and distribution." },
-          { icon: "boxes", title: "Zoho & Dynamics BC", text: "Strong fits for SMBs already in those ecosystems." },
+        { type: "features", eyebrow: "Platform choices", title: "Open-source or enterprise.", intro: "We compare the realistic options for your processes, budget and growth — then implement the one that fits. No lock-in.", cols: 4, items: [
+          { icon: "boxes", title: "Open-source core", text: "Own the licence, data and code." },
+          { icon: "building", title: "Enterprise suite", text: "For complex, multi-entity operations." },
+          { icon: "cloud", title: "Cloud or on-premise", text: "Run where your security requires." },
+          { icon: "trending-up", title: "Scales with you", text: "From one company to a group." },
         ] },
-        { type: "features", title: "What we do", cols: 3, items: [
+        { type: "features", title: "What we do", intro: "Six workstreams, one accountable team. Each starts with a fixed scope.", cols: 3, items: [
           { icon: "compass", title: "Selection", text: "Compare options against your processes, budget and growth." },
           { icon: "rocket", title: "Implementation", text: "Phased rollout with training and adoption tracking." },
           { icon: "arrow-right-left", title: "Data migration", text: "Clean, reconcile and move masters and history." },
@@ -151,18 +151,13 @@ export const labs: SiteContent = {
           { icon: "sparkles", title: "AI add-ons", text: "Forecasting, document capture and assistants on your ERP data." },
           { icon: "wrench", title: "Support", text: "Fixes, changes and upgrades on a monthly retainer." },
         ] },
-        { type: "table", title: "Industries and what matters to them", columns: ["Industry", "Key ERP needs"], rows: [
-          ["D2C", "Marketplace orders, returns, multi-warehouse stock"],
-          ["Retail", "Store-wise stock, transfers, POS and GST billing"],
-          ["F&B", "Central kitchen, recipe costing, outlet-wise P&L"],
-          ["Manufacturing", "Bills of materials, production planning, quality"],
-          ["Distribution", "Purchase, pricing tiers, credit control, routes"],
-        ] },
-        { type: "chevrons", title: "A phased rollout", intro: "Typical phases. Your fit check sets the real timeline.", items: [
-          { title: "Fit check", text: "Processes, gaps and the right platform." },
-          { title: "Core setup", text: "Finance, purchase, sales and stock." },
-          { title: "Integrations", text: "Store, POS, payments and reports." },
-          { title: "Adoption", text: "Training, cut-over and support." },
+        { type: "industries", title: "Industries we know", intro: "The same ERP patterns, applied to how your business actually runs.", items: [
+          { img: "packing", title: "D2C & e-commerce", text: "Marketplace orders, returns and multi-warehouse stock." },
+          { img: "grocery", title: "Retail & FMCG", text: "Store-wise stock, transfers, POS and GST billing." },
+          { img: "kitchen", title: "Food & beverage", text: "Central kitchen, recipe costing and outlet-wise P&L." },
+          { img: "factoryFloor", title: "Manufacturing", text: "BOMs, production planning and quality." },
+          { img: "warehouseBoxes", title: "Distribution", text: "Purchase, pricing tiers, credit control and routes." },
+          { img: "laptopWork", title: "Professional services", text: "Project costing, timesheets and billing." },
         ] },
         { type: "faq", items: [
           { q: "We already have an ERP. Can you fix it?", a: "Yes. Many projects are rescues: we audit what's there, fix the biggest gaps and get the team using it." },
@@ -176,7 +171,7 @@ export const labs: SiteContent = {
       meta: { title: "Product — Pinaka Labs", description: "Product strategy, UX/UI, MVP builds, AI features and scale-up engineering." },
       hero: { eyebrow: "Product", titleA: "From idea", titleB: "to shipped product.", intro: "Strategy, design and engineering in one team — so the product you launch is the product your users need.", primary: { label: "Book a discovery sprint", path: "/contact" } },
       blocks: [
-        { type: "features", title: "What we do", cols: 3, items: [
+        { type: "features", title: "Product services", cols: 3, items: [
           { icon: "compass", title: "Product strategy", text: "Who it's for, what job it does and what to build first." },
           { icon: "layout", title: "UX and UI", text: "Flows, prototypes and a design system your team can extend." },
           { icon: "rocket", title: "MVP build", text: "Web and mobile apps, shipped in two-week sprints." },

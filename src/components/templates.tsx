@@ -45,17 +45,21 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
           {/* Each business page contains its complete detail content on one continuous scroll. */}
           <SectionNav site={site} />
           <Marquee data={data.marquee} />
-          <div id="overview" data-nav-section="" className="scroll-mt-32">
-            <Pillars data={data.pillars} site={site} />
-            <ProductTabs data={data.tabs} site={site} />
-          </div>
+          {site !== "labs" && (
+            <div id="overview" data-nav-section="" className="scroll-mt-32">
+              <Pillars data={data.pillars} site={site} />
+              <ProductTabs data={data.tabs} site={site} />
+            </div>
+          )}
           <div data-nav-section=""><BusinessScenes site={site as BusinessSite} /></div>
           <div id="services" className="scroll-mt-32"><CategoryBands site={site as BusinessSite} /></div>
           <div id="process" data-nav-section="" className="scroll-mt-32">
             <FlowDiagram data={x.flow} site={site} />
             <Steps {...data.steps} />
           </div>
-          <div id="proof" data-nav-section="" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
+          {site !== "labs" && (
+            <div id="proof" data-nav-section="" className="scroll-mt-32"><Proof data={data.proof} site={site} /></div>
+          )}
         </>
       )}
       <div id="trust" data-nav-section={site === "group" ? "trust" : ""} className="scroll-mt-32"><Trust items={data.trust} /></div>

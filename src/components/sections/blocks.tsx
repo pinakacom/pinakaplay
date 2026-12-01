@@ -96,6 +96,28 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
         </section>
       );
     }
+    case "industries": {
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <Head title={b.title} intro={b.intro} />
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {b.items.map((it, i) => (
+                <article key={it.title} className="reveal group overflow-hidden rounded-2xl border border-line bg-white" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
+                  <div className="aspect-[16/10] overflow-hidden">
+                    <Photo k={it.img} className="transition-transform duration-700 group-hover:scale-105" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-[18px] leading-6 text-night">{it.title}</h3>
+                    <p className="mt-1.5 text-[14px] text-slate">{it.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+    }
     case "pillars":
       return (
         <section className="section bg-night">
