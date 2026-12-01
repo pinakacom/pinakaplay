@@ -55,7 +55,7 @@ To change words, edit `src/content/<site>.ts`. To add an inner page, add an entr
 
 Production is GitHub Pages. `.github/workflows/pages.yml` builds the static export and publishes it on every push to `main`.
 
-**One-time setup**
+**One-time setup** — do steps 1–2 *before* the first deploy, so the build runs with an empty base path:
 
 1. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 2. **Settings → Pages → Custom domain: `pinakaplay.cloud`**, then tick *Enforce HTTPS*. GitHub provisions the certificate; it can take a few minutes to an hour.
