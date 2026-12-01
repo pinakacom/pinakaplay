@@ -167,7 +167,7 @@ export const books: SiteContent = {
       meta: { title: "Pricing — Pinaka Books", description: "Bookkeeping from ₹7,999/month, compliance from ₹14,999/month, and FP&A plus CFO advisory from ₹39,999/month. Start with a free consultation." },
       hero: { eyebrow: "Pricing", titleA: "Simple monthly plans.", titleB: "Start with a free call.", intro: "Bookkeeping, compliance, FP&A and CFO advisory — priced monthly. India in INR excluding 18% GST; international in USD.", primary: { label: "Book a free call", path: "/health-check" } },
       blocks: [
-        { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then choose the level of support you need.", note: "India pricing is in INR and excludes 18% GST. International pricing is in USD.", custom: { title: "Custom pack", text: "Need a different scope? We can quote a custom pack by the number of hours after the free consultation.", cta: { label: "Book a free call", path: "/health-check" } }, plans: [
+        { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then choose the level of support you need.", note: "India pricing is in INR and excludes 18% GST. International pricing is in USD.", custom: { title: "Custom pack", text: "Need a different scope? Choose a shared finance pod or a dedicated team, priced by the number of hours after the free consultation.", cta: { label: "Book a free call", path: "/health-check" } }, plans: [
           { name: "Free consultation", price: "₹0", priceUsd: "$0", note: "No commitment", features: ["30-minute call with a finance expert", "Review of your current books and processes", "Recommendation on the right plan"], cta: { label: "Book a free call", path: "/health-check" } },
           { name: "Bookkeeping", price: "₹7,999", priceUsd: "$249", period: "/month", note: "For clean, current books", features: ["Monthly bookkeeping", "Bank reconciliation", "Monthly P&L and Balance Sheet"], cta: { label: "Book a free call", path: "/health-check" } },
           { name: "Bookkeeping + Compliance", price: "₹14,999", priceUsd: "$499", period: "/month", note: "For businesses that need to file", features: ["Everything in Bookkeeping", "GST and TDS filings (India) or sales tax filings (International)", "Compliance calendar and reminders"], cta: { label: "Book a free call", path: "/health-check" }, featured: true, badge: "Most Popular" },
@@ -176,7 +176,7 @@ export const books: SiteContent = {
         { type: "faq", items: [
           { q: "What is included in the free consultation?", a: "A 30-minute call with a finance expert, a review of your current books and processes, and a recommendation for the right plan. No obligation." },
           { q: "How does billing work?", a: "Plans are billed monthly. India pricing excludes 18% GST; international pricing is charged in USD. Your first month is a paid pilot." },
-          { q: "Can we start with a smaller scope?", a: "Yes. If the standard plans do not fit, we can scope a custom pack by the number of hours after the free consultation." },
+          { q: "Can we start with a smaller scope?", a: "Yes. We can scope a custom pack with a shared finance pod or a dedicated team, priced by the number of hours after the free consultation." },
         ] },
       ],
     },
