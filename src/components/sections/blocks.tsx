@@ -412,7 +412,7 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
       const tick = (w: number) => `${(w / span) * 100}%`;
       const toneCls = { ice: "bg-[#E8FFFF] text-night", mint: "bg-[#A8E6CF] text-night", night: "bg-night text-white" } as const;
       return (
-        <section className={`${bg} pb-24`}>
+        <section className="pb-24">
           <div className="container-x">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               {b.title ? <Head title={b.title} intro={b.intro} /> : <span className="hidden md:block" />}

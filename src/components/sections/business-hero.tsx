@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SITES, type SiteKey } from "@/lib/sites";
 import { detailAccent } from "@/lib/detail-accents";
 import { Icon } from "../Icon";
+import { LabsHeroStack } from "../labs/LabsHeroStack";
 import { LeadInline } from "../forms/LeadInline";
 
 /**
@@ -51,16 +52,11 @@ const HERO: Record<Site, Hero> = {
     sub: "AI infrastructure, product consulting and open-source ERP — one team, fixed-price first step.",
     cta: "Talk to an engineer",
     chips: [
-      { icon: "bot", label: "AI agents" },
-      { icon: "globe", label: "Global delivery" },
-      { icon: "database-zap", label: "ERP" },
+      { icon: "shield", label: "NDA by default" },
+      { icon: "lock", label: "No lock-in" },
+      { icon: "target", label: "Fixed-price first step" },
     ],
-    tiles: [
-      { icon: "server-cog", label: "AI infrastructure" },
-      { icon: "code", label: "Product consulting" },
-      { icon: "rocket", label: "Launchpad" },
-      { icon: "database-zap", label: "AI-native ERP" },
-    ],
+    tiles: [],
   },
   shop: {
     name: "Shop",
@@ -236,102 +232,6 @@ function Mockup({ title, main, light, rail, children, className = "" }: { title:
 
 /* ---------- objects ---------- */
 
-function PatchChevron({ className = "" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 90 56" className={className} fill="none" aria-hidden="true">
-      <path d="M8 6 L36 28 L8 50" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M46 6 L74 28 L46 50" stroke="currentColor" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" opacity="0.55" />
-    </svg>
-  );
-}
-
-function PatchSocket({ icon, label, tone, className = "" }: { icon: string; label: string; tone: string; className?: string }) {
-  return (
-    <div className={`absolute flex w-[104px] flex-col items-center gap-2 text-center ${className}`}>
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl" style={{ background: "#0A4E73", color: tone, boxShadow: "inset 0 0 0 1px rgba(199,255,255,0.18)" }}>
-        <Icon name={icon} className="size-8" strokeWidth={1.8} />
-      </span>
-      <span className="text-[12px] font-semibold leading-[15px] text-white">{label}</span>
-    </div>
-  );
-}
-
-function LabsPatchbay({ main }: { main: string; light: string }) {
-  const clip = "polygon(0 0, calc(100% - 42px) 0, 100% 42px, 100% 100%, 0 100%)";
-  return (
-    <div role="img" aria-label="Pinaka Patchbay: AI infrastructure and open-source ERP plug into a product, operated by Launchpad.">
-      {/* Desktop patchbay */}
-      <div className="relative hidden aspect-[3/2] w-full overflow-hidden rounded-[28px] md:block" style={{ background: main, clipPath: clip }}>
-        <div aria-hidden="true" className="absolute inset-0 opacity-[0.10] [background-image:radial-gradient(#C7FFFF_1px,transparent_1px)] [background-size:22px_22px]" />
-        <div aria-hidden="true" className="absolute -right-20 -top-24 size-[320px] rounded-full bg-[#0A6EB4] opacity-30 blur-[80px]" />
-
-        <svg viewBox="0 0 600 400" className="absolute inset-0 size-full" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="patch-ice" x1="0" x2="1">
-              <stop stopColor="#C7FFFF" /><stop offset="1" stopColor="#7EE7FF" />
-            </linearGradient>
-            <linearGradient id="patch-mint" x1="0" x2="1">
-              <stop stopColor="#A8E6CF" /><stop offset="1" stopColor="#5ED3B2" />
-            </linearGradient>
-          </defs>
-          <path d="M96 73 C 200 73, 245 135, 372 158" fill="none" stroke="url(#patch-ice)" strokeWidth="16" strokeLinecap="round" />
-          <path d="M96 214 C 200 214, 245 205, 372 200" fill="none" stroke="url(#patch-mint)" strokeWidth="16" strokeLinecap="round" />
-          <path className="cable-flow" pathLength={100} d="M96 73 C 200 73, 245 135, 372 158" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
-          <path className="cable-flow cable-flow-late" pathLength={100} d="M96 214 C 200 214, 245 205, 372 200" fill="none" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
-        </svg>
-
-        <PatchSocket icon="server-cog" label="AI infrastructure" tone="#C7FFFF" className="left-[6%] top-[12%]" />
-        <PatchSocket icon="database-zap" label="Open-source ERP" tone="#A8E6CF" className="left-[6%] top-[50%]" />
-
-        <div className="absolute right-[7%] top-[24%] flex h-[42%] w-[38%] flex-col items-center justify-center rounded-[22px] bg-ice text-night shadow-[0_24px_48px_-24px_rgba(0,0,0,0.55)]">
-          <PatchChevron className="h-12 w-[76px]" />
-          <span className="mt-3 text-[12px] font-bold uppercase tracking-[0.08em]">Product Consulting</span>
-          <span className="mt-1 text-[10px] font-medium text-night/60">Built by your pod</span>
-        </div>
-
-        <div className="absolute inset-x-0 bottom-0 flex h-[17%] items-center gap-3 bg-[#FFD9CC] px-7 text-night">
-          <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-night text-ice"><Icon name="wrench" className="size-4" /></span>
-          <span className="text-[12.5px] font-semibold">Launchpad · AI pod</span>
-          <span className="ml-auto text-[9px] font-bold uppercase tracking-[0.08em] text-night/55">Build · operate · transfer</span>
-        </div>
-      </div>
-
-      {/* Mobile patchbay: re-flowed, not scaled */}
-      <div className="relative overflow-hidden rounded-[26px] p-5 md:hidden" style={{ background: main, clipPath: "polygon(0 0, calc(100% - 30px) 0, 100% 30px, 100% 100%, 0 100%)" }}>
-        <div aria-hidden="true" className="absolute inset-0 opacity-[0.10] [background-image:radial-gradient(#C7FFFF_1px,transparent_1px)] [background-size:20px_20px]" />
-        <div className="relative grid grid-cols-2 gap-2.5">
-          {[
-            { icon: "server-cog", label: "AI infrastructure", tone: "#C7FFFF" },
-            { icon: "database-zap", label: "Open-source ERP", tone: "#A8E6CF" },
-          ].map((s) => (
-            <div key={s.label} className="flex flex-col items-center gap-2 rounded-2xl bg-white/[0.06] px-2 py-3 text-center">
-              <span className="flex size-11 items-center justify-center rounded-xl bg-[#0A4E73]" style={{ color: s.tone, boxShadow: "inset 0 0 0 1px rgba(199,255,255,0.18)" }}>
-                <Icon name={s.icon} className="size-6" strokeWidth={1.8} />
-              </span>
-              <span className="text-[10.5px] font-semibold leading-[14px] text-white">{s.label}</span>
-            </div>
-          ))}
-        </div>
-
-        <svg viewBox="0 0 300 42" className="relative my-1 h-9 w-full" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M75 2 C75 24, 150 16, 150 40" fill="none" stroke="#C7FFFF" strokeWidth="9" strokeLinecap="round" />
-          <path d="M225 2 C225 24, 150 16, 150 40" fill="none" stroke="#A8E6CF" strokeWidth="9" strokeLinecap="round" />
-        </svg>
-
-        <div className="relative rounded-2xl bg-ice px-4 py-4 text-center text-night">
-          <PatchChevron className="mx-auto h-9 w-14" />
-          <p className="mt-2 text-[10.5px] font-bold uppercase tracking-[0.08em]">Product Consulting</p>
-        </div>
-
-        <div className="relative mt-3 flex items-center gap-2 rounded-xl bg-[#FFD9CC] px-3 py-2.5 text-night">
-          <Icon name="wrench" className="size-4 shrink-0" />
-          <span className="text-[11px] font-semibold">Launchpad · AI pod</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function BooksObject({ main, light }: { main: string; light: string }) {
   return (
     <div role="img" aria-label="Illustration: a month-end close console showing cash, receivables, runway and reconciled books">
@@ -475,7 +375,7 @@ function ShopObject({ main, light }: { main: string; light: string }) {
 }
 
 const OBJECTS: Record<Site, (p: { main: string; light: string }) => ReactNode> = {
-  labs: LabsPatchbay,
+  labs: LabsHeroStack,
   books: BooksObject,
   studio: StudioObject,
   shop: ShopObject,
@@ -550,6 +450,7 @@ export function BusinessHero({ site }: { site: Site }) {
         </div>
 
         {/* capability strip */}
+        {h.tiles.length > 0 && (
         <div className="grid grid-cols-1 gap-5 pb-14 sm:grid-cols-2 lg:grid-cols-4">
           {h.tiles.map((t, i) => {
             const last = i === h.tiles.length - 1;
@@ -567,6 +468,7 @@ export function BusinessHero({ site }: { site: Site }) {
             );
           })}
         </div>
+        )}
       </div>
     </section>
   );
