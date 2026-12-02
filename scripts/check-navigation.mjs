@@ -87,9 +87,10 @@ assert.ok(studioNavOrder.every((at, i) => at > -1 && (i === 0 || at > studioNavO
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");
 assert.ok(!booksHtml.includes("Finance operations, handled."), "books: removed F&A offering copy still present");
-for (const text of ["Free consultation", "₹7,999", "$249", "₹14,999", "$499", "₹39,999", "$1,299", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team"]) {
+for (const text of ["Free consultation", "₹7,999", "$249", "₹14,999", "$499", "Scale", "Priced to your scope", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team"]) {
   assert.ok(booksHtml.includes(text), `books: missing pricing content: ${text}`);
 }
+assert.ok(!booksHtml.includes("39,999") && !booksHtml.includes("1,299"), "books: old Scale price still present");
 assert.ok(booksHtml.includes("18% GST"), "books: GST note missing");
 assert.ok(booksHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "books: Calendly CTA missing");
 assert.ok(!booksHtml.includes("Custom quote"), "books: old custom-quote pricing still present");

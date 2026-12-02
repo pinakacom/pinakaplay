@@ -4,7 +4,7 @@ import { CALENDLY_URL } from "@/lib/sites";
 
 export const books: SiteContent = {
   home: {
-    meta: { title: "Pinaka Books: Bookkeeping, FP&A & Virtual CFO", description: "Monthly bookkeeping from ₹7,999, compliance from ₹14,999, and FP&A plus CFO advisory from ₹39,999. Start with a free consultation." },
+    meta: { title: "Pinaka Books: Bookkeeping, FP&A & Virtual CFO", description: "Monthly bookkeeping from ₹7,999, compliance from ₹14,999, and a custom Scale plan for FP&A and CFO advisory. Start with a free consultation." },
     hero: {
       eyebrow: "Pinaka Books",
       titleA: "Clean books, clear numbers,",
@@ -87,7 +87,7 @@ export const books: SiteContent = {
       { q: "Which accounting software do you use?", a: "Yours. We work in Tally, Zoho Books, QuickBooks and Xero, and can help you move if needed." },
       { q: "Do you file GST and TDS returns?", a: "We prepare and check everything for filing. Where a qualified professional must sign or file, we coordinate with your CA or ours." },
       { q: "How do you keep our data confidential?", a: "NDA by default, named access only, and your data deleted when we part ways." },
-      { q: "How is pricing set?", a: "Fixed monthly plans: bookkeeping from ₹7,999, bookkeeping with compliance from ₹14,999, and bookkeeping with FP&A and CFO advisory from ₹39,999. INR prices exclude 18% GST; USD prices exclude applicable taxes." },
+      { q: "How is pricing set?", a: "Bookkeeping and compliance are fixed monthly plans, from ₹7,999 and ₹14,999. The Scale plan — FP&A and CFO advisory — is priced to your scope after the free consultation. INR prices exclude 18% GST; USD prices exclude applicable taxes." },
     ],
     trust: TRUST,
     cta: { title: "Close your books on time, every month.", sub: "Start with a free consultation. Strictly confidential." },
@@ -151,14 +151,14 @@ export const books: SiteContent = {
     },
     {
       slug: "pricing",
-      meta: { title: "Pricing — Pinaka Books", description: "Bookkeeping from ₹7,999/month, compliance from ₹14,999/month, and FP&A plus CFO advisory from ₹39,999/month. Start with a free consultation." },
-      hero: { eyebrow: "Pricing", titleA: "Simple monthly plans.", titleB: "Start with a free call.", intro: "Bookkeeping to CFO advisory, priced monthly. INR + GST; USD for international clients.", primary: { label: "Book a free call", path: CALENDLY_URL } },
+      meta: { title: "Pricing — Pinaka Books", description: "Bookkeeping from ₹7,999/month, compliance from ₹14,999/month, and a custom Scale plan for FP&A and CFO advisory. Start with a free consultation." },
+      hero: { eyebrow: "Pricing", titleA: "Simple monthly plans.", titleB: "Start with a free call.", intro: "Clear monthly plans for bookkeeping and compliance, plus a custom Scale plan for FP&A and CFO advisory. INR + GST; USD for international clients.", primary: { label: "Book a free call", path: CALENDLY_URL } },
       blocks: [
         { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then pick your level of support.", note: "INR prices exclude 18% GST; USD prices exclude applicable taxes.", custom: { title: "Custom pack", text: "Need a different scope? Choose a shared finance pod or a dedicated team, priced by the number of hours after the free consultation.", cta: { label: "Book a free call", path: CALENDLY_URL } }, plans: [
           { name: "Free consultation", price: "₹0", priceUsd: "$0", note: "No commitment", features: ["30-minute call with a finance expert", "Review of your current books and processes", "Recommendation on the right plan"], cta: { label: "Book a free call", path: CALENDLY_URL } },
           { name: "Bookkeeping", price: "₹7,999", priceUsd: "$249", period: "/month", note: "For clean, current books", features: ["Monthly bookkeeping", "Bank reconciliation", "Monthly P&L and Balance Sheet"], cta: { label: "Book a free call", path: CALENDLY_URL } },
           { name: "Bookkeeping + Compliance", price: "₹14,999", priceUsd: "$499", period: "/month", note: "For businesses that need to file", features: ["Everything in Bookkeeping", "GST and TDS filings, or sales tax filings internationally", "Compliance calendar and reminders"], cta: { label: "Book a free call", path: CALENDLY_URL }, featured: true, badge: "Most Popular" },
-          { name: "Bookkeeping + Compliance + FP&A + CFO Advisory", price: "₹39,999", priceUsd: "$1,299", period: "/month", note: "For a full finance function", features: ["Everything in Bookkeeping and Compliance", "Budgeting and forecasting", "Monthly MIS and KPI dashboard", "Monthly CFO advisory call"], cta: { label: "Book a free call", path: CALENDLY_URL } },
+          { name: "Scale", price: "Custom", note: "For a full finance function. Priced to your scope after the free call.", features: ["Everything in Bookkeeping and Compliance", "Budgeting and forecasting", "Monthly MIS and KPI dashboard", "Monthly CFO advisory call"], cta: { label: "Book a free call", path: CALENDLY_URL } },
         ] },
         { type: "faq", items: [
           { q: "What is included in the free consultation?", a: "A 30-minute call with a finance expert, a review of your current books and processes, and a recommendation for the right plan. No obligation." },
