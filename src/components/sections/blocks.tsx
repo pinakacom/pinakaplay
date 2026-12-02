@@ -9,6 +9,7 @@ import { SiteLink } from "../SiteLink";
 import { resolve, href, SITES, type SiteKey } from "@/lib/sites";
 import { detailAccent } from "@/lib/detail-accents";
 import { BooksExperts } from "../books/BooksExperts";
+import { PricingPlans } from "./pricing-plans";
 
 export function PageHero({ data, site, chips }: { data: PageContent["hero"]; site: SiteKey; chips: Chip[] }) {
   const meta = SITES[site];
@@ -266,42 +267,11 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
         </section>
       );
     case "pricing": {
-      const hasBadges = b.plans.some((p) => p.badge);
       return (
         <section className={`section ${bg}`}>
           <div className="container-x">
             <Head title={b.title} intro={b.intro} center />
-            <div className={`mt-10 grid gap-4 ${b.cols === 2 ? "md:grid-cols-2" : b.plans.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3"}`}>
-              {b.plans.map((p, i) => (
-                <div key={p.name} className={`reveal flex flex-col rounded-2xl p-7 ${p.featured ? "bg-night text-white" : "border border-line bg-white"}`} style={{ transitionDelay: `${i * 80}ms` }}>
-                  {hasBadges && (
-                    <div className="mb-3 flex h-6 items-center">
-                      {p.badge && <span className="pill bg-ice text-night">{p.badge}</span>}
-                    </div>
-                  )}
-                  <h3 className={`text-[18px] leading-6 ${p.featured ? "text-white" : "text-night"}`}>{p.name}</h3>
-                  <p className={`mt-4 font-sans text-[28px] font-semibold tracking-[-0.02em] ${p.featured ? "text-white" : "text-night"}`}>
-                    {p.price}
-                    {p.period && <span className={`ml-1 text-[14px] font-medium ${p.featured ? "text-haze" : "text-mute"}`}>{p.period}</span>}
-                  </p>
-                  {p.priceUsd && (
-                    <p className={`mt-1 text-[14px] font-semibold ${p.featured ? "text-ice" : "text-slate"}`}>
-                      {p.priceUsd}
-                      {p.period && <span className={`ml-1 text-[12px] font-medium ${p.featured ? "text-haze" : "text-mute"}`}>{p.period}</span>}
-                    </p>
-                  )}
-                  <p className={`mt-2 text-[13px] ${p.featured ? "text-haze" : "text-slate"}`}>{p.note}</p>
-                  <ul className="mt-6 flex flex-1 flex-col gap-2.5">
-                    {p.features.map((f) => (
-                      <li key={f} className={`flex items-start gap-2.5 text-[14px] ${p.featured ? "text-white" : "text-night"}`}>
-                        <Check className={`mt-0.5 size-4 shrink-0 ${p.featured ? "text-ice" : "text-up"}`} /> {f}
-                      </li>
-                    ))}
-                  </ul>
-                  <SiteLink href={resolve(p.cta.path, site)} className={`${p.featured ? "btn-ice" : "btn-dark"} mt-7 h-11`}>{p.cta.label}</SiteLink>
-                </div>
-              ))}
-            </div>
+            <PricingPlans plans={b.plans} site={site} cols={b.cols} />
             {b.custom && (
               <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-line bg-white p-6 md:flex-row md:items-center">
                 <div className="max-w-[620px]">

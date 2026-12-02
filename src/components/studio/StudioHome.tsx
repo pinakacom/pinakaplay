@@ -7,6 +7,7 @@ import { Faq } from "../sections/home";
 import { StudioHeroDashboard } from "./StudioHeroDashboard";
 import { StudioWorkGrid } from "./StudioWorkGrid";
 import { CampaignStudio } from "./CampaignStudio";
+import { StudioPricing } from "./StudioPricing";
 import { PartnerProgram, type PartnerProgramData } from "../sections/partner-program";
 import { CALENDLY_URL, CONTACT_EMAIL, PARENT, asset, resolve } from "@/lib/sites";
 
@@ -221,33 +222,7 @@ function StudioHomeContent() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" data-nav-section="pricing" className="section scroll-mt-20 bg-paper">
-        <span id="packs" className="block scroll-mt-20" aria-hidden="true" />
-        <div className="container-x">
-          <Head eyebrow="Pricing" title="Packs with no expiry." center />
-          <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {S.pricing.map((p) => (
-              <article key={p.name} className={`flex flex-col rounded-2xl p-6 ${p.featured ? "bg-night text-white" : "border border-line bg-white"}`}>
-                <div className="flex min-h-6 items-center justify-between gap-2">
-                  <h3 className={`text-[22px] ${p.featured ? "text-white" : "text-night"}`}>{p.name}</h3>
-                  {p.badge && <span className="pill bg-ice text-night">{p.badge}</span>}
-                </div>
-                <p className={`mt-4 font-sans text-[30px] font-semibold tracking-[-0.02em] ${p.featured ? "text-white" : "text-night"}`}>{p.price}</p>
-                {p.priceUsd ? (
-                  <p className={`mt-1 text-[14px] font-semibold ${p.featured ? "text-ice" : "text-slate"}`}>{p.priceUsd}</p>
-                ) : null}
-                <p className={`mt-1 text-[13px] ${p.featured ? "text-haze" : "text-slate"}`}>{p.note}</p>
-                <ul className="mt-5 flex flex-1 flex-col gap-2.5">
-                  {p.features.map((f) => <li key={f} className={`flex items-start gap-2.5 text-[13px] ${p.featured ? "text-white" : "text-night"}`}><Check className={`mt-0.5 size-3.5 shrink-0 ${p.featured ? "text-ice" : "text-up"}`} strokeWidth={2.5} /> {f}</li>)}
-                </ul>
-                <SiteLink href={p.cta.path} className={`${p.featured ? "btn-ice" : "btn-dark"} mt-7 h-11`}>{p.cta.label}</SiteLink>
-              </article>
-            ))}
-          </div>
-          <p className="mt-6 text-center text-[13px] text-mute">Not sure? <SiteLink href={CALENDLY_URL} className="font-semibold text-night underline underline-offset-2">Start with a free growth audit →</SiteLink></p>
-          <p className="mt-2 text-center text-[11.5px] text-mute">Prices in INR or USD, excluding applicable taxes. Ad spend is paid directly to the platforms.</p>
-        </div>
-      </section>
+      <StudioPricing />
 
       <PartnerProgram data={PARTNERS} />
 
