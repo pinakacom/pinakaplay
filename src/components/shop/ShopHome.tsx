@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Minus, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Minus } from "lucide-react";
 import { SHOP_PAGE as S } from "@/content/shop-page";
 import { SiteShell } from "../layout/SiteShell";
 import { SiteLink } from "../SiteLink";
@@ -6,6 +6,7 @@ import { Icon } from "../Icon";
 import { Faq, Trust } from "../sections/home";
 import { LeadForm } from "../forms/LeadForm";
 import { ShopHeroDevices } from "./ShopHeroDevices";
+import { ShopPlatform } from "./ShopPlatform";
 import { ShopPricing } from "./ShopPricing";
 import { resolve, CALENDLY_URL } from "@/lib/sites";
 
@@ -38,51 +39,6 @@ function BarCard({ title, rows, featured = false }: { title: string; rows: reado
         {featured ? "One monthly bill ✓" : "Bill keeps growing ↑"}
       </p>
     </div>
-  );
-}
-
-function PlatformStack() {
-  return (
-    <div className="rounded-3xl border border-line bg-white p-5 shadow-[0_20px_50px_-35px_rgba(3,56,85,0.35)] md:p-7">
-      <p className="eyebrow text-mute">What your customers see</p>
-      <div className="mt-3 grid gap-2 sm:grid-cols-3">
-        {S.platform.customers.map((c) => <span key={c} className="rounded-xl bg-frame px-3 py-3 text-center text-[13px] font-semibold text-night">{c}</span>)}
-      </div>
-      <div className="my-3 flex justify-center text-mute"><ArrowRight className="size-4 rotate-90" /></div>
-      <p className="eyebrow text-mute">What your team runs</p>
-      <div className="mt-3 rounded-2xl bg-night p-4 text-white md:p-5">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-[15px] font-semibold">Ops Console · AI-native</p>
-          <Sparkles className="size-4 text-ice" />
-        </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {S.platform.console.map((c) => <span key={c} className="rounded-md bg-white/10 px-2 py-1 text-[11px] font-medium text-white/90">{c}</span>)}
-        </div>
-      </div>
-      <div className="my-3 flex justify-center text-mute"><ArrowRight className="size-4 rotate-90" /></div>
-      <p className="eyebrow text-mute">What it connects to</p>
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {S.platform.integrations.map((c) => <span key={c} className="rounded-md bg-ice px-2.5 py-1 text-[11px] font-semibold text-night">{c}</span>)}
-      </div>
-      <p className="mt-5 border-t border-line pt-4 text-[12px] font-semibold text-slate">One platform · One bill · One team</p>
-    </div>
-  );
-}
-
-function FeatureCard({ icon, title, text, points, dark = false }: { icon: string; title: string; text: string; points: readonly string[]; dark?: boolean }) {
-  return (
-    <article className={`rounded-2xl p-5 ${dark ? "bg-night text-white" : "border border-line bg-white"}`}>
-      <span className={`inline-flex size-12 items-center justify-center rounded-xl ${dark ? "bg-white/10 text-ice" : "bg-ice text-night"}`}><Icon name={icon} className="size-6" /></span>
-      <h3 className={`mt-4 text-[18px] ${dark ? "text-white" : "text-night"}`}>{title}</h3>
-      <p className={`mt-1.5 text-[13.5px] ${dark ? "text-haze" : "text-slate"}`}>{text}</p>
-      <ul className="mt-4 flex flex-col gap-2">
-        {points.map((p) => (
-          <li key={p} className={`flex items-start gap-2 text-[13px] ${dark ? "text-white/85" : "text-night"}`}>
-            <Check className={`mt-0.5 size-3.5 shrink-0 ${dark ? "text-ice" : "text-up"}`} strokeWidth={2.5} /> {p}
-          </li>
-        ))}
-      </ul>
-    </article>
   );
 }
 
@@ -189,37 +145,8 @@ function ShopHomeContent() {
         </div>
       </section>
 
-      <section id="platform" data-nav-section="platform" className="section scroll-mt-20 bg-sand">
-        <span id="features" className="block scroll-mt-20" aria-hidden="true" />
-        <div className="container-x">
-          <Head eyebrow={S.platform.eyebrow} title={S.platform.title} intro={S.platform.intro} />
-          <div className="mt-10"><PlatformStack /></div>
-          <div className="mt-4 grid gap-4 md:grid-cols-3">
-            {S.platform.features.slice(0, 3).map((f) => <FeatureCard key={f.title} {...f} />)}
-          </div>
-          <div className="mt-4 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-            <FeatureCard {...S.platform.features[3]} dark />
-            <div id="integrations" className="rounded-2xl border border-line bg-white p-5">
-              <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name="plug" className="size-6" /></span>
-              <h3 className="mt-4 text-[18px] text-night">{S.platform.features[4].title}</h3>
-              <p className="mt-1.5 text-[13.5px] text-slate">{S.platform.features[4].text}</p>
-              <ul className="mt-4 flex flex-col gap-2">
-                {S.platform.features[4].points.map((p) => <li key={p} className="text-[12.5px] leading-snug text-night">{p}</li>)}
-              </ul>
-            </div>
-          </div>
-          <div className="mt-8 grid gap-2 md:grid-cols-4">
-            {S.platform.flow.map((step, i) => (
-              <div key={step} className="relative rounded-xl border border-line bg-white px-4 py-3">
-                <p className="text-[13px] font-semibold text-night">{step}</p>
-                <p className="mt-0.5 text-[11.5px] text-mute">{S.platform.flowSub[i]}</p>
-                {i < S.platform.flow.length - 1 && <ArrowRight className="absolute -right-3 top-1/2 hidden size-4 -translate-y-1/2 text-mute md:block" />}
-              </div>
-            ))}
-          </div>
-          <div className="mt-6"><SiteLink href="#integrations" className="link-arrow text-night">{S.platform.cta.label} <ArrowRight className="size-4" /></SiteLink></div>
-        </div>
-      </section>
+      <span id="features" className="block scroll-mt-20" aria-hidden="true" />
+      <ShopPlatform />
 
       <section id="who-its-for" data-nav-section="who-its-for" className="section scroll-mt-20 bg-paper">
         <span id="solutions" className="block scroll-mt-20" aria-hidden="true" />
