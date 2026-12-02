@@ -5,7 +5,6 @@ import { SiteShell } from "./layout/SiteShell";
 import { CtaBand, Faq, Marquee, Pillars, Proof, Steps, Trust } from "./sections/home";
 import { BusinessHero } from "./sections/business-hero";
 import { GroupHero } from "./sections/group-hero";
-import { SectionNav } from "./sections/section-nav";
 import { CategoryBands } from "./sections/category-bands";
 import { BusinessScenes } from "./sections/business-scenes";
 import { SummaryTable } from "./sections/summary-table";
@@ -34,7 +33,6 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
       {site === "group" ? (
         <>
           <GroupHero data={data.hero} />
-          <SectionNav site={site} />
           <div id="overview" data-nav-section="overview" className={anchor}><SummaryTable /></div>
         </>
       ) : (
