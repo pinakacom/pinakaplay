@@ -197,7 +197,7 @@ function ShopHomeContent() {
       <section id="who-its-for" data-nav-section="who-its-for" className="section scroll-mt-20 bg-paper">
         <span id="solutions" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container-x">
-          <Head eyebrow="Who it's for" title="Built for how Indian businesses actually sell." />
+          <Head eyebrow="Who it's for" title="Built for how your business actually sells." />
           <div className="mt-10 grid gap-4 lg:grid-cols-3">
             {S.audiences.map((a) => <AudienceCard key={a.id} audience={a} />)}
           </div>
