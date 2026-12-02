@@ -14,7 +14,7 @@ import { AlsoFromPinaka, FlowDiagram, IndustriesGrid, Spotlight } from "./sectio
 import { ProblemStory } from "./motion/ProblemStory";
 import { ShopHome } from "./shop/ShopHome";
 import { StudioHome } from "./studio/StudioHome";
-import { LabsPricing } from "./labs/LabsPricing";
+import { LabsHome } from "./labs/LabsHome";
 
 /**
  * Home pages share a shell; the group page is deliberately shorter than the four detailed business pages.
@@ -22,6 +22,7 @@ import { LabsPricing } from "./labs/LabsPricing";
 export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent }) {
   if (site === "shop") return <ShopHome />;
   if (site === "studio") return <StudioHome />;
+  if (site === "labs") return <LabsHome />;
   const x = EXTRAS[site];
   // Business pages carry their sections in the header; the group page still has the
   // in-page switcher, so its anchors need the extra sticky offset.
@@ -53,24 +54,17 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
           <Marquee data={data.marquee} />
           {/* A quiet photo band closes the hero before the page starts making its case. */}
           <div data-nav-section=""><BusinessScenes site={site as BusinessSite} /></div>
-          {site === "labs" ? (
-            <div data-nav-section="" className={anchor}>
-              <Pillars data={data.pillars} site={site} eyebrow="How we deliver" cta={{ label: "Book a free call", path: "/contact" }} />
-            </div>
-          ) : (
-            <div id="overview" data-nav-section="" className={anchor}>
-              <Pillars data={data.pillars} site={site} />
-            </div>
-          )}
+          <div id="overview" data-nav-section="" className={anchor}>
+            <Pillars data={data.pillars} site={site} />
+          </div>
           <div id="services" className={anchor}><CategoryBands site={site as BusinessSite} /></div>
-          {site === "labs" && <LabsPricing />}
           {site !== "books" && (
             <div id="process" data-nav-section="" className={anchor}>
               <FlowDiagram data={x.flow} site={site} />
-              {site !== "labs" && <Steps {...data.steps} />}
+              <Steps {...data.steps} />
             </div>
           )}
-          {site !== "labs" && site !== "books" && (
+          {site !== "books" && (
             <div id="proof" data-nav-section="" className={anchor}><Proof data={data.proof} site={site} /></div>
           )}
         </>

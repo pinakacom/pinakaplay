@@ -17,7 +17,7 @@ const ICON: Record<string, string> = {
 const LABS_ORDER = ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"];
 
 /** The original detailed page content lives here now, not behind a second navigation level. */
-export function CategoryBands({ site }: { site: BusinessSite }) {
+export function CategoryBands({ site, slugs }: { site: BusinessSite; slugs?: string[] }) {
   const pages = site === "labs"
     ? [...CONTENT[site].pages].sort((a, b) => {
         const ai = LABS_ORDER.indexOf(a.slug);
@@ -25,11 +25,15 @@ export function CategoryBands({ site }: { site: BusinessSite }) {
         return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
       })
     : CONTENT[site].pages;
+  // Keep each page's original position number when only some bands are rendered.
+  const entries = pages
+    .map((page, index) => ({ page, index }))
+    .filter(({ page }) => !slugs || slugs.includes(page.slug));
   const navLabels = new Map(SITES[site].nav.map((n) => [n.path.split(":/")[1], n.label]));
 
   return (
     <div>
-      {pages.map((page, i) => {
+      {entries.map(({ page, index: i }) => {
         const id = sectionId(page.slug);
         const accent = detailAccent(i);
         const label = navLabels.get(page.slug) ?? page.hero.eyebrow;

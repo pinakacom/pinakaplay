@@ -17,7 +17,7 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes(`href="#${id}"`), `${site}: missing #${id} navigation`);
     assert.ok(html.includes(`data-nav-section="${id}"`), `${site}: missing #${id} scroll marker`);
   }
-  const unlisted = site === "labs" ? ["process", "pricing", "trust", "questions"] : site === "shop" ? ["who-its-for", "switching", "trust", "faq", "demo"] : site === "studio" ? ["growth-audit", "creative-audit", "trust"] : site === "books" ? ["overview", "trust", "questions"] : ["overview", "process", "proof", "trust", "questions"];
+  const unlisted = site === "labs" ? ["pricing", "trust", "questions", "contact"] : site === "shop" ? ["who-its-for", "switching", "trust", "faq", "demo"] : site === "studio" ? ["growth-audit", "creative-audit", "trust"] : site === "books" ? ["overview", "trust", "questions"] : ["overview", "process", "proof", "trust", "questions"];
   for (const id of unlisted) {
     assert.ok(html.includes(`id="${id}"`), `${site}: missing unlisted #${id} content`);
   }
@@ -25,26 +25,26 @@ for (const [site, menu] of Object.entries(sections)) {
   if (site !== "studio") assert.ok(html.includes("<form"), `${site}: missing lead form`);
   assert.ok(html.includes('aria-label="Main"'), `${site}: missing header section menu`);
   assert.ok(!html.includes('aria-label="On this page"'), `${site}: floating section menu still present`);
-  if (site !== "shop" && site !== "studio") {
+  if (site === "books") {
     assert.ok(html.includes("data-scene-band"), `${site}: missing subtle image band`);
-    assert.ok(!html.includes("City and work photography"), `${site}: captioned photo gallery still present`);
   }
+  assert.ok(!html.includes("City and work photography"), `${site}: captioned photo gallery still present`);
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, 1, `${site}: retired detail URLs in sitemap`);
 }
 
 const labsHtml = readFileSync("out/labs/index.html", "utf8");
-const labOrder = ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"].map((id) => labsHtml.indexOf(`id="${id}"`));
+const labOrder = ["ai-infrastructure", "product", "erp", "launchpad", "playbooks", "how-we-work"].map((id) => labsHtml.indexOf(`id="${id}"`));
 assert.ok(labOrder.every((at, i) => at > -1 && (i === 0 || at > labOrder[i - 1])), "labs: services out of order");
 assert.ok(labsHtml.includes('href="#ai-infrastructure"') && labsHtml.includes('href="#erp"'), "labs: menu order missing services");
 assert.ok(labsHtml.indexOf('href="#erp"') > labsHtml.indexOf('href="#launchpad"'), "labs: ERP must be the last service in the menu");
+assert.ok(labsHtml.includes('href="#contact"') && labsHtml.includes('id="contact"'), "labs: contact CTA has no target");
 assert.ok(!labsHtml.includes('id="overview"') && !labsHtml.includes('id="proof"'), "labs: redundant overview or playbooks block still rendered");
-assert.ok(labsHtml.includes("AI-Native ERP Data Platform"), "labs: ERP platform label missing");
+for (const text of ["Four ways in. Start with one.", "Agents, RAG and LLMs running in production.", "From strategy and UX to MVP and scale-up.", "Open-source ERP for six industries.", "Pod → Nano GCC → GCC", "8 services", "6 workstreams"]) {
+  assert.ok(labsHtml.includes(text), `labs: missing overview content: ${text}`);
+}
 assert.ok(labsHtml.includes("Product Consulting"), "labs: Product Consulting label missing");
 assert.ok(labsHtml.includes("Start small. Scale when it works."), "labs: pricing heading missing");
 assert.ok(labsHtml.includes("Build-Operate-Transfer"), "labs: Build-Operate-Transfer plan missing");
-assert.ok(labsHtml.includes("Open-source core") && labsHtml.includes("Scales with you"), "labs: ERP platform choices missing");
-assert.ok(labsHtml.includes("Industries we know"), "labs: ERP industry section missing");
-assert.ok(labsHtml.includes("One ERP, shaped to how your business runs."), "labs: ERP industry intro missing");
 for (const image of ["packing-", "grocery-", "kitchen-", "factory-floor-", "laptop-work-"]) {
   assert.ok(!labsHtml.includes(`media/pexels/${image}`), `labs: human industry photo still present: ${image}`);
 }
