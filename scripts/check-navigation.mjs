@@ -52,7 +52,7 @@ for (const vendor of ["Odoo", "NetSuite", "SAP Business One", "Zoho", "Dynamics"
 assert.ok(!labsHtml.includes("Industries and what matters to them"), "labs: ERP industry table still present");
 
 const shopHtml = readFileSync("out/shop/index.html", "utf8");
-for (const text of ["Your store, apps, landing pages and operations.", "On global platforms, every prepaid order costs you twice.", "₹1,799", "₹4,999", "₹14,999", "Book a free 30-min demo", "Questions merchants ask us", "Book my demo", "0% platform fee", "Custom plan"]) {
+for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS and operations, all connected.", "Stop paying extra to sell.", "₹1,799", "₹4,999", "₹14,999", "Book a free demo", "Questions merchants ask us", "Book my demo", "0% platform fee", "Custom plan", "AI: restock 24 units", "Order paid"]) {
   assert.ok(shopHtml.includes(text), `shop: missing page content: ${text}`);
 }
 assert.ok(shopHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "shop: Calendly CTA missing");
