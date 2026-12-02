@@ -5,7 +5,7 @@ import { Icon } from "../Icon";
 import { Blocks } from "./blocks";
 
 const ICON: Record<string, string> = {
-  "ai-infrastructure": "cpu", erp: "database", product: "code", launchpad: "rocket",
+  "ai-infrastructure": "server-cog", erp: "database-zap", product: "code", launchpad: "rocket",
   playbooks: "book-open", "how-we-work": "workflow", features: "layout",
   solutions: "layers", pricing: "receipt", integrations: "plug", "early-access": "zap",
   "ai-content": "sparkles", performance: "trending-up", samples: "image",
