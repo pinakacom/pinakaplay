@@ -4,7 +4,7 @@ import { SiteShell } from "../layout/SiteShell";
 import { SiteLink } from "../SiteLink";
 import { Icon } from "../Icon";
 import { Faq, Trust } from "../sections/home";
-import { LeadForm } from "../forms/LeadForm";
+import { ContactOptions } from "../sections/contact-cta";
 import { ShopHeroDevices } from "./ShopHeroDevices";
 import { ShopPlatform } from "./ShopPlatform";
 import { ShopInsights } from "./ShopInsights";
@@ -253,9 +253,9 @@ function ShopHomeContent() {
             <SiteLink href={CALENDLY_URL} className="btn-dark mt-5 h-11">
               Book a 30-minute demo <ArrowRight className="size-4" />
             </SiteLink>
-            <p className="mt-2 text-[11.5px] text-mute">Or send your details with the form.</p>
+            <p className="mt-2 text-[11.5px] text-mute">Or use WhatsApp or email below.</p>
           </div>
-          <LeadForm fields={S.demo.fields} submit="Send request" subject="Pinaka Shop demo request" site="shop" />
+          <ContactOptions subject="Pinaka Shop demo" />
         </div>
       </section>
     </>

@@ -22,7 +22,6 @@ export function Footer() {
             <Logo site="group" invert />
             <p className="max-w-[260px] text-sm text-haze">Build. Sell. Grow. Run. One partner for your tech, commerce, marketing and finance.</p>
             <p className="text-xs text-haze/80">Built for teams in India, the US and the Middle East.</p>
-            <a href={PARENT.phoneHref} className="text-sm text-ice hover:text-white">{PARENT.phone}</a>
             <a href={PARENT.whatsapp} className="text-sm text-ice hover:text-white">Chat on WhatsApp</a>
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-haze hover:text-white">{CONTACT_EMAIL}</a>
           </div>
@@ -74,7 +73,7 @@ export function Footer() {
           )}
           <div>
             <p className="eyebrow text-ice">Contact</p>
-            <p className="mt-2 text-haze"><a href={PARENT.phoneHref} className="hover:text-white">{PARENT.phone}</a> · <a href={PARENT.whatsapp} className="hover:text-white">WhatsApp</a></p>
+            <p className="mt-2 text-haze"><a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-white">{CONTACT_EMAIL}</a> · <a href={PARENT.whatsapp} className="hover:text-white">WhatsApp</a></p>
             <p className="text-haze"><a href={PARENT.site} className="hover:text-white">pinakaintelligence.com</a></p>
           </div>
         </div>

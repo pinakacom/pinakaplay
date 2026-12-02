@@ -130,7 +130,7 @@ export const group: SiteContent = {
         { type: "features", eyebrow: "Leadership", title: "The people behind Pinaka Play", intro: "More leadership profiles will be added as the team grows.", cols: 3, items: [
           { icon: "users", title: "Rahul Soni — Founder", text: "Founder of Pinaka Intelligence, the parent company of Pinaka Play.", path: "https://www.linkedin.com/in/rsoni001" },
           { icon: "building", title: "Pinaka Intelligence", text: "AI-native decision intelligence and automation. Intelligence that moves business forward.", path: "https://pinakaintelligence.com" },
-          { icon: "message", title: "Talk to us", text: "Call or WhatsApp +91 96643 69464.", path: "https://wa.me/919664369464" },
+          { icon: "message", title: "Talk to us", text: "Message us on WhatsApp.", path: "https://wa.me/919664369464" },
         ] },
       ],
     },
@@ -145,7 +145,7 @@ export const group: SiteContent = {
           { icon: "sparkles", title: "Studio", text: "Creative strategists, AI content producers, media buyers." },
           { icon: "calculator", title: "Books", text: "Accountants, FP&A analysts and finance leads." },
         ] },
-        { type: "form", title: "No open roles listed yet", intro: "We're building our founding teams. Tell us about yourself and the team you'd like to join.", subject: "Careers enquiry", submit: "Send application", aside: ["We read every application", "A reply within two weeks", "Remote-friendly, India-based"], fields: [F.name, F.email, { name: "team", label: "Team", type: "select", options: ["Labs", "Shop", "Studio", "Books", "Operations"], required: true }, { name: "linkedin", label: "LinkedIn or portfolio", type: "url" }, { name: "message", label: "Why Pinaka?", type: "textarea" }] },
+        { type: "contact", title: "Careers at Pinaka", intro: "Tell us what you do and the team you'd like to join.", subject: "Careers enquiry" },
       ],
     },
     {
@@ -160,7 +160,7 @@ export const group: SiteContent = {
           { icon: "zap", title: "Priority support", text: "Faster responses and first say on new features." },
         ] },
         { type: "checklist", title: "What we ask in return", items: ["Honest feedback every month", "A short call at the end of the pilot", "Permission to write a case study — only if you're happy with the results", "A reference call for a future client, if you're willing"], aside: { title: "Limited slots", text: "We keep the programme small so every founding client gets real attention. Slots are released per business." } },
-        { type: "form", title: "Apply to be a founding client", intro: "Tell us about your business and which part you'd like help with first.", subject: "Founding client application", submit: "Apply", aside: ["Reply within one working day", "No commitment to apply", "NDA available before any detail is shared"], fields: [F.name, F.email, F.company, F.phone, { name: "business", label: "Where do you want to start?", type: "select", options: BUSINESS_OPTIONS, required: true }, F.message] },
+        { type: "contact", title: "Apply as a founding client", intro: "Tell us about your business and where you'd like to start.", subject: "Founding client application" },
       ],
     },
     {
@@ -174,7 +174,7 @@ export const group: SiteContent = {
           { icon: "sparkles", title: "Studio", text: "How many creatives you actually need each month.", path: "studio:/ai-content" },
           { icon: "calculator", title: "Books", text: "What a good monthly MIS pack looks like.", path: "books:/sample-reports" },
         ] },
-        { type: "form", title: "Get new posts by email", intro: "One email when something new is published. No spam.", subject: "Newsletter signup", submit: "Subscribe", aside: ["Roughly twice a month", "Unsubscribe any time"], fields: [F.email, { name: "interest", label: "Most interested in", type: "select", options: ["AI and tech", "Commerce", "Marketing", "Finance", "All of it"] }] },
+        { type: "contact", title: "Subscribe or say hello", intro: "Get new posts by email, or talk to us about your business.", subject: "Newsletter signup" },
       ],
     },
     {
@@ -182,10 +182,9 @@ export const group: SiteContent = {
       meta: { title: "Contact — Pinaka Play", description: "Talk to Pinaka Play about tech, commerce, marketing or finance." },
       hero: { eyebrow: "Contact", titleA: "Tell us what you need.", titleB: "We'll point you to the right team.", intro: "A founder reads every message and replies within one working day." },
       blocks: [
-        { type: "form", title: "Send us a message", intro: "Pick the business you're interested in, or choose \"Not sure yet\" and we'll help.", subject: "Website enquiry", submit: "Send message", aside: ["Reply within one working day", "NDA available on request", "Prefer to talk? Call or WhatsApp +91 96643 69464"], fields: [F.name, F.email, F.company, F.phone, { name: "business", label: "What do you need?", type: "select", options: BUSINESS_OPTIONS, required: true }, F.message] },
+        { type: "contact", title: "Talk to us", intro: "Tell us what you're building. An engineer replies within one working day.", subject: "Website enquiry" },
         { type: "features", title: "Other ways to reach us", cols: 3, items: [
-          { icon: "phone", title: "Call us", text: "+91 96643 69464", path: "tel:+919664369464" },
-          { icon: "message", title: "WhatsApp", text: "Start a conversation on WhatsApp.", path: "https://wa.me/919664369464" },
+            { icon: "message", title: "WhatsApp", text: "Start a conversation on WhatsApp.", path: "https://wa.me/919664369464" },
           { icon: "pin", title: "Registered office", text: "10135, Prestige Primrose Hills, off Kanakapura Road, Bengaluru, Karnataka 560108" },
         ] },
       ],

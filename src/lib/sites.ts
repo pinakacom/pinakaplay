@@ -14,7 +14,7 @@ export const asset = (p: string) => `${BASE_PATH}${p}`;
 /** Static export (GitHub Pages) serves folders, so links end in "/" to avoid a redirect. */
 const TRAILING = process.env.NEXT_PUBLIC_TRAILING_SLASH === "true";
 const slash = (u: string) => (TRAILING && !u.endsWith("/") && !u.includes("#") ? `${u}/` : u);
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "hello@pinakaplay.cloud";
+export const CONTACT_EMAIL = "rs@pinakaintelligence.com";
 export const CALENDLY_URL = "https://calendly.com/rs-pinakaintelligence/30min";
 
 /** Retired business detail routes now live as sections on their respective home pages. */
@@ -52,8 +52,6 @@ export const PARENT = {
   name: "Pinaka Intelligence",
   tagline: "Intelligence that moves business forward.",
   site: "https://pinakaintelligence.com",
-  phone: "+91 96643 69464",
-  phoneHref: "tel:+919664369464",
   whatsapp: "https://wa.me/919664369464",
   legalName: process.env.NEXT_PUBLIC_LEGAL_NAME || "Pinaka Intelligence",
   /**

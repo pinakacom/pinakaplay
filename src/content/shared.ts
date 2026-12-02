@@ -10,7 +10,6 @@ export const TRUST: Feature[] = [
 export const F = {
   name: { name: "name", label: "Full name", type: "text", required: true } as FormField,
   email: { name: "email", label: "Work email", type: "email", required: true } as FormField,
-  phone: { name: "phone", label: "Phone / WhatsApp", type: "tel" } as FormField,
   company: { name: "company", label: "Company", type: "text", required: true } as FormField,
   website: { name: "website", label: "Website", type: "url" } as FormField,
   message: { name: "message", label: "What do you need help with?", type: "textarea" } as FormField,

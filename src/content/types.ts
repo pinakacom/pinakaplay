@@ -53,6 +53,7 @@ export type Block =
   | { type: "faq"; title?: string; items: { q: string; a: string }[] }
   | { type: "experts" }
   | { type: "form"; title: string; intro: string; fields: FormField[]; submit: string; aside: string[]; subject: string }
+  | { type: "contact"; title: string; intro?: string; subject?: string }
   | { type: "stages"; title: string; intro?: string; items: { name: string; size: string; time: string; message: string; who: string; includes: string[] }[] }
   | { type: "samples"; title: string; intro?: string; items: { tag: string; title: string; text: string; lines?: string[] }[] }
   | { type: "timeline"; title?: string; intro?: string; cta?: Link; items: { name: string; meta: string; stages: { label: string; start: number; end: number; tone?: "ice" | "mint" | "night" }[] }[] }

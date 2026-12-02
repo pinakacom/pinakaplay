@@ -30,7 +30,7 @@ export function GroupSwitcher({ site }: { site: SiteKey }) {
             );
           })}
         </nav>
-        <a href={PARENT.whatsapp} className="hidden text-haze hover:text-white md:inline">WhatsApp {PARENT.phone}</a>
+        <a href={PARENT.whatsapp} className="hidden text-haze hover:text-white md:inline">WhatsApp</a>
       </div>
     </div>
   );
