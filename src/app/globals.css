@@ -218,6 +218,13 @@
 .tile-arrow { transition: transform 0.2s ease; }
 .group:hover .tile-arrow { transform: translateX(4px); }
 
+/* Keep sub-pixel decoration from creating a sideways wobble on small phones. */
+body { overflow-x: clip; }
+
+@media (max-width: 767px) {
+  .section { padding-top: 56px; padding-bottom: 56px; }
+}
+
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
 .reveal.is-in { opacity: 1; transform: none; }
 

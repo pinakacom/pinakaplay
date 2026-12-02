@@ -91,7 +91,7 @@ export function CampaignStudio() {
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setShown(true);
       setVisible(entry.isIntersecting);
-    }, { threshold: 0.2 });
+    }, { threshold: 0, rootMargin: "0px 0px -20% 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -134,7 +134,7 @@ export function CampaignStudio() {
           <span aria-hidden="true" className="ci-flow absolute right-[31.8%] top-1/2 hidden h-0.5 w-4 lg:block" />
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">{C.plan.label}</p>
-            <ul className="mt-3 flex flex-col gap-2">
+            <ul className="mt-3 grid grid-cols-2 gap-2 lg:flex lg:flex-col">
               {C.plan.items.map((p, i) => (
                 <li key={p.title} data-ci-in style={{ animationDelay: `${0.08 * i}s` }} className="flex items-start gap-3 rounded-xl border border-line bg-white p-3">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ice text-night"><Icon name={p.icon} className="size-4" /></span>
@@ -151,9 +151,9 @@ export function CampaignStudio() {
 
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">{C.run.label}</p>
-            <ul className="mt-3 flex flex-col gap-2">
+            <ul className="mt-3 grid grid-cols-2 gap-2 lg:flex lg:flex-col">
               {C.run.items.map((r, i) => (
-                <li key={r.name} data-ci-in style={{ animationDelay: `${0.16 + i * 0.06}s` }}>
+                <li key={r.name} data-ci-in style={{ animationDelay: `${0.16 + i * 0.06}s` }} className="last:col-span-2 lg:last:col-auto">
                   <button
                     type="button"
                     onClick={() => pick(i)}
@@ -184,7 +184,7 @@ export function CampaignStudio() {
                   <p className="text-[11.5px] text-slate">{l.sub}</p>
                 </div>
               </div>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-2 gap-3">
                 {l.items.map((it) => (
                   <div key={it.title} className="flex items-start gap-2">
                     <Icon name={it.icon} className="mt-0.5 size-4 shrink-0 text-ocean" />
@@ -349,7 +349,7 @@ export function CampaignStudio() {
         {/* What we test */}
         <div className="mt-4">
           <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">{C.whatWeTest.label}</p>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
             {C.whatWeTest.items.map((t, i) => (
               <article key={t.title} data-ci-in style={{ animationDelay: `${0.08 * i}s` }} className="rounded-2xl border border-line bg-white p-4">
                 <span className="flex size-9 items-center justify-center rounded-lg bg-[#EAF8FB] text-ocean"><Icon name={t.icon} className="size-4" /></span>

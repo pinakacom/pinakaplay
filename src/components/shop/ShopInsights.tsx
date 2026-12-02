@@ -27,7 +27,7 @@ export function ShopInsights() {
     const io = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) setShown(true);
       setVisible(entry.isIntersecting);
-    }, { threshold: 0.2 });
+    }, { threshold: 0, rootMargin: "0px 0px -20% 0px" });
     io.observe(el);
     const onVisibility = () => setHidden(document.hidden);
     document.addEventListener("visibilitychange", onVisibility);
@@ -69,8 +69,8 @@ export function ShopInsights() {
             <span aria-hidden="true" className="ci-flow absolute right-[280px] top-1/2 hidden h-0.5 w-6 lg:block" />
 
             {/* sources */}
-            <div className="flex flex-col gap-2">
-              <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">1 · What we read</p>
+            <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-col">
+              <p className="col-span-2 text-[10px] font-bold uppercase tracking-[0.1em] text-mute lg:col-auto">1 · What we read</p>
               {I.sources.map((s, i) => (
                 <div key={s.title} data-ci-in style={{ animationDelay: `${0.08 * i}s` }} className="flex items-center gap-3 rounded-xl border border-line bg-white px-3 py-2.5">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-[#E3F1F4] text-night"><Icon name={s.icon} className="size-4" /></span>
@@ -120,7 +120,7 @@ export function ShopInsights() {
                 </div>
                 <div className="flex w-full flex-col gap-1.5">
                   {arcs.map((s, i) => (
-                    <button key={s.name} type="button" onClick={() => pick(i)} aria-pressed={active === i} className={`flex items-center gap-2 rounded-md px-1.5 py-1 text-[11px] transition-colors ${active === i ? "bg-white font-semibold text-night" : "text-slate hover:text-night"}`}>
+                    <button key={s.name} type="button" onClick={() => pick(i)} aria-pressed={active === i} className={`flex items-center gap-2 rounded-md px-1.5 py-1.5 text-[11px] transition-colors ${active === i ? "bg-white font-semibold text-night" : "text-slate hover:text-night"}`}>
                       <span className="size-2.5 rounded-full" style={{ background: s.color }} />
                       {s.name}
                       <b className="ml-auto font-mono text-[11px]">{s.pct}%</b>
@@ -177,7 +177,7 @@ export function ShopInsights() {
           {/* finds */}
           <div className="mt-8">
             <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">2 · What we find</p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-3 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
               {I.finds.map((f, i) => (
                 <div key={f.title} data-ci-in style={{ animationDelay: `${0.1 + i * 0.08}s` }} className="rounded-2xl border border-line bg-white p-4">
                   <span className="flex size-9 items-center justify-center rounded-lg bg-[#E3F1F4] text-night"><Icon name={f.icon} className="size-4" /></span>

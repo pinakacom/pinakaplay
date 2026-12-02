@@ -67,7 +67,7 @@ export function StudioHeroDashboard() {
   };
 
   return (
-    <div ref={rootRef} data-live={visible && !hidden ? "true" : "false"} className="ps-panel relative">
+    <div ref={rootRef} data-live={visible && !hidden ? "true" : "false"} className="ps-panel relative min-w-0 max-w-full">
       <div aria-hidden="true" className="absolute -inset-3 rounded-[34px] bg-[linear-gradient(135deg,#0E7490_0%,#22A7C5_55%,#CFF7FC_100%)] opacity-20" />
 
       {FLOATERS.map((f, i) => (
@@ -120,9 +120,9 @@ export function StudioHeroDashboard() {
           <div key={active} className="ps-in">
             {active === 0 && (
               <>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <div className="flex w-full min-w-0 gap-2 overflow-x-auto pb-1 sm:grid sm:grid-cols-4 sm:overflow-visible sm:pb-0">
                   {FORMATS.map((f, i) => (
-                    <div key={f.label}>
+                    <div key={f.label} className="w-[112px] shrink-0 sm:w-auto">
                       <div className={`relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-xl p-2 ${f.tone} ${f.ink}`}>
                         {i === 0 && <><span className="mx-auto mt-2 block h-10 w-4 rounded-full bg-night" /><span className="absolute bottom-2 right-2 flex size-6 items-center justify-center rounded-full bg-night text-white"><Play className="size-2.5 fill-white" /></span><span className="absolute left-2 top-2 size-1.5 rounded-full bg-[#F26B4E]" /></>}
                         {i === 1 && <><p className="mt-4 text-center text-[15px] font-extrabold leading-4">30%<br />off</p><span className="mx-auto mt-2 block h-1 w-8 rounded-full bg-night/30" /></>}

@@ -408,9 +408,9 @@ export function BusinessHero({ site }: { site: Site }) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:radial-gradient(currentColor_1px,transparent_1px)] [background-size:26px_26px] [mask-image:radial-gradient(115%_95%_at_65%_30%,#000_30%,transparent_80%)]" style={{ color: `color-mix(in srgb, ${main} 22%, transparent)` }} />
 
       <div className="relative mx-auto w-full max-w-[1200px] px-8">
-        <div className="grid items-center gap-16 py-14 md:py-20 lg:grid-cols-[minmax(400px,1fr)_minmax(520px,1.15fr)]">
+        <div className="grid items-center gap-10 py-10 md:gap-16 md:py-20 lg:grid-cols-[minmax(400px,1fr)_minmax(520px,1.15fr)]">
           {/* text */}
-          <div>
+          <div className="min-w-0">
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[13px] font-bold uppercase tracking-[0.06em]" style={{ color: NAVY, boxShadow: "0 2px 10px -4px rgba(3,56,85,0.25)" }}>
               <PaletteTile icon={h.eyebrowIcon} size={20} radius={7} i={0} />
               {h.eyebrow}
@@ -453,7 +453,7 @@ export function BusinessHero({ site }: { site: Site }) {
           </div>
 
           {/* object */}
-          <div className="relative mx-auto w-full max-w-[560px] lg:mr-0">
+          <div className="relative mx-auto w-full min-w-0 max-w-[560px] lg:mr-0">
             <Object main={main} light={light} />
             {floaters.map((f, i) => (
               <Floating key={f.label} chip={f} navy={i === 1} className={pos[i]} main={main} light={light} />
@@ -463,13 +463,13 @@ export function BusinessHero({ site }: { site: Site }) {
 
         {/* capability strip */}
         {h.tiles.length > 0 && (
-        <div className="grid grid-cols-1 gap-5 pb-14 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 pb-10 sm:grid-cols-2 sm:gap-5 sm:pb-14 lg:grid-cols-4">
           {h.tiles.map((t, i) => {
             const last = i === h.tiles.length - 1;
             return (
               <div
                 key={t.label}
-                className="rounded-[20px] bg-white p-5"
+                className="rounded-[20px] bg-white p-4 sm:p-5"
                 style={last
                   ? { border: "1px solid transparent", background: `linear-gradient(135deg, ${NAVY}, ${light})` }
                   : { border: "1px solid #E7ECF2" }}
