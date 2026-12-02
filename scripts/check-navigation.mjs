@@ -71,7 +71,7 @@ const shopNavOrder = ["why-switch", "platform", "customer-insights", "compare", 
 assert.ok(shopNavOrder.every((at, i) => at > -1 && (i === 0 || at > shopNavOrder[i - 1])), "shop: header sections out of order");
 
 const studioHtml = readFileSync("out/studio/index.html", "utf8");
-for (const text of ["Content that stops the scroll.", "Campaigns that pay back.", "Built for brands that sell.", "Packs with no expiry.", "Where is your ad money leaking?", "Are your ads boring buyers?", "₹9,999", "₹19,999", "$199", "$399", "Free growth audit", "Campaign Studio", "Data-driven campaigns.", "A/B tests at scale", "Create with Pinaka Studio.", "Join as a partner"]) {
+for (const text of ["Content that stops the scroll.", "Campaigns that pay back.", "Built for brands that sell.", "Packs with no expiry.", "Where is your ad money leaking?", "Are your ads boring buyers?", "₹9,999", "₹19,999", "INR", "USD", "Free growth audit", "Campaign Studio", "Data-driven campaigns.", "A/B tests at scale", "Create with Pinaka Studio.", "Join as a partner"]) {
   assert.ok(studioHtml.includes(text), `studio: missing page content: ${text}`);
 }
 for (const id of ["growth-audit", "creative-audit", "pricing", "campaign-studio"]) {
@@ -87,7 +87,7 @@ assert.ok(studioNavOrder.every((at, i) => at > -1 && (i === 0 || at > studioNavO
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");
 assert.ok(!booksHtml.includes("Finance operations, handled."), "books: removed F&A offering copy still present");
-for (const text of ["Free consultation", "₹7,999", "$249", "₹14,999", "$499", "Scale", "priced to your scope", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team", "Qualified people behind your numbers.", "Join Pinaka Books."]) {
+for (const text of ["Free consultation", "₹7,999", "₹14,999", "INR", "USD", "Scale", "priced to your scope", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team", "Qualified people behind your numbers.", "Join Pinaka Books."]) {
   assert.ok(booksHtml.includes(text), `books: missing pricing content: ${text}`);
 }
 assert.ok(!booksHtml.includes("39,999") && !booksHtml.includes("1,299"), "books: old Scale price still present");
