@@ -189,7 +189,7 @@ function ShopHomeContent() {
         <span id="early-access" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container-x">
           <Head eyebrow={S.pricing.eyebrow} title={S.pricing.title} intro={S.pricing.intro} center />
-          <ShopPricing plans={S.pricing.plans} addons={S.pricing.addons} notes={S.pricing.notes} custom={S.pricing.custom} />
+          <ShopPricing />
         </div>
       </section>
 
