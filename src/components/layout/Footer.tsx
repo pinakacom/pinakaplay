@@ -47,6 +47,7 @@ export function Footer() {
                     <li key={p.slug}><SiteLink href={href(c.site, `/${p.slug}`)} className="text-[12px] text-haze hover:text-white">{p.linkLabel}</SiteLink></li>
                   ))}
                 </ul>
+                <SiteLink href={href(c.site, "/notes")} className="mt-3 inline-block text-[12px] font-semibold text-ice hover:text-white">Notes</SiteLink>
               </div>
             </div>
           ))}

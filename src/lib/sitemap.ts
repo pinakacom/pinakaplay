@@ -44,5 +44,13 @@ export function siteEntries(site: SiteKey): MetadataRoute.Sitemap {
     });
   }
 
+  if (site !== "group") {
+    entries.push({
+      url: withSlash(productionUrl(site, "/notes")),
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
+  }
+
   return entries;
 }

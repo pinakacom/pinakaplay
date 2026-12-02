@@ -4,10 +4,12 @@ import { CONTENT } from "@/content";
 import { HomeTemplate, PageTemplate } from "@/components/templates";
 import { LegacySectionRedirect } from "@/components/LegacySectionRedirect";
 import { pageMeta } from "./meta";
-import { href, type SiteKey } from "./sites";
+import { href, SITES, type SiteKey } from "./sites";
 import { productionUrl } from "./urls";
 import { findLanding, marketsFor, servicesFor } from "@/content/services";
 import { ServicePage } from "@/components/services/ServicePage";
+import { NotesPage } from "@/components/notes/NotesPage";
+import { NOTES } from "@/content/notes";
 
 /** Route helpers shared by every site folder (app/labs, app/shop…). */
 export function siteHome(site: SiteKey) {
@@ -32,6 +34,7 @@ export function siteSlugPages(site: SiteKey) {
     generateStaticParams: () => [
       ...CONTENT[site].pages.map((p) => ({ slug: p.slug.split("/") })),
       ...[...servicesFor(site), ...marketsFor(site)].map((p) => ({ slug: [p.slug] })),
+      ...(site !== "group" ? [{ slug: ["notes"] }] : []),
       ...(site === "books" ? [...retiredBooksSlugs].map((slug) => ({ slug: [slug] })) : []),
     ],
     generateMetadata: async ({ params }: SlugParams): Promise<Metadata> => {
@@ -39,6 +42,9 @@ export function siteSlugPages(site: SiteKey) {
       if (isRetiredBooksSlug(slug)) {
         return { title: slug.join("/") === "health-check" ? "Pinaka Books — Pricing" : "Pinaka Books — Bookkeeping", robots: { index: false, follow: true },
           alternates: { canonical: productionUrl("books", "/") } };
+      }
+      if (site !== "group" && slug.length === 1 && slug[0] === "notes") {
+        return pageMeta(site, "/notes", { title: `${SITES[site].name} — Notes`, description: NOTES[site].intro });
       }
       const landing = findLanding(site, slug.join("/"));
       if (landing) return pageMeta(site, `/${landing.slug}`, { title: landing.title, description: landing.description });
@@ -53,6 +59,9 @@ export function siteSlugPages(site: SiteKey) {
       const slug = (await params).slug;
       if (isRetiredBooksSlug(slug)) {
         return <LegacySectionRedirect destination={retiredDestination(slug)} />;
+      }
+      if (site !== "group" && slug.length === 1 && slug[0] === "notes") {
+        return <NotesPage site={site as Exclude<SiteKey, "group">} />;
       }
       const landing = findLanding(site, slug.join("/"));
       if (landing) return <ServicePage site={site as Exclude<SiteKey, "group">} page={landing} />;
