@@ -7,7 +7,30 @@ import { Faq } from "../sections/home";
 import { StudioHeroDashboard } from "./StudioHeroDashboard";
 import { StudioWorkGrid } from "./StudioWorkGrid";
 import { CampaignStudio } from "./CampaignStudio";
-import { CALENDLY_URL, PARENT, asset, resolve } from "@/lib/sites";
+import { PartnerProgram, type PartnerProgramData } from "../sections/partner-program";
+import { CALENDLY_URL, CONTACT_EMAIL, PARENT, asset, resolve } from "@/lib/sites";
+
+const PARTNERS: PartnerProgramData = {
+  eyebrow: "Partners",
+  titleA: "Create with Pinaka Studio.",
+  titleB: "Shoots, reels and ads for growing brands.",
+  intro: "Studios, creators and freelance talent join briefs for D2C, retail and food brands.",
+  types: [
+    { icon: "camera", title: "Partner studios", text: "Shoot floors and crews for product and food shoots." },
+    { icon: "star", title: "Creators and influencers", text: "Reels, UGC-style ads and launches for brands." },
+    { icon: "palette", title: "Editors and designers", text: "Video editing, motion, statics and AI creatives." },
+    { icon: "users", title: "Talent and locations", text: "Models, voice-over artists and shoot locations." },
+  ],
+  steps: [
+    { title: "Apply", text: "Share your portfolio." },
+    { title: "Get matched", text: "Briefs that fit your craft." },
+    { title: "Create and get paid", text: "Clear briefs, on-time payouts." },
+  ],
+  primary: { label: "Join as a partner", path: `mailto:${CONTACT_EMAIL}?subject=Pinaka%20Studio%20partner` },
+  secondary: { label: "Get a free audit", path: CALENDLY_URL },
+  accent: "#0E7490",
+  tone: "sand",
+};
 
 function Head({ eyebrow, title, intro, center = false }: { eyebrow: string; title: string; intro?: string; center?: boolean }) {
   return (
@@ -222,6 +245,8 @@ function StudioHomeContent() {
           <p className="mt-2 text-center text-[11.5px] text-mute">Prices exclude applicable taxes. Ad spend is paid directly to the platforms.</p>
         </div>
       </section>
+
+      <PartnerProgram data={PARTNERS} />
 
       {/* Trust */}
       <section id="trust" className="border-y border-line bg-white py-10">

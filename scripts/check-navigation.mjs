@@ -55,7 +55,7 @@ for (const vendor of ["Odoo", "NetSuite", "SAP Business One", "Zoho", "Dynamics"
 assert.ok(!labsHtml.includes("Industries and what matters to them"), "labs: ERP industry table still present");
 
 const shopHtml = readFileSync("out/shop/index.html", "utf8");
-for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS and operations, all connected.", "Stop paying extra to sell.", "Launch Store", "Customer Insights", "₹1,799", "₹4,999", "Custom pricing", "Get started", "Talk to us", "Included in every plan", "Compare all features", "$ USD", "₹499/mo", "$9/mo", "Book a free demo", "Questions merchants ask us", "Book my demo", "0% platform fee", "AI: restock 24 units", "Order paid", "Know who buys.", "Target who will.", "A playbook for every market", "Only opted-in customers"]) {
+for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS and operations, all connected.", "Stop paying extra to sell.", "Launch Store", "Customer Insights", "₹1,799", "₹4,999", "Custom pricing", "Get started", "Talk to us", "Included in every plan", "Compare all features", "$ USD", "₹499/mo", "$9/mo", "Book a free demo", "Questions merchants ask us", "Book my demo", "0% platform fee", "AI: restock 24 units", "Order paid", "Know who buys.", "Target who will.", "A playbook for every market", "Only opted-in customers", "Grow with Pinaka Shop.", "Become a partner"]) {
   assert.ok(shopHtml.includes(text), `shop: missing page content: ${text}`);
 }
 assert.ok(shopHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "shop: Calendly CTA missing");
@@ -71,7 +71,7 @@ const shopNavOrder = ["why-switch", "platform", "customer-insights", "compare", 
 assert.ok(shopNavOrder.every((at, i) => at > -1 && (i === 0 || at > shopNavOrder[i - 1])), "shop: header sections out of order");
 
 const studioHtml = readFileSync("out/studio/index.html", "utf8");
-for (const text of ["Content that stops the scroll.", "Campaigns that pay back.", "Built for brands that sell.", "Packs with no expiry.", "Where is your ad money leaking?", "Are your ads boring buyers?", "₹9,999", "₹19,999", "Free growth audit", "Campaign Studio", "Data-driven campaigns.", "A/B tests at scale"]) {
+for (const text of ["Content that stops the scroll.", "Campaigns that pay back.", "Built for brands that sell.", "Packs with no expiry.", "Where is your ad money leaking?", "Are your ads boring buyers?", "₹9,999", "₹19,999", "Free growth audit", "Campaign Studio", "Data-driven campaigns.", "A/B tests at scale", "Create with Pinaka Studio.", "Join as a partner"]) {
   assert.ok(studioHtml.includes(text), `studio: missing page content: ${text}`);
 }
 for (const id of ["growth-audit", "creative-audit", "pricing", "campaign-studio"]) {
@@ -87,7 +87,7 @@ assert.ok(studioNavOrder.every((at, i) => at > -1 && (i === 0 || at > studioNavO
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");
 assert.ok(!booksHtml.includes("Finance operations, handled."), "books: removed F&A offering copy still present");
-for (const text of ["Free consultation", "₹7,999", "$249", "₹14,999", "$499", "Scale", "Priced to your scope", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team"]) {
+for (const text of ["Free consultation", "₹7,999", "$249", "₹14,999", "$499", "Scale", "Priced to your scope", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team", "Qualified people behind your numbers.", "Join Pinaka Books."]) {
   assert.ok(booksHtml.includes(text), `books: missing pricing content: ${text}`);
 }
 assert.ok(!booksHtml.includes("39,999") && !booksHtml.includes("1,299"), "books: old Scale price still present");

@@ -165,6 +165,7 @@ export const books: SiteContent = {
           { q: "How does billing work?", a: "Plans are billed monthly. INR prices exclude 18% GST; USD prices exclude applicable taxes. Your first month is a paid pilot." },
           { q: "Can we start with a smaller scope?", a: "Yes. We can scope a custom pack with a shared finance pod or a dedicated team, priced by the number of hours after the free consultation." },
         ] },
+        { type: "experts" },
       ],
     },
     {
