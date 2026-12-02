@@ -74,7 +74,7 @@ function SpendCard() {
 
 export function CampaignStudio() {
   return (
-    <section id="campaign-studio" data-nav-section="" className="section scroll-mt-20 border-t border-line bg-paper">
+    <section id="campaign-studio" data-nav-section="campaign-studio" className="section scroll-mt-20 border-t border-line bg-paper">
       <div className="container-x">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
