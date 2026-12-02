@@ -7,7 +7,7 @@ import {
   Bot, BrainCircuit, WandSparkles, DatabaseZap, ServerCog, CloudCog, Blocks, GitBranch, ScanSearch,
   PlugZap, UsersRound, ChartNoAxesCombined, PanelsTopLeft, UserRoundCheck, SearchCheck, Percent, WifiOff, Tag, Eye,
   IndianRupee, Infinity as InfinityIcon, Camera, Coffee, Palette, Repeat, Magnet, Trophy, Map, Lightbulb,
-  FolderCheck,
+  FolderCheck, Sprout, Monitor, Headphones, Settings2,
   type LucideIcon,
 } from "lucide-react";
 
@@ -28,7 +28,8 @@ const ICONS: Record<string, LucideIcon> = {
   panels: PanelsTopLeft, "user-check": UserRoundCheck, "search-check": SearchCheck,
   percent: Percent, "wifi-off": WifiOff, tag: Tag, eye: Eye, "indian-rupee": IndianRupee, infinity: InfinityIcon,
   camera: Camera, coffee: Coffee, palette: Palette, repeat: Repeat, magnet: Magnet, trophy: Trophy, map: Map,
-  lightbulb: Lightbulb, "folder-check": FolderCheck,
+  lightbulb: Lightbulb, "folder-check": FolderCheck, sprout: Sprout, monitor: Monitor, headphones: Headphones,
+  settings: Settings2,
 };
 
 export function Icon({ name, className = "size-[18px]", strokeWidth = 1.75 }: { name: string; className?: string; strokeWidth?: number }) {
