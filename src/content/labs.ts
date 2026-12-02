@@ -108,14 +108,14 @@ export const labs: SiteContent = {
       hero: { eyebrow: "AI Infrastructure", titleA: "Take AI from pilot", titleB: "to production.", intro: "Data, models and cloud, built to run in production.", primary: { label: "Book an AI infra assessment", path: "/contact" }, secondary: { label: "See the 8-week playbook", path: "/playbooks" } },
       blocks: [
         { type: "features", title: "What we build", cols: 4, items: [
-          { icon: "zap", title: "Autonomous AI agents", text: "Agents that act across your systems, with approvals." },
-          { icon: "line-chart", title: "Data and intelligence", text: "Your data, turned into forecasts and recommendations." },
-          { icon: "sparkles", title: "LLM and GenAI deployment", text: "Hosted or open models, running in your cloud." },
-          { icon: "database", title: "RAG and data pipelines", text: "Accurate retrieval from your documents and systems." },
-          { icon: "workflow", title: "MLOps", text: "Version, evaluate, deploy and monitor every model." },
-          { icon: "cloud", title: "GPU and cloud setup", text: "Right-sized cloud and GPU, with cost controls." },
+          { icon: "bot", title: "Autonomous AI agents", text: "Agents that act across your systems, with approvals." },
+          { icon: "brain-circuit", title: "Data and intelligence", text: "Your data, turned into forecasts and recommendations." },
+          { icon: "wand-sparkles", title: "LLM and GenAI deployment", text: "Hosted or open models, running in your cloud." },
+          { icon: "database-zap", title: "RAG and data pipelines", text: "Accurate retrieval from your documents and systems." },
+          { icon: "git-branch", title: "MLOps", text: "Version, evaluate, deploy and monitor every model." },
+          { icon: "server-cog", title: "GPU and cloud setup", text: "Right-sized cloud and GPU, with cost controls." },
           { icon: "shield", title: "Security and governance", text: "Access, audit logs, residency and usage policies." },
-          { icon: "gauge", title: "Evaluation and guardrails", text: "Automated tests and safety checks before launch." },
+          { icon: "scan-search", title: "Evaluation and guardrails", text: "Automated tests and safety checks before launch." },
         ] },
         { type: "pillars", title: "Assess → Design → Deploy → Operate", intro: "The same four steps for every AI system we build.", items: [
           { icon: "search", title: "Assess", text: "Use cases, data readiness, risks and cost." },
@@ -138,16 +138,16 @@ export const labs: SiteContent = {
       hero: { eyebrow: "AI-Native ERP Data Platform", titleA: "AI-Native ERP Data Platform.", titleB: "Open-source. Scalable.", intro: "ERP selection and rollout around your processes, with AI built in.", primary: { label: "Get an ERP fit check", path: "/contact" }, secondary: { label: "See the F&B rollout playbook", path: "/playbooks" } },
       blocks: [
         { type: "features", eyebrow: "Platform choices", title: "Open-source or enterprise.", intro: "We compare the realistic options, then implement the one that fits.", cols: 4, items: [
-          { icon: "boxes", title: "Open-source core", text: "Own the licence, data and code." },
+          { icon: "blocks", title: "Open-source core", text: "Own the licence, data and code." },
           { icon: "building", title: "Enterprise suite", text: "For complex, multi-entity operations." },
-          { icon: "cloud", title: "Cloud or on-premise", text: "Run where your security requires." },
+          { icon: "cloud-cog", title: "Cloud or on-premise", text: "Run where your security requires." },
           { icon: "trending-up", title: "Scales with you", text: "From one company to a group." },
         ] },
         { type: "features", title: "What we do", intro: "Six workstreams, one team, a fixed scope.", cols: 3, items: [
-          { icon: "compass", title: "Selection", text: "Compare options against your process and budget." },
+          { icon: "search-check", title: "Selection", text: "Compare options against your process and budget." },
           { icon: "rocket", title: "Implementation", text: "Phased rollout, training and adoption." },
           { icon: "arrow-right-left", title: "Data migration", text: "Clean, reconcile and move your masters." },
-          { icon: "plug", title: "Integrations", text: "Store, POS, payments, shipping and Books." },
+          { icon: "plug-zap", title: "Integrations", text: "Store, POS, payments, shipping and Books." },
           { icon: "sparkles", title: "AI add-ons", text: "Forecasting, document capture and assistants." },
           { icon: "wrench", title: "Support", text: "Fixes, changes and upgrades, monthly." },
         ] },
@@ -173,11 +173,11 @@ export const labs: SiteContent = {
       blocks: [
         { type: "features", title: "Product services", cols: 3, items: [
           { icon: "compass", title: "Product strategy", text: "Who it's for, what job it does and what to build first." },
-          { icon: "layout", title: "UX and UI", text: "Flows, prototypes and a design system your team can extend." },
+          { icon: "panels", title: "UX and UI", text: "Flows, prototypes and a design system your team can extend." },
           { icon: "rocket", title: "MVP build", text: "Web and mobile apps, shipped in two-week sprints." },
-          { icon: "sparkles", title: "AI features", text: "Assistants, search, summarisation and automation — evaluated properly." },
+          { icon: "bot", title: "AI features", text: "Assistants, search, summarisation and automation — evaluated properly." },
           { icon: "trending-up", title: "Scale-up engineering", text: "Performance, reliability and architecture for growth." },
-          { icon: "users", title: "Dedicated squad", text: "A product team that works as part of yours." },
+          { icon: "users-round", title: "Dedicated squad", text: "A product team that works as part of yours." },
         ] },
         { type: "table", title: "Ways to work with us", columns: ["Engagement", "What you get", "Best for"], rows: [
           ["Discovery sprint", "User research, scope, prototype, estimate", "New ideas and unclear scope"],
@@ -199,11 +199,11 @@ export const labs: SiteContent = {
           { name: "GCCs", size: "50+ people, own entity", time: "Half a year", message: "Own it", who: "For global companies building an India centre.", includes: ["Entity, office, IT and security", "Leadership and team hiring", "Build-Operate-Transfer"] },
         ] },
         { type: "features", title: "What we handle at every stage", cols: 3, items: [
-          { icon: "users", title: "Hiring and assessment", text: "ML, LLM, data and MLOps engineers and AI product managers — technically assessed." },
-          { icon: "server", title: "AI infrastructure", text: "Models, cloud, data pipelines and MLOps, set up by Pinaka Labs.", path: "/ai-infrastructure" },
+          { icon: "user-check", title: "Hiring and assessment", text: "ML, LLM, data and MLOps engineers and AI product managers — technically assessed." },
+          { icon: "server-cog", title: "AI infrastructure", text: "Models, cloud, data pipelines and MLOps, set up by Pinaka Labs.", path: "/ai-infrastructure" },
           { icon: "building", title: "GCC setup", text: "City choice, legal entity, tax and compliance, office, IT and security." },
           { icon: "calculator", title: "Payroll, HR and compliance", text: "Accounting, payroll and statutory compliance through Pinaka Books.", path: "books:/" },
-          { icon: "bar-chart", title: "Delivery management", text: "Weekly reporting on output, quality and cost." },
+          { icon: "chart-combined", title: "Delivery management", text: "Weekly reporting on output, quality and cost." },
           { icon: "globe", title: "Time-zone coverage", text: "Overlap hours agreed with your teams in the US, UK, EU or APAC." },
         ] },
         { type: "table", title: "Engagement models", columns: ["Model", "How it works", "Best for"], rows: [

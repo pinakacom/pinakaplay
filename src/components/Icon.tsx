@@ -4,6 +4,8 @@ import {
   Image as ImageIcon, Landmark, Layers, LineChart, Lock, Megaphone, MessageCircle, Package, PiggyBank, QrCode,
   Receipt, Rocket, Search, Server, ShieldCheck, ShoppingBag, Sparkles, Store, Target, TrendingUp, Truck, Users,
   Utensils, Wallet, Workflow, Wrench, Zap, Compass, Heart, Layout, Smartphone, Plug, Briefcase, Scale, MapPin,
+  Bot, BrainCircuit, WandSparkles, DatabaseZap, ServerCog, CloudCog, Blocks, GitBranch, ScanSearch,
+  PlugZap, UsersRound, ChartNoAxesCombined, PanelsTopLeft, UserRoundCheck, SearchCheck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -18,6 +20,10 @@ const ICONS: Record<string, LucideIcon> = {
   store: Store, target: Target, "trending-up": TrendingUp, truck: Truck, users: Users, utensils: Utensils,
   wallet: Wallet, workflow: Workflow, wrench: Wrench, zap: Zap, compass: Compass, heart: Heart, layout: Layout,
   phone: Smartphone, plug: Plug, briefcase: Briefcase, scale: Scale, pin: MapPin,
+  bot: Bot, "brain-circuit": BrainCircuit, "wand-sparkles": WandSparkles, "database-zap": DatabaseZap,
+  "server-cog": ServerCog, "cloud-cog": CloudCog, blocks: Blocks, "git-branch": GitBranch,
+  "scan-search": ScanSearch, "plug-zap": PlugZap, "users-round": UsersRound, "chart-combined": ChartNoAxesCombined,
+  panels: PanelsTopLeft, "user-check": UserRoundCheck, "search-check": SearchCheck,
 };
 
 export function Icon({ name, className = "size-[18px]", strokeWidth = 1.75 }: { name: string; className?: string; strokeWidth?: number }) {

@@ -114,10 +114,16 @@
   .flow-dot { top: 50%; left: 0; margin-left: 0; margin-top: -5px; animation-name: flow-x; }
 }
 
+/* Labs patchbay: one short highlight travels along each cable into the product. */
+@keyframes cable-flow { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.cable-flow { stroke-dasharray: 8 92; animation: cable-flow 1.4s ease-out both; }
+.cable-flow-late { animation-delay: 0.25s; }
+
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
 .reveal.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
+  .cable-flow { stroke-dasharray: none; opacity: 0.35; }
 }
