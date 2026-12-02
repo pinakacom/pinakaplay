@@ -12,7 +12,7 @@ const OG_COPY: Record<SiteKey, { title: string; sub: string }> = {
   },
   labs: {
     title: "AI infrastructure, ERP, product.",
-    sub: "Built to run. Plus Launchpad: your AI team and GCC in India.",
+    sub: "Built to run. Plus Launchpad: your AI team and GCC.",
   },
   shop: {
     title: "Sell online, in-store, at the counter.",

@@ -31,6 +31,7 @@ export function sectionFor(site: SiteKey, path: string): string | undefined {
   const slug = path.replace(/^\/|\/$/g, "");
   // Retired F&A offering: keep old links landing at the nearest surviving service.
   if (site === "books" && slug === "finance-accounting") return "bookkeeping";
+  if (site === "books" && slug === "health-check") return "pricing";
   if (site === "studio") {
     const legacy: Record<string, string> = {
       "ai-content": "services",
@@ -138,7 +139,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     ],
     primaryCta: { label: "Talk to an engineer", path: "labs:/contact" },
     secondaryCta: { label: "See playbooks", path: "labs:/playbooks" },
-    announcement: { text: "Setting up in India? Launchpad builds your AI team and GCC end to end.", label: "Explore Launchpad", site: "labs", path: "/launchpad" },
+    announcement: { text: "Building a delivery team? Launchpad builds your AI team and GCC end to end.", label: "Explore Launchpad", site: "labs", path: "/launchpad" },
   },
   shop: {
     key: "shop",

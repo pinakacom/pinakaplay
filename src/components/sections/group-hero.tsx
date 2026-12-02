@@ -108,7 +108,7 @@ function ConnectedHub() {
             <span key={color} className={`flex size-9 items-center justify-center rounded-full border-[2px] border-night text-white sm:size-10 ${index ? "-ml-2.5" : ""}`} style={{ background: color }}><Icon size={15} /></span>
           ))}
         </span>
-        <span className="min-w-0 flex-1"><strong className="block text-sm leading-5">One team behind all five</strong><span className="block text-xs text-[#9fe7f5]">Already knows how the pieces fit together</span></span>
+        <span className="min-w-0 flex-1"><strong className="block text-sm leading-5">One team behind all five</strong></span>
         <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white">
           <Image src={asset("/brand/pinaka-mark-official.png")} alt="" width={26} height={26} className="h-auto w-7" />
         </span>

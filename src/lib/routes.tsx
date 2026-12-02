@@ -22,18 +22,19 @@ type SlugParams = { params: Promise<{ slug: string[] }> };
 
 export function siteSlugPages(site: SiteKey) {
   const find = (slug: string[]) => CONTENT[site].pages.find((p) => p.slug === slug.join("/"));
-  // Preserve a static, noindex fallback until the Worker 301 for this retired URL is live.
-  const retiredBooksSlug = "finance-accounting";
-  const isRetiredBooksSlug = (slug: string[]) => site === "books" && slug.join("/") === retiredBooksSlug;
+  // Preserve static, noindex fallbacks until the Worker 301s for these retired URLs are live.
+  const retiredBooksSlugs = new Set(["finance-accounting", "health-check"]);
+  const isRetiredBooksSlug = (slug: string[]) => site === "books" && retiredBooksSlugs.has(slug.join("/"));
+  const retiredDestination = (slug: string[]) => (slug.join("/") === "health-check" ? href("books", "/pricing") : href("books", `/${slug.join("/")}`));
   return {
     generateStaticParams: () => [
       ...CONTENT[site].pages.map((p) => ({ slug: p.slug.split("/") })),
-      ...(site === "books" ? [{ slug: [retiredBooksSlug] }] : []),
+      ...(site === "books" ? [...retiredBooksSlugs].map((slug) => ({ slug: [slug] })) : []),
     ],
     generateMetadata: async ({ params }: SlugParams): Promise<Metadata> => {
       const slug = (await params).slug;
       if (isRetiredBooksSlug(slug)) {
-        return { title: "Pinaka Books — Bookkeeping", robots: { index: false, follow: true },
+        return { title: slug.join("/") === "health-check" ? "Pinaka Books — Pricing" : "Pinaka Books — Bookkeeping", robots: { index: false, follow: true },
           alternates: { canonical: productionUrl("books", "/") } };
       }
       const page = find(slug);
@@ -46,7 +47,7 @@ export function siteSlugPages(site: SiteKey) {
     Page: async function SlugPage({ params }: SlugParams) {
       const slug = (await params).slug;
       if (isRetiredBooksSlug(slug)) {
-        return <LegacySectionRedirect destination={href("books", `/${retiredBooksSlug}`)} />;
+        return <LegacySectionRedirect destination={retiredDestination(slug)} />;
       }
       const page = find(slug);
       if (!page) notFound();

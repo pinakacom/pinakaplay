@@ -16,7 +16,7 @@ export const EXTRAS: Record<SiteKey, SiteExtras> = {
       intro: "Each business stands on its own. Together they share data, people and a single point of contact.",
       items: [
         { site: "labs", img: "devTeam", icon: "cpu", title: "Pinaka Labs", text: "AI infrastructure, AI agents, ERP and product engineering — built to run.", path: "/" },
-        { site: "labs", img: "leader", icon: "rocket", title: "Launchpad", text: "Your AI team and Global Capability Centre in India: pod → team → GCC.", path: "/launchpad" },
+        { site: "labs", img: "leader", icon: "rocket", title: "Launchpad", text: "Your AI team and Global Capability Centre: pod → team → GCC.", path: "/launchpad" },
         { site: "shop", img: "shopkeeper", icon: "shopping-bag", title: "Pinaka Shop", text: "Commerce for D2C, retail and F&B — online, in-store and at the counter.", path: "/" },
         { site: "studio", img: "creator", icon: "sparkles", title: "Pinaka Studio", text: "AI-native content and performance marketing.", path: "/" },
         { site: "books", img: "financeDocs", icon: "calculator", title: "Pinaka Books", text: "Bookkeeping, FP&A and a virtual CFO.", path: "/" },
@@ -43,11 +43,11 @@ export const EXTRAS: Record<SiteKey, SiteExtras> = {
         { icon: "utensils", title: "Food & beverage", text: "From table to kitchen to books.", path: "shop:/solutions/food-and-beverage" },
         { icon: "boxes", title: "Manufacturing", text: "ERP, planning and AI on the factory floor.", path: "labs:/erp" },
         { icon: "credit-card", title: "Fintech", text: "Data, intelligence and AI agents with governance built in.", path: "labs:/ai-infrastructure" },
-        { icon: "building", title: "Global companies", text: "AI teams and GCCs in India with Launchpad.", path: "labs:/launchpad" },
+        { icon: "building", title: "Global companies", text: "AI teams and GCCs with Launchpad.", path: "labs:/launchpad" },
       ],
     },
     spotlights: [
-      { eyebrow: "Launchpad", title: "Your AI team in India — from a pod to a GCC.", text: "Start with 3–5 engineers, prove the use cases, then grow into your own Global Capability Centre. We build, run and transfer.", points: ["AI pod in weeks, not months", "Hiring, infrastructure, payroll and compliance handled", "Build-Operate-Transfer with no lock-in"], img: "leader", chip: { icon: "users", label: "AI pod · 4 people", sub: "Use cases in production" }, cta: { label: "Explore Launchpad", path: "labs:/launchpad" } },
+      { eyebrow: "Launchpad", title: "Your AI team — from a pod to a GCC.", text: "Start with 3–5 engineers, prove the use cases, then grow into your own Global Capability Centre. We build, run and transfer.", points: ["AI pod in weeks, not months", "Hiring, infrastructure, payroll and compliance handled", "Build-Operate-Transfer with no lock-in"], img: "leader", chip: { icon: "users", label: "AI pod · 4 people", sub: "Use cases in production" }, cta: { label: "Explore Launchpad", path: "labs:/launchpad" } },
       { eyebrow: "Founding clients", title: "Be one of our first clients — and get our best people.", text: "We're taking a limited number of founding clients in each business, with launch pricing and direct founder access.", points: ["Launch pricing locked for 12 months", "A fixed-scope pilot before any bigger commitment", "A founder on your account"], img: "teamMeeting", chip: { icon: "handshake", label: "Founding client", sub: "Limited slots" }, cta: { label: "See the offer", path: "/founding-clients" } },
       { eyebrow: "AI-native, human-accountable", title: "AI does the heavy lifting. People sign off.", text: "AI moves the work; a named person signs it off.", points: ["AI agents with governed actions", "Human review on every deliverable", "Your data stays yours"], img: "serverAisle", chip: { icon: "shield", label: "Approved by your lead", sub: "Every AI action reviewed" }, cta: { label: "About Pinaka Play", path: "/about" } },
     ],
@@ -81,7 +81,7 @@ export const EXTRAS: Record<SiteKey, SiteExtras> = {
         { img: "packing", title: "D2C & e-commerce", text: "Order, stock and customer data that agree.", path: "/ai-infrastructure" },
         { img: "mobilePay", title: "Fintech", text: "Governed AI agents and data platforms.", path: "/ai-infrastructure" },
         { img: "kitchen", title: "Food & beverage", text: "Central kitchens, outlets and recipe costing.", path: "/erp" },
-        { img: "officeFloor", title: "Global companies", text: "AI teams and GCCs in India.", path: "/launchpad" },
+        { img: "officeFloor", title: "Global companies", text: "AI teams and GCCs with Launchpad.", path: "/launchpad" },
       ],
     },
     spotlights: [
@@ -157,7 +157,7 @@ export const EXTRAS: Record<SiteKey, SiteExtras> = {
         { img: "grocery", title: "Retail & FMCG", text: "Catalogue images and marketplace ads." },
         { img: "cameraShoot", title: "Product launches", text: "AI product shoots and launch campaigns." },
         { img: "creator", title: "Creator-led brands", text: "UGC-style ads and creator content." },
-        { img: "market", title: "Regional brands", text: "Ads in English and Indian languages." },
+        { img: "market", title: "Regional brands", text: "Ads in English and regional languages." },
       ],
     },
     spotlights: [

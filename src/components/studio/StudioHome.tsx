@@ -205,7 +205,7 @@ function StudioHomeContent() {
             ))}
           </div>
           <p className="mt-6 text-center text-[13px] text-mute">Not sure? <SiteLink href={CALENDLY_URL} className="font-semibold text-night underline underline-offset-2">Start with a free growth audit →</SiteLink></p>
-          <p className="mt-2 text-center text-[11.5px] text-mute">Prices exclude 18% GST. Ad spend is paid directly to the platforms.</p>
+          <p className="mt-2 text-center text-[11.5px] text-mute">Prices exclude applicable taxes. Ad spend is paid directly to the platforms.</p>
         </div>
       </section>
 

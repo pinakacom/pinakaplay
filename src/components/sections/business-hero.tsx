@@ -52,7 +52,7 @@ const HERO: Record<Site, Hero> = {
     cta: "Talk to an engineer",
     chips: [
       { icon: "bot", label: "AI agents" },
-      { icon: "globe", label: "GCC in India" },
+      { icon: "globe", label: "Global delivery" },
       { icon: "database-zap", label: "ERP" },
     ],
     tiles: [
@@ -259,7 +259,7 @@ function PatchSocket({ icon, label, tone, className = "" }: { icon: string; labe
 function LabsPatchbay({ main }: { main: string; light: string }) {
   const clip = "polygon(0 0, calc(100% - 42px) 0, 100% 42px, 100% 100%, 0 100%)";
   return (
-    <div role="img" aria-label="Pinaka Patchbay: AI infrastructure and open-source ERP plug into a product, operated by Launchpad in India.">
+    <div role="img" aria-label="Pinaka Patchbay: AI infrastructure and open-source ERP plug into a product, operated by Launchpad.">
       {/* Desktop patchbay */}
       <div className="relative hidden aspect-[3/2] w-full overflow-hidden rounded-[28px] md:block" style={{ background: main, clipPath: clip }}>
         <div aria-hidden="true" className="absolute inset-0 opacity-[0.10] [background-image:radial-gradient(#C7FFFF_1px,transparent_1px)] [background-size:22px_22px]" />
@@ -291,7 +291,7 @@ function LabsPatchbay({ main }: { main: string; light: string }) {
 
         <div className="absolute inset-x-0 bottom-0 flex h-[17%] items-center gap-3 bg-[#FFD9CC] px-7 text-night">
           <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-night text-ice"><Icon name="wrench" className="size-4" /></span>
-          <span className="text-[12.5px] font-semibold">Launchpad · AI pod in India</span>
+          <span className="text-[12.5px] font-semibold">Launchpad · AI pod</span>
           <span className="ml-auto text-[9px] font-bold uppercase tracking-[0.08em] text-night/55">Build · operate · transfer</span>
         </div>
       </div>
@@ -325,7 +325,7 @@ function LabsPatchbay({ main }: { main: string; light: string }) {
 
         <div className="relative mt-3 flex items-center gap-2 rounded-xl bg-[#FFD9CC] px-3 py-2.5 text-night">
           <Icon name="wrench" className="size-4 shrink-0" />
-          <span className="text-[11px] font-semibold">Launchpad · AI pod in India</span>
+          <span className="text-[11px] font-semibold">Launchpad · AI pod</span>
         </div>
       </div>
     </div>

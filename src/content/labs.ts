@@ -52,7 +52,7 @@ export const labs: SiteContent = {
         { label: "AI Infrastructure", icon: "cpu", title: "Take AI from pilot to production.", text: "LLM and GenAI deployment, data pipelines, MLOps, cloud and GPU setup, security and governance.", link: { label: "AI infrastructure", path: "/ai-infrastructure" }, rec: { title: "Add evaluation before launch", badge: "Recommended", current: { label: "Answer quality checked", value: "Manually" }, proposed: { label: "Proposed", value: "Automated evals" }, reason: "Automated tests on 200 real questions catch regressions before users do." } },
         { label: "ERP", icon: "boxes", title: "An ERP your team actually uses.", text: "Selection, implementation, data migration, integrations and AI add-ons on open-source or enterprise platforms.", link: { label: "ERP services", path: "/erp" }, rec: { title: "Automate purchase approvals", badge: "Quick win", current: { label: "Approval route", value: "WhatsApp" }, proposed: { label: "Proposed", value: "In-ERP workflow" }, reason: "Approvals in the ERP keep an audit trail and update stock commitments instantly." } },
         { label: "Product", icon: "layout", title: "From idea to shipped product.", text: "Product strategy, UX and UI, MVP builds, AI features and scale-up engineering.", link: { label: "Product services", path: "/product" }, rec: { title: "Cut MVP scope", badge: "Discovery output", current: { label: "Planned features", value: "24" }, proposed: { label: "Launch with", value: "7" }, reason: "Seven features cover the core job. Ship them, then let usage decide the rest." } },
-        { label: "Launchpad", icon: "rocket", title: "AI pods, nano GCCs and GCCs in India.", text: "Start with AI pods, grow into a nano GCC, then into your own GCC. We build, run and transfer.", link: { label: "Explore Launchpad", path: "/launchpad" }, rec: { title: "Start with an AI pod", badge: "Recommended", current: { label: "Hiring alone", value: "6+ months" }, proposed: { label: "With Launchpad", value: "Pod in weeks" }, reason: "Prove two use cases with a pod, then scale into a team without re-hiring." } },
+        { label: "Launchpad", icon: "rocket", title: "AI pods, nano GCCs and GCCs.", text: "Start with AI pods, grow into a nano GCC, then into your own GCC. We build, run and transfer.", link: { label: "Explore Launchpad", path: "/launchpad" }, rec: { title: "Start with an AI pod", badge: "Recommended", current: { label: "Hiring alone", value: "6+ months" }, proposed: { label: "With Launchpad", value: "Pod in weeks" }, reason: "Prove two use cases with a pod, then scale into a team without re-hiring." } },
       ],
     },
     diagram: {
@@ -117,13 +117,6 @@ export const labs: SiteContent = {
           { icon: "shield", title: "Security and governance", text: "Access, audit logs, residency and usage policies." },
           { icon: "scan-search", title: "Evaluation and guardrails", text: "Automated tests and safety checks before launch." },
         ] },
-        { type: "pillars", title: "Assess → Design → Deploy → Operate", intro: "The same four steps for every AI system we build.", items: [
-          { icon: "search", title: "Assess", text: "Use cases, data readiness, risks and cost." },
-          { icon: "layers", title: "Design", text: "Reference architecture and success metrics." },
-          { icon: "rocket", title: "Deploy", text: "Build, evaluate and roll out in stages." },
-          { icon: "gauge", title: "Operate", text: "Monitor quality, cost and usage every week." },
-        ] },
-        { type: "checklist", title: "Sample playbook: pilot to production in 8 weeks", intro: "A sample plan showing how we'd take a typical internal AI assistant live.", items: ["Weeks 1–2: data audit and evaluation set", "Weeks 2–3: retrieval pipeline and access control", "Weeks 3–5: model choice, prompts and guardrails", "Weeks 5–6: pilot with one team", "Week 7: fixes from real usage", "Week 8: rollout, monitoring and handover"], aside: { title: "This is a sample plan", text: "Real timelines depend on your data and systems. The assessment gives you a plan for your case." } },
         { type: "faq", items: [
           { q: "Hosted models or open models?", a: "Both have a place. We compare quality, cost and data requirements for your use case and often combine them." },
           { q: "Can it run in our own cloud?", a: "Yes. We deploy into your account so data never leaves your control." },
@@ -159,10 +152,6 @@ export const labs: SiteContent = {
           { icon: "truck", title: "Distribution", text: "Purchase, pricing tiers and credit control." },
           { icon: "briefcase", title: "Professional services", text: "Project costing, timesheets and billing." },
         ] },
-        { type: "faq", items: [
-          { q: "We already have an ERP. Can you fix it?", a: "Yes. Many projects are rescues: we audit what's there, fix the biggest gaps and get the team using it." },
-          { q: "Do you resell licences?", a: "We'll tell you the licence cost for each option. Where we can, you buy directly from the vendor." },
-        ] },
       ],
       cta: { title: "Get an ERP fit check.", sub: "Find the right platform and plan before you spend on licences." },
     },
@@ -179,24 +168,19 @@ export const labs: SiteContent = {
           { icon: "trending-up", title: "Scale-up engineering", text: "Performance, reliability and architecture for growth." },
           { icon: "users-round", title: "Dedicated squad", text: "A product team that works as part of yours." },
         ] },
-        { type: "table", title: "Ways to work with us", columns: ["Engagement", "What you get", "Best for"], rows: [
-          ["Discovery sprint", "User research, scope, prototype, estimate", "New ideas and unclear scope"],
-          ["MVP build", "A launched product in phases", "A validated idea ready to build"],
-          ["Dedicated squad", "PM, designer and engineers, monthly", "Ongoing product development"],
-        ] },
         { type: "checklist", title: "What a discovery sprint delivers", items: ["Problem and user interviews summary", "Prioritised feature list", "Clickable prototype of core flows", "Architecture and tech choices", "Phased plan and estimate", "Risks and open questions"] },
       ],
       cta: { title: "Book a discovery sprint.", sub: "Two weeks to a clear scope, a prototype and an estimate." },
     },
     {
       slug: "launchpad",
-      meta: { title: "Launchpad: AI Team & GCC Setup in India — Pinaka Labs", description: "Start with AI pods, grow into a nano GCC, then into your own GCC in India. Build, operate, transfer." },
-      hero: { eyebrow: "Pinaka Launchpad", titleA: "Your AI capability in India —", titleB: "pods, nano GCCs, GCCs.", intro: "We hire, run and transfer your India team — from one AI pod to a full GCC.", primary: { label: "Find your starting point", path: "/contact" }, secondary: { label: "How the handover works", path: "/how-we-work" } },
+      meta: { title: "Launchpad: AI Team & GCC Setup — Pinaka Labs", description: "AI pods, nano GCCs and GCCs. Build, operate, transfer." },
+      hero: { eyebrow: "Pinaka Launchpad", titleA: "Your AI capability —", titleB: "pods, nano GCCs, GCCs.", intro: "We hire, run and transfer your team — from one AI pod to a full Global Capability Centre.", primary: { label: "Find your starting point", path: "/contact" }, secondary: { label: "How the handover works", path: "/how-we-work" } },
       blocks: [
         { type: "stages", title: "Pick your stage", intro: "Most companies start small and grow. You can move up a stage without re-hiring.", items: [
           { name: "AI Pods", size: "3–5 people", time: "A few weeks", message: "Test it", who: "For companies trying their first AI use cases.", includes: ["ML / LLM engineers", "Use-case audit", "First pilot in production"] },
           { name: "Nano GCCs", size: "10–30 people", time: "A few months", message: "Scale it", who: "For companies with proven use cases to scale.", includes: ["Engineers, data, MLOps, AI PM", "Platform and tooling", "Delivery management"] },
-          { name: "GCCs", size: "50+ people, own entity", time: "Half a year", message: "Own it", who: "For global companies building an India centre.", includes: ["Entity, office, IT and security", "Leadership and team hiring", "Build-Operate-Transfer"] },
+          { name: "GCCs", size: "50+ people, own entity", time: "Half a year", message: "Own it", who: "For global companies building a delivery centre.", includes: ["Entity, office, IT and security", "Leadership and team hiring", "Build-Operate-Transfer"] },
         ] },
         { type: "features", title: "What we handle at every stage", cols: 3, items: [
           { icon: "user-check", title: "Hiring and assessment", text: "ML, LLM, data and MLOps engineers and AI product managers — technically assessed." },
@@ -209,20 +193,7 @@ export const labs: SiteContent = {
         { type: "table", title: "Engagement models", columns: ["Model", "How it works", "Best for"], rows: [
           ["Build-Operate-Transfer", "We build and run it, then hand it over to you. No lock-in.", "Companies that want to own the centre"],
           ["Managed", "We run the team or centre on an ongoing basis.", "Companies that want output, not operations"],
-          ["Advisory", "Strategy and setup guidance only.", "Companies with their own India team"],
-        ] },
-        { type: "steps", titleA: "Most GCCs add AI later.", highlight: "Yours starts with it.", intro: "Sample 12-month plan for an AI-first GCC.", items: [
-          { title: "Strategy (month 1)", text: "Goals, roles, city, entity options and budget." },
-          { title: "Setup (months 2–3)", text: "Entity, office, IT, security and payroll." },
-          { title: "Hiring (months 3–6)", text: "Leadership first, then teams in waves." },
-          { title: "Operate (months 6–12)", text: "Delivery, reporting and continuous improvement." },
-          { title: "Transfer (when you're ready)", text: "People, contracts and systems move to your entity." },
-        ] },
-        { type: "faq", items: [
-          { q: "What does a GCC cost?", a: "It depends on size, city and roles. We give you a line-by-line budget in the strategy phase." },
-          { q: "Who employs the team?", a: "Pinaka during build and operate, then your own entity after transfer — on terms agreed at the start." },
-          { q: "How is data kept secure?", a: "Team members work in your systems with your security policies, devices and access controls." },
-          { q: "How does the handover work?", a: "A transfer plan agreed upfront covers people, contracts, systems and knowledge, with a fixed transfer fee." },
+          ["Advisory", "Strategy and setup guidance only.", "Companies with their own delivery team"],
         ] },
       ],
       cta: { title: "Find your starting point.", sub: "A 30-minute call to choose between a pod, a team or a GCC." },
@@ -260,11 +231,6 @@ export const labs: SiteContent = {
           { icon: "lock", title: "Security and IP", text: "NDA by default. You own the code and documents we produce." },
           { icon: "target", title: "Fixed-price first step", text: "An assessment or pilot before any larger commitment." },
           { icon: "handshake", title: "No lock-in", text: "Full documentation and a clean handover whenever you want it." },
-        ] },
-        { type: "related", title: "Need more than tech?", items: [
-          { site: "books", title: "Finance operations for your new systems", text: "Bookkeeping and reporting that plug into your ERP.", path: "/" },
-          { site: "shop", title: "A commerce platform that connects", text: "Online, store and F&B on one stock count.", path: "/" },
-          { site: "studio", title: "Marketing on real revenue data", text: "Performance marketing that reads your actual sales.", path: "/" },
         ] },
       ],
     },
