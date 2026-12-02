@@ -9,7 +9,30 @@ import { ShopHeroDevices } from "./ShopHeroDevices";
 import { ShopPlatform } from "./ShopPlatform";
 import { ShopInsights } from "./ShopInsights";
 import { ShopPricing } from "./ShopPricing";
-import { resolve, CALENDLY_URL, asset } from "@/lib/sites";
+import { PartnerProgram, type PartnerProgramData } from "../sections/partner-program";
+import { resolve, CALENDLY_URL, CONTACT_EMAIL, asset } from "@/lib/sites";
+
+const PARTNERS: PartnerProgramData = {
+  eyebrow: "Partners",
+  titleA: "Grow with Pinaka Shop.",
+  titleB: "Bring stores online and to the counter.",
+  intro: "Set up, sell or integrate Pinaka Shop for D2C brands, retail stores and restaurants.",
+  types: [
+    { icon: "store", title: "Implementation", text: "Set up stores, POS, menus and catalogues for clients." },
+    { icon: "users", title: "Resellers and referrers", text: "IT vendors, consultants and CA firms who recommend us." },
+    { icon: "plug", title: "Integrations", text: "Payments, logistics and marketplaces that plug in." },
+    { icon: "briefcase", title: "Agencies", text: "Web, design and D2C agencies building on Shop." },
+  ],
+  steps: [
+    { title: "Apply", text: "Tell us who you serve." },
+    { title: "Get onboarded", text: "Training, demo store and sales kit." },
+    { title: "Grow together", text: "Shared leads and support." },
+  ],
+  primary: { label: "Become a partner", path: `mailto:${CONTACT_EMAIL}?subject=Pinaka%20Shop%20partner` },
+  secondary: { label: "Book a demo", path: CALENDLY_URL },
+  accent: "#0369A1",
+  tone: "paper",
+};
 
 function Head({ eyebrow, title, intro, center = false }: { eyebrow: string; title: string; intro?: string; center?: boolean }) {
   return (
@@ -210,6 +233,8 @@ function ShopHomeContent() {
           </div>
         </div>
       </section>
+
+      <PartnerProgram data={PARTNERS} />
 
       <div id="trust" data-nav-section="" className="scroll-mt-20">
         <Trust items={S.trust} title="Your business," highlight="your data." />

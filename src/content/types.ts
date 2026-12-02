@@ -51,6 +51,7 @@ export type Block =
   | { type: "table"; title: string; intro?: string; columns: string[]; rows: string[][]; note?: string }
   | { type: "pricing"; title: string; intro?: string; cols?: 2 | 4; plans: { name: string; price: string; priceUsd?: string; period?: string; note: string; features: string[]; cta: Link; featured?: boolean; badge?: string }[]; custom?: { title: string; text: string; cta: Link }; addons?: { name: string; text: string; tag: string }[]; note?: string }
   | { type: "faq"; title?: string; items: { q: string; a: string }[] }
+  | { type: "experts" }
   | { type: "form"; title: string; intro: string; fields: FormField[]; submit: string; aside: string[]; subject: string }
   | { type: "stages"; title: string; intro?: string; items: { name: string; size: string; time: string; message: string; who: string; includes: string[] }[] }
   | { type: "samples"; title: string; intro?: string; items: { tag: string; title: string; text: string; lines?: string[] }[] }

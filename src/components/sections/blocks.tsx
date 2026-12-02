@@ -8,6 +8,7 @@ import { Faq, NotchedCards, Steps } from "./home";
 import { SiteLink } from "../SiteLink";
 import { resolve, href, SITES, type SiteKey } from "@/lib/sites";
 import { detailAccent } from "@/lib/detail-accents";
+import { BooksExperts } from "../books/BooksExperts";
 
 export function PageHero({ data, site, chips }: { data: PageContent["hero"]; site: SiteKey; chips: Chip[] }) {
   const meta = SITES[site];
@@ -331,6 +332,8 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
     }
     case "faq":
       return <Faq items={b.items} title={b.title} />;
+    case "experts":
+      return <BooksExperts />;
     case "form":
       return (
         <section className={`section ${bg}`}>
