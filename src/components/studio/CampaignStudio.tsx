@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { STUDIO_PAGE as S } from "@/content/studio-page";
 import { SiteLink } from "../SiteLink";
@@ -5,11 +8,12 @@ import { Icon } from "../Icon";
 
 const C = S.campaignStudio;
 
-function SpendCard() {
+function SpendCard({ active }: { active: number }) {
   const { rows } = C.spend;
   const R = 46;
   const circumference = 2 * Math.PI * R;
   let offset = 0;
+  const current = rows[active] ?? rows[0];
 
   return (
     <div data-ci-in style={{ animationDelay: "0.1s" }} className="flex flex-col rounded-2xl border border-line bg-white p-4 shadow-[0_24px_50px_-40px_rgba(3,56,85,0.45)]">
@@ -20,10 +24,10 @@ function SpendCard() {
 
       <div className="mt-3 flex items-center gap-3">
         <div className="relative size-[118px] shrink-0 sm:size-[128px]">
-          <svg viewBox="0 0 120 120" className="size-full" role="img" aria-label="Sample spend split: Meta 45%, Google 30%, YouTube 15%, marketplaces 10%">
+          <svg viewBox="0 0 120 120" className="size-full" role="img" aria-label={`Sample spend split, ${current.name} ${current.value}% active`}>
             <circle cx="60" cy="60" r={R} fill="none" stroke="#EEF1F3" strokeWidth="16" />
             <g className="ci-donut">
-              {rows.map((r) => {
+              {rows.map((r, i) => {
                 const dash = (r.value / 100) * circumference;
                 const el = (
                   <circle
@@ -33,9 +37,9 @@ function SpendCard() {
                     r={R}
                     fill="none"
                     stroke={r.color}
-                    strokeWidth="16"
                     strokeDasharray={`${dash} ${circumference - dash}`}
                     strokeDashoffset={-offset}
+                    style={{ strokeWidth: i === active ? 26 : 18, transition: "stroke-width 250ms ease" }}
                   />
                 );
                 offset += dash;
@@ -43,30 +47,30 @@ function SpendCard() {
               })}
             </g>
           </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="font-sans text-[24px] font-extrabold leading-none tracking-[-0.03em] text-night">45%</span>
-            <span className="mt-0.5 text-[10px] font-semibold text-mute">Meta</span>
+          <div key={current.name} className="ci-swap absolute inset-0 flex flex-col items-center justify-center text-center">
+            <span className="font-sans text-[24px] font-extrabold leading-none tracking-[-0.03em] text-night">{current.value}%</span>
+            <span className="mt-0.5 line-clamp-1 max-w-[72px] text-[9.5px] font-semibold leading-3 text-mute">{current.name}</span>
           </div>
         </div>
 
         <ul className="flex min-w-0 flex-1 flex-col gap-1">
-          {rows.map((r) => (
-            <li key={r.name} className="flex items-center gap-2 text-[11.5px]">
+          {rows.map((r, i) => (
+            <li key={r.name} className={`flex items-center gap-2 rounded px-1 text-[11.5px] transition-colors ${i === active ? "bg-frame font-semibold text-night" : "text-night"}`}>
               <span className="size-2 shrink-0 rounded-full" style={{ background: r.color }} />
-              <span className="truncate text-night">{r.name}</span>
-              <span className="ml-auto font-mono font-semibold text-night">{r.value}%</span>
+              <span className="truncate">{r.name}</span>
+              <span className="ml-auto font-mono font-semibold">{r.value}%</span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="mt-3 flex items-start gap-2 rounded-lg bg-frame px-2.5 py-2 text-[10.5px] leading-4 text-night">
+      <div key={`${current.name}-insight`} className="ci-swap mt-3 flex items-start gap-2 rounded-lg bg-frame px-2.5 py-2 text-[10.5px] leading-4 text-night">
         <Icon name="lightbulb" className="mt-0.5 size-3.5 shrink-0 text-ocean" />
-        <span><span className="font-semibold">Insight:</span> {C.spend.insight}</span>
+        <span><span className="font-semibold">Insight:</span> {current.insight}</span>
       </div>
-      <div className="mt-1.5 flex items-center gap-2 rounded-lg bg-night px-2.5 py-2 text-[10.5px] leading-4 text-white">
+      <div key={`${current.name}-action`} className="ci-swap mt-1.5 flex items-center gap-2 rounded-lg bg-night px-2.5 py-2 text-[10.5px] leading-4 text-white">
         <Icon name="target" className="size-3.5 shrink-0 text-ice" />
-        <span className="flex-1"><span className="font-semibold">Action:</span> {C.spend.action}</span>
+        <span className="flex-1"><span className="font-semibold">Action:</span> {current.action}</span>
         <span className="shrink-0 rounded-full bg-[#0F9D7A] px-1.5 py-0.5 text-[8px] font-bold uppercase tracking-[0.08em] text-white">Live</span>
       </div>
     </div>
@@ -74,8 +78,38 @@ function SpendCard() {
 }
 
 export function CampaignStudio() {
+  const rows = C.spend.rows;
+  const [active, setActive] = useState(0);
+  const [reset, setReset] = useState(0);
+  const [shown, setShown] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const ref = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setShown(true);
+      setVisible(entry.isIntersecting);
+    }, { threshold: 0.2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setActive((a) => (a + 1) % rows.length), 3000);
+    return () => window.clearInterval(id);
+  }, [visible, reset, rows.length]);
+
+  const pick = (i: number) => {
+    setActive(i);
+    setReset((r) => r + 1);
+  };
+
   return (
-    <section id="campaign-studio" data-nav-section="campaign-studio" className="ci-stage reveal section scroll-mt-20 border-t border-line bg-paper">
+    <section ref={ref} id="campaign-studio" data-nav-section="campaign-studio" className={`ci-stage section scroll-mt-20 border-t border-line bg-paper ${shown ? "is-in" : ""} ${visible ? "" : "io-out"}`}>
       <div className="container-x">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -95,12 +129,14 @@ export function CampaignStudio() {
         </div>
 
         {/* Plan · spend · channels */}
-        <div className="mt-10 grid items-start gap-4 lg:grid-cols-[0.95fr_1.1fr_0.95fr]">
+        <div className="relative mt-10 grid items-start gap-4 lg:grid-cols-[0.95fr_1.1fr_0.95fr]">
+          <span aria-hidden="true" className="ci-flow absolute left-[31.8%] top-1/2 hidden h-0.5 w-4 lg:block" />
+          <span aria-hidden="true" className="ci-flow absolute right-[31.8%] top-1/2 hidden h-0.5 w-4 lg:block" />
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">{C.plan.label}</p>
             <ul className="mt-3 flex flex-col gap-2">
               {C.plan.items.map((p, i) => (
-                <li key={p.title} data-ci-in style={{ animationDelay: `${0.12 + i * 0.06}s` }} className="flex items-start gap-3 rounded-xl border border-line bg-white p-3">
+                <li key={p.title} data-ci-in style={{ animationDelay: `${0.08 * i}s` }} className="flex items-start gap-3 rounded-xl border border-line bg-white p-3">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ice text-night"><Icon name={p.icon} className="size-4" /></span>
                   <div>
                     <p className="text-[13px] font-semibold leading-5 text-night">{p.title}</p>
@@ -111,18 +147,26 @@ export function CampaignStudio() {
             </ul>
           </div>
 
-          <SpendCard />
+          <SpendCard active={active} />
 
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">{C.run.label}</p>
             <ul className="mt-3 flex flex-col gap-2">
               {C.run.items.map((r, i) => (
-                <li key={r.name} data-ci-in style={{ animationDelay: `${0.16 + i * 0.06}s` }} className="flex items-start gap-3 rounded-xl border border-line bg-white p-3">
-                  <span className="mt-0.5 size-2.5 shrink-0 rounded-full" style={{ background: r.color }} />
-                  <div>
-                    <p className="text-[13px] font-semibold leading-5 text-night">{r.name}</p>
-                    <p className="text-[11.5px] leading-4 text-slate">{r.text}</p>
-                  </div>
+                <li key={r.name} data-ci-in style={{ animationDelay: `${0.16 + i * 0.06}s` }}>
+                  <button
+                    type="button"
+                    onClick={() => pick(i)}
+                    aria-pressed={i === active}
+                    className={`flex w-full items-start gap-3 rounded-xl border bg-white p-3 text-left transition-all duration-300 hover:border-night/25 ${i === active ? "shadow-[0_12px_26px_-20px_rgba(3,56,85,0.55)]" : "border-line"}`}
+                    style={{ borderColor: i === active ? r.color : undefined, transform: i === active ? "translateX(-4px)" : undefined }}
+                  >
+                    <span className="mt-0.5 size-2.5 shrink-0 rounded-full" style={{ background: r.color }} />
+                    <div>
+                      <p className="text-[13px] font-semibold leading-5 text-night">{r.name}</p>
+                      <p className="text-[11.5px] leading-4 text-slate">{r.text}</p>
+                    </div>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -132,7 +176,7 @@ export function CampaignStudio() {
         {/* Two lenses */}
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
           {C.lenses.map((l, i) => (
-            <div key={l.title} data-ci-in style={{ animationDelay: `${0.1 + i * 0.1}s` }} className={`rounded-2xl p-5 ${l.tone === "peach" ? "bg-[#FFE9E1]" : "bg-[#EAF8FB]"}`}>
+            <div key={l.title} data-ci-in style={{ animationDelay: `${0.05 + i * 0.1}s` }} className={`rounded-2xl p-5 ${l.tone === "peach" ? "bg-[#FFE9E1]" : "bg-[#EAF8FB]"}`}>
               <div className="flex items-start gap-3">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-night"><Icon name={l.icon} className="size-5" /></span>
                 <div>
@@ -160,7 +204,7 @@ export function CampaignStudio() {
           <p className="eyebrow text-mute">{C.funnel.label}</p>
           <div className="mt-3 grid gap-3 md:grid-cols-3">
             {C.funnel.items.map((f, i) => (
-              <article key={f.title} data-ci-in style={{ animationDelay: `${0.08 * i}s` }} className="relative overflow-hidden rounded-2xl border border-line bg-white p-4">
+              <article key={f.title} data-ci-in style={{ animationDelay: `${[0.05, 0.15, 0.25][i] ?? 0}s` }} className="relative overflow-hidden rounded-2xl border border-line bg-white p-4">
                 <span className="absolute inset-x-0 top-0 h-1" style={{ background: f.tone === "night" ? "#033855" : f.tone === "coral" ? "#F26B4E" : "#008173" }} />
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="flex items-baseline gap-2">
@@ -307,7 +351,7 @@ export function CampaignStudio() {
           <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">{C.whatWeTest.label}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {C.whatWeTest.items.map((t, i) => (
-              <article key={t.title} data-ci-in style={{ animationDelay: `${0.06 * i}s` }} className="rounded-2xl border border-line bg-white p-4">
+              <article key={t.title} data-ci-in style={{ animationDelay: `${0.08 * i}s` }} className="rounded-2xl border border-line bg-white p-4">
                 <span className="flex size-9 items-center justify-center rounded-lg bg-[#EAF8FB] text-ocean"><Icon name={t.icon} className="size-4" /></span>
                 <h3 className="mt-3 text-[15px] leading-5 text-night">{t.title}</h3>
                 <p className="mt-1 text-[11.5px] leading-4 text-slate">{t.text}</p>

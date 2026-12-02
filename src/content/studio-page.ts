@@ -129,13 +129,12 @@ export const STUDIO_PAGE = {
     spend: {
       title: "Spend by channel",
       note: "This month · sample",
-      insight: "UGC hook B holds 46% past 3s",
-      action: "Scale hook B, pause 3 losers",
       rows: [
-        { name: "Meta", value: 45, color: "#033855" },
-        { name: "Google", value: 30, color: "#F26B4E" },
-        { name: "YouTube", value: 15, color: "#E8A33D" },
-        { name: "Marketplaces", value: 10, color: "#008173" },
+        { name: "Meta", value: 45, color: "#033855", insight: "UGC hook B holds 46% past 3s", action: "Scale hook B, pause 3 losers" },
+        { name: "Google", value: 30, color: "#F26B4E", insight: "Search converts 2.1× better than PMax", action: "Move 10% of PMax to Search" },
+        { name: "YouTube", value: 15, color: "#E8A33D", insight: "Shorts CPA is 31% below static", action: "Double Shorts testing" },
+        { name: "Marketplaces", value: 7, color: "#008173", insight: "Flipkart ads beat Amazon on ROAS", action: "Shift 5% to Flipkart" },
+        { name: "Quick-commerce", value: 3, color: "#7E97A2", insight: "Blinkit orders peak 8–10 pm", action: "Daypart ads to the evening" },
       ],
     },
     plan: {
@@ -244,9 +243,9 @@ export const STUDIO_PAGE = {
       sub: "From everyone, to the people most likely to buy.",
       rows: [
         { label: "All shoppers in your market", value: "2.4M", width: "100%" },
-        { label: "Match your best buyers (lookalikes)", value: "180K", width: "42%" },
-        { label: "Showing buying intent", value: "22K", width: "24%" },
-        { label: "Bought from you", value: "1,240", width: "8%" },
+        { label: "Match your best buyers (lookalikes)", value: "180K", width: "62%" },
+        { label: "Showing buying intent", value: "22K", width: "36%" },
+        { label: "Bought from you", value: "1,240", width: "16%" },
       ],
       signalsLabel: "Signals we use",
       signals: ["Past purchases", "Basket size", "City & pincode", "Time of day", "Ad engagement", "WhatsApp replies"],
