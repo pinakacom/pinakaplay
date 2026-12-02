@@ -6,6 +6,7 @@ import { Icon } from "../Icon";
 import { Faq } from "../sections/home";
 import { StudioHeroDashboard } from "./StudioHeroDashboard";
 import { StudioWorkGrid } from "./StudioWorkGrid";
+import { CampaignStudio } from "./CampaignStudio";
 import { CALENDLY_URL, PARENT, asset, resolve } from "@/lib/sites";
 
 function Head({ eyebrow, title, intro, center = false }: { eyebrow: string; title: string; intro?: string; center?: boolean }) {
@@ -110,6 +111,9 @@ function StudioHomeContent() {
           </div>
         </div>
       </section>
+
+      {/* Campaign Studio */}
+      <CampaignStudio />
 
       {/* Work */}
       <section id="work" data-nav-section="work" className="section scroll-mt-20 bg-paper">
