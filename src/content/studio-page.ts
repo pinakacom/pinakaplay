@@ -95,7 +95,7 @@ export const STUDIO_PAGE = {
       name: "Starter",
       price: "₹9,999",
       note: "Creatives only.",
-      features: ["12 stills · 4 videos", "Meta or Google ads", "Brand kit + human review", "No expiry"],
+      features: ["12 stills · 4 videos", "Ad-ready 4:5 and 9:16 formats", "Brand kit + human review", "No expiry"],
       cta: { label: "Start with Starter", path: CALENDLY_URL },
     },
     {
