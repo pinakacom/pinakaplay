@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 
 const sections = {
   labs: ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"],
-  shop: ["why-switch", "platform", "who-its-for", "compare", "pricing"],
+  shop: ["why-switch", "platform", "customer-insights", "compare", "pricing"],
   studio: ["services", "work", "pricing", "faq"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries"],
 };
@@ -17,7 +17,7 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes(`href="#${id}"`), `${site}: missing #${id} navigation`);
     assert.ok(html.includes(`data-nav-section="${id}"`), `${site}: missing #${id} scroll marker`);
   }
-  const unlisted = site === "labs" ? ["process", "pricing", "trust", "questions"] : site === "shop" ? ["switching", "trust", "faq", "demo"] : site === "studio" ? ["growth-audit", "creative-audit", "trust"] : site === "books" ? ["overview", "trust", "questions"] : ["overview", "process", "proof", "trust", "questions"];
+  const unlisted = site === "labs" ? ["process", "pricing", "trust", "questions"] : site === "shop" ? ["who-its-for", "switching", "trust", "faq", "demo"] : site === "studio" ? ["growth-audit", "creative-audit", "trust"] : site === "books" ? ["overview", "trust", "questions"] : ["overview", "process", "proof", "trust", "questions"];
   for (const id of unlisted) {
     assert.ok(html.includes(`id="${id}"`), `${site}: missing unlisted #${id} content`);
   }
@@ -52,14 +52,14 @@ for (const vendor of ["Odoo", "NetSuite", "SAP Business One", "Zoho", "Dynamics"
 assert.ok(!labsHtml.includes("Industries and what matters to them"), "labs: ERP industry table still present");
 
 const shopHtml = readFileSync("out/shop/index.html", "utf8");
-for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS and operations, all connected.", "Stop paying extra to sell.", "₹1,799", "₹4,999", "Custom pricing", "Get started", "Talk to us", "Included in every plan", "Compare all features", "$ USD", "₹499/mo", "$9/mo", "Book a free demo", "Questions merchants ask us", "Book my demo", "0% platform fee", "AI: restock 24 units", "Order paid"]) {
+for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS and operations, all connected.", "Stop paying extra to sell.", "Launch Store", "Customer Insights", "₹1,799", "₹4,999", "Custom pricing", "Get started", "Talk to us", "Included in every plan", "Compare all features", "$ USD", "₹499/mo", "$9/mo", "Book a free demo", "Questions merchants ask us", "Book my demo", "0% platform fee", "AI: restock 24 units", "Order paid", "Know who buys.", "Target who will.", "A playbook for every market", "Only opted-in customers"]) {
   assert.ok(shopHtml.includes(text), `shop: missing page content: ${text}`);
 }
 assert.ok(shopHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "shop: Calendly CTA missing");
 for (const id of ["features", "solutions", "solutions-d2c", "solutions-retail", "solutions-food-and-beverage", "integrations", "early-access", "demo"]) {
   assert.ok(shopHtml.includes(`id="${id}"`), `shop: missing legacy anchor #${id}`);
 }
-const shopNavOrder = ["why-switch", "platform", "who-its-for", "compare", "pricing"].map((id) => shopHtml.indexOf(`href="#${id}"`));
+const shopNavOrder = ["why-switch", "platform", "customer-insights", "compare", "pricing"].map((id) => shopHtml.indexOf(`href="#${id}"`));
 assert.ok(shopNavOrder.every((at, i) => at > -1 && (i === 0 || at > shopNavOrder[i - 1])), "shop: header sections out of order");
 
 const studioHtml = readFileSync("out/studio/index.html", "utf8");

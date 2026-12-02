@@ -1,6 +1,6 @@
 import { ArrowRight, Check } from "lucide-react";
 import type { Block, Chip, PageContent } from "@/content/types";
-import { FloatChip, Photo } from "./visuals";
+import { FloatChip } from "./visuals";
 import { HeroGraphic } from "./hero-graphic";
 import { Icon, IconTile } from "../Icon";
 import { LeadForm } from "../forms/LeadForm";
@@ -107,28 +107,17 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
                 return (
                   <article
                     key={it.title}
-                    className="reveal group overflow-hidden rounded-2xl border border-line bg-white"
+                    className="reveal rounded-2xl border border-line bg-white p-6"
                     style={{ transitionDelay: `${(i % 3) * 80}ms` }}
                   >
-                    {it.img && (
-                      <div className="aspect-[4/3] overflow-hidden bg-shell">
-                        <Photo
-                          k={it.img}
-                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                          className="transition-transform duration-700 group-hover:scale-105"
-                        />
-                      </div>
-                    )}
-                    <div className="px-5 pb-5">
-                      <span
-                        className={`inline-flex size-11 items-center justify-center rounded-xl border border-white/80 shadow-[0_8px_20px_-12px_rgba(3,56,85,0.45)] ${it.img ? "relative z-10 -mt-6" : "mb-4"}`}
-                        style={{ background: accent.bg, color: accent.ink }}
-                      >
-                        <Icon name={it.icon ?? "building"} className="size-5" />
-                      </span>
-                      <h3 className="mt-4 text-[20px] leading-7 text-night">{it.title}</h3>
-                      <p className="mt-1.5 text-[14px] leading-6 text-slate">{it.text}</p>
-                    </div>
+                    <span
+                      className="inline-flex size-14 items-center justify-center rounded-2xl"
+                      style={{ background: accent.bg, color: accent.ink }}
+                    >
+                      <Icon name={it.icon ?? "building"} className="size-7" />
+                    </span>
+                    <h3 className="mt-5 text-[20px] leading-7 text-night">{it.title}</h3>
+                    <p className="mt-1.5 text-[14px] leading-6 text-slate">{it.text}</p>
                   </article>
                 );
               })}
