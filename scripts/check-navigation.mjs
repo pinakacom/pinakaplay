@@ -115,7 +115,7 @@ assert.ok(studioNavOrder.every((at, i) => at > -1 && (i === 0 || at > studioNavO
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");
 assert.ok(!booksHtml.includes("Finance operations, handled."), "books: removed F&A offering copy still present");
-for (const text of ["Free consultation", "₹7,999", "₹14,999", "INR", "USD", "Scale", "priced to your scope", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team", "Qualified people behind your numbers.", "Join Pinaka Books."]) {
+for (const text of ["Free consultation", "₹7,999", "₹14,999", "INR", "USD", "Scale", "priced to your scope", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team", "Qualified people behind your numbers.", "Join Pinaka Books.", "Talk to us"]) {
   assert.ok(booksHtml.includes(text), `books: missing pricing content: ${text}`);
 }
 assert.ok(!booksHtml.includes("39,999") && !booksHtml.includes("1,299"), "books: old Scale price still present");

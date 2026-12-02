@@ -273,6 +273,13 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
           <div className="container-x">
             <Head title={b.title} intro={b.intro} center />
             <PricingPlans plans={b.plans} site={site} cols={b.cols} />
+            {b.talk && (
+              <div className="mt-6 flex justify-center">
+                <SiteLink href={resolve(b.talk.path, site)} className="link-arrow text-[13px] text-night">
+                  <Icon name="message" className="size-4" /> {b.talk.label} on WhatsApp
+                </SiteLink>
+              </div>
+            )}
             {b.custom && (
               <div className="mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-line bg-white p-6 md:flex-row md:items-center">
                 <div className="max-w-[620px]">
