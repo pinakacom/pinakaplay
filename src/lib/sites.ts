@@ -21,7 +21,7 @@ export const CALENDLY_URL = "https://calendly.com/rs-pinakaintelligence/30min";
 export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
   labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work", "contact"],
   shop: ["why-switch", "platform", "who-its-for", "compare", "pricing", "features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "integrations", "early-access", "demo"],
-  studio: ["ai-content", "performance", "engagement", "growth-loop", "packs", "samples", "pricing", "audit"],
+  studio: ["services", "work", "pricing", "faq", "growth-audit", "creative-audit"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
 };
 
@@ -31,6 +31,18 @@ export function sectionFor(site: SiteKey, path: string): string | undefined {
   const slug = path.replace(/^\/|\/$/g, "");
   // Retired F&A offering: keep old links landing at the nearest surviving service.
   if (site === "books" && slug === "finance-accounting") return "bookkeeping";
+  if (site === "studio") {
+    const legacy: Record<string, string> = {
+      "ai-content": "services",
+      performance: "services",
+      engagement: "services",
+      "growth-loop": "services",
+      packs: "pricing",
+      samples: "work",
+      audit: "growth-audit",
+    };
+    if (legacy[slug]) return legacy[slug];
+  }
   return BUSINESS_SECTIONS[site].includes(slug) ? sectionId(slug) : undefined;
 }
 
@@ -156,15 +168,14 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     accentTint: "#CFF7FC",
     description: "AI-native content, social, performance marketing and customer journeys — measured on real revenue.",
     nav: [
-      { label: "Content", path: "studio:/ai-content" },
-      { label: "Performance", path: "studio:/performance" },
-      { label: "Engagement", path: "studio:/engagement" },
-      { label: "Growth Loop", path: "studio:/growth-loop" },
-      { label: "Packs", path: "studio:/packs" },
+      { label: "Services", path: "studio:/services" },
+      { label: "Work", path: "studio:/work" },
+      { label: "Pricing", path: "studio:/pricing" },
+      { label: "FAQ", path: "studio:/faq" },
     ],
     primaryCta: { label: "Free growth audit", path: CALENDLY_URL },
-    secondaryCta: { label: "Get free samples", path: "studio:/audit" },
-    announcement: { text: "Send us one product. Get 3–5 AI ad creatives free, before you sign anything.", label: "Get free samples", site: "studio", path: "/audit" },
+    secondaryCta: { label: "Creative strategy audit", path: "studio:/creative-audit" },
+    announcement: { text: "Free growth audit: find where your ad money is leaking.", label: "Book audit", site: "studio", path: CALENDLY_URL },
   },
   books: {
     key: "books",

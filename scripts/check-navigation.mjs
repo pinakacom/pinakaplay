@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 const sections = {
   labs: ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"],
   shop: ["why-switch", "platform", "who-its-for", "compare", "pricing"],
-  studio: ["ai-content", "performance", "engagement", "growth-loop", "packs"],
+  studio: ["services", "work", "pricing", "faq"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries"],
 };
 
@@ -17,12 +17,12 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes(`href="#${id}"`), `${site}: missing #${id} navigation`);
     assert.ok(html.includes(`data-nav-section="${id}"`), `${site}: missing #${id} scroll marker`);
   }
-  const unlisted = site === "labs" ? ["process", "pricing", "trust", "questions"] : site === "shop" ? ["switching", "trust", "faq", "demo"] : site === "studio" ? ["trust", "faq", "audit", "samples", "pricing"] : ["overview", "process", "proof", "trust", "questions"];
+  const unlisted = site === "labs" ? ["process", "pricing", "trust", "questions"] : site === "shop" ? ["switching", "trust", "faq", "demo"] : site === "studio" ? ["growth-audit", "creative-audit", "trust"] : ["overview", "process", "proof", "trust", "questions"];
   for (const id of unlisted) {
     assert.ok(html.includes(`id="${id}"`), `${site}: missing unlisted #${id} content`);
   }
   assert.ok(html.includes("data-nav-section=\"\""), `${site}: no unlisted scroll markers`);
-  assert.ok(html.includes("<form"), `${site}: missing lead form`);
+  if (site !== "studio") assert.ok(html.includes("<form"), `${site}: missing lead form`);
   assert.ok(html.includes('aria-label="Main"'), `${site}: missing header section menu`);
   assert.ok(!html.includes('aria-label="On this page"'), `${site}: floating section menu still present`);
   if (site !== "shop" && site !== "studio") {
@@ -63,13 +63,15 @@ const shopNavOrder = ["why-switch", "platform", "who-its-for", "compare", "prici
 assert.ok(shopNavOrder.every((at, i) => at > -1 && (i === 0 || at > shopNavOrder[i - 1])), "shop: header sections out of order");
 
 const studioHtml = readFileSync("out/studio/index.html", "utf8");
-for (const text of ["Content that stops the scroll.", "Packs with no expiry", "₹9,999", "₹19,999", "Scale", "Custom", "Questions brands ask us", "Get my free audit", "Free growth audit"]) {
+for (const text of ["Content that stops the scroll.", "Campaigns that pay back.", "Built for brands that sell.", "Packs with no expiry.", "Where is your ad money leaking?", "Are your ads boring buyers?", "₹9,999", "₹19,999", "Free growth audit"]) {
   assert.ok(studioHtml.includes(text), `studio: missing page content: ${text}`);
 }
-for (const id of ["samples", "pricing", "audit"]) {
-  assert.ok(studioHtml.includes(`id="${id}"`), `studio: missing legacy anchor #${id}`);
+for (const id of ["growth-audit", "creative-audit", "pricing"]) {
+  assert.ok(studioHtml.includes(`id="${id}"`), `studio: missing section #${id}`);
 }
 assert.ok(studioHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "studio: Calendly CTA missing");
+const studioNavOrder = ["services", "work", "pricing", "faq"].map((id) => studioHtml.indexOf(`href="#${id}"`));
+assert.ok(studioNavOrder.every((at, i) => at > -1 && (i === 0 || at > studioNavOrder[i - 1])), "studio: header sections out of order");
 
 const booksHtml = readFileSync("out/books/index.html", "utf8");
 assert.ok(!booksHtml.includes('id="finance-accounting"'), "books: removed F&A section still present");

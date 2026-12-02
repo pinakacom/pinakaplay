@@ -38,11 +38,12 @@ export function GroupSwitcher({ site }: { site: SiteKey }) {
 
 export function AnnouncementBar({ site }: { site: SiteKey }) {
   const a = SITES[site].announcement;
+  const dark = site === "studio";
   return (
-    <div className="bg-ice text-night">
+    <div className={dark ? "bg-[#0E7490] text-white" : "bg-ice text-night"}>
       <div className="container-x flex min-h-9 flex-wrap items-center justify-center gap-x-3 gap-y-1 py-1.5 text-center text-[13px]">
         <span>{a.text}</span>
-        <SiteLink href={href(a.site, a.path)} className="link-arrow text-[13px] underline-offset-2 hover:underline">
+        <SiteLink href={href(a.site, a.path)} className={`link-arrow text-[13px] underline-offset-2 hover:underline ${dark ? "text-ice" : ""}`}>
           {a.label} <ArrowRight className="size-3.5" aria-hidden="true" />
         </SiteLink>
       </div>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { SiteLink } from "../SiteLink";
+import { Icon } from "../Icon";
 import { resolve, SITES, PARENT, type SiteKey } from "@/lib/sites";
 import { SECTION_CHANGE_EVENT } from "../sections/section-nav";
 
@@ -81,6 +82,7 @@ export function Nav({ site }: { site: SiteKey }) {
             </div>
           ) : (
             <SiteLink href={resolve(meta.primaryCta.path, site)} className="btn-dark">
+              {site === "studio" && <Icon name="calendar" className="size-4" />}
               <span className="hidden sm:inline">{meta.primaryCta.label}</span>
               <span className="sm:hidden">Book</span>
             </SiteLink>

@@ -6,6 +6,8 @@ import {
   Utensils, Wallet, Workflow, Wrench, Zap, Compass, Heart, Layout, Smartphone, Plug, Briefcase, Scale, MapPin,
   Bot, BrainCircuit, WandSparkles, DatabaseZap, ServerCog, CloudCog, Blocks, GitBranch, ScanSearch,
   PlugZap, UsersRound, ChartNoAxesCombined, PanelsTopLeft, UserRoundCheck, SearchCheck, Percent, WifiOff, Tag, Eye,
+  IndianRupee, Infinity as InfinityIcon, Camera, Coffee, Palette, Repeat, Magnet, Trophy, Map, Lightbulb,
+  FolderCheck,
   type LucideIcon,
 } from "lucide-react";
 
@@ -24,7 +26,9 @@ const ICONS: Record<string, LucideIcon> = {
   "server-cog": ServerCog, "cloud-cog": CloudCog, blocks: Blocks, "git-branch": GitBranch,
   "scan-search": ScanSearch, "plug-zap": PlugZap, "users-round": UsersRound, "chart-combined": ChartNoAxesCombined,
   panels: PanelsTopLeft, "user-check": UserRoundCheck, "search-check": SearchCheck,
-  percent: Percent, "wifi-off": WifiOff, tag: Tag, eye: Eye,
+  percent: Percent, "wifi-off": WifiOff, tag: Tag, eye: Eye, "indian-rupee": IndianRupee, infinity: InfinityIcon,
+  camera: Camera, coffee: Coffee, palette: Palette, repeat: Repeat, magnet: Magnet, trophy: Trophy, map: Map,
+  lightbulb: Lightbulb, "folder-check": FolderCheck,
 };
 
 export function Icon({ name, className = "size-[18px]", strokeWidth = 1.75 }: { name: string; className?: string; strokeWidth?: number }) {

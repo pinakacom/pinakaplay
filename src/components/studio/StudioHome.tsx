@@ -1,13 +1,12 @@
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Calendar, Check, Target } from "lucide-react";
 import { STUDIO_PAGE as S } from "@/content/studio-page";
 import { SiteShell } from "../layout/SiteShell";
 import { SiteLink } from "../SiteLink";
 import { Icon } from "../Icon";
 import { Faq } from "../sections/home";
-import { Photo } from "../sections/visuals";
-import { LeadForm } from "../forms/LeadForm";
-import { StudioHeroPreview } from "./StudioHeroPreview";
-import { CALENDLY_URL, resolve } from "@/lib/sites";
+import { StudioHeroDashboard } from "./StudioHeroDashboard";
+import { StudioWorkGrid } from "./StudioWorkGrid";
+import { CALENDLY_URL, PARENT, asset, resolve } from "@/lib/sites";
 
 function Head({ eyebrow, title, intro, center = false }: { eyebrow: string; title: string; intro?: string; center?: boolean }) {
   return (
@@ -19,147 +18,178 @@ function Head({ eyebrow, title, intro, center = false }: { eyebrow: string; titl
   );
 }
 
-function ServiceCard({ service, wide = false }: { service: (typeof S.services)[number]; wide?: boolean }) {
-  const cardId = service.id === "ai-content" ? "content-studio" : service.id === "audit" ? "audit-service" : service.id;
-  return (
-    <article id={cardId} data-nav-section={service.id === "performance" || service.id === "engagement" ? service.id : undefined} className={`rounded-2xl border border-line bg-white p-6 ${wide ? "md:col-span-2" : ""}`}>
-      <div className="flex items-start justify-between gap-4">
-        <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name={service.icon} className="size-6" /></span>
-        <span className="font-mono text-[12px] font-bold text-ocean">{service.number}</span>
-      </div>
-      <h3 className="mt-5 text-[22px] leading-7 text-night">{service.title}</h3>
-      <p className="mt-2 text-[14px] font-medium text-slate">{service.text}</p>
-      <ul className={`mt-5 grid gap-2 ${wide ? "md:grid-cols-2" : ""}`}>
-        {service.points.map((p) => (
-          <li key={p} className="flex items-start gap-2 text-[13px] text-night"><Check className="mt-0.5 size-3.5 shrink-0 text-up" strokeWidth={2.5} /> {p}</li>
-        ))}
-      </ul>
-    </article>
-  );
-}
-
 function StudioHomeContent() {
   return (
     <>
+      {/* Hero */}
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#EAF8FB_0%,#FFFFFF_100%)]">
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 size-[560px] rounded-full bg-[#7EE7FF] opacity-25 blur-[100px]" />
-        <div className="container-x relative grid items-center gap-12 py-16 lg:grid-cols-[1.02fr_0.98fr] lg:py-24">
+        <div className="container-x relative grid items-center gap-10 py-14 lg:grid-cols-[0.92fr_1.08fr] lg:py-20">
           <div>
-            <span className="eyebrow text-ocean">{S.hero.eyebrow}</span>
-            <h1 className="h-display mt-4 max-w-[700px] text-night">{S.hero.titleA} <span className="text-mute">{S.hero.titleB}</span></h1>
-            <p className="mt-5 max-w-[560px] text-[17px] text-slate">{S.hero.intro}</p>
-            <div className="mt-7 flex flex-wrap items-center gap-5">
-              <SiteLink href={resolve(S.hero.primary.path, "studio")} className="btn-dark h-11 px-5">{S.hero.primary.label} <ArrowRight className="size-4" /></SiteLink>
-              <SiteLink href={resolve(S.hero.secondary.path, "studio")} className="link-arrow text-night">{S.hero.secondary.label} <ArrowRight className="size-4" /></SiteLink>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-ocean shadow-[0_4px_14px_-8px_rgba(3,56,85,0.45)]">
+              <Icon name="sparkles" className="size-4 text-night" strokeWidth={1.8} />
+              {S.hero.eyebrow}
+            </span>
+            <h1 className="mt-5 max-w-[620px] text-[42px] font-extrabold leading-[1.02] tracking-[-0.04em] text-night sm:text-[52px] lg:text-[54px]">
+              {S.hero.titleA} <span className="text-[#F26B4E]">{S.hero.titleB}</span>
+            </h1>
+            <p className="mt-5 max-w-[520px] text-[17px] font-medium text-slate md:text-[19px]">{S.hero.intro}</p>
+            <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:flex-nowrap sm:items-center sm:gap-2.5">
+              <SiteLink href={resolve(S.hero.primary.path, "studio")} className="btn-dark h-12 rounded-xl px-4 text-[13.5px]">
+                <Calendar className="size-4" /> {S.hero.primary.label}
+              </SiteLink>
+              <SiteLink href={S.hero.secondary.path} className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border border-night/15 bg-white px-4 text-[13px] font-semibold text-night transition-colors hover:border-night">
+                <Target className="size-4" /> {S.hero.secondary.label}
+              </SiteLink>
             </div>
-            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
-              {S.hero.proof.map((p) => <li key={p} className="flex items-center gap-1.5 text-[12px] font-semibold text-slate"><Check className="size-3.5 text-up" strokeWidth={3} /> {p}</li>)}
+            <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5">
+              {S.hero.points.map((p) => (
+                <li key={p.label} className="flex items-center gap-2 text-[12px] font-semibold text-slate">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-white text-ocean shadow-[0_2px_8px_-4px_rgba(3,56,85,0.4)]">
+                    <Icon name={p.icon} className="size-3.5" strokeWidth={1.8} />
+                  </span>
+                  {p.label}
+                </li>
+              ))}
             </ul>
           </div>
-          <StudioHeroPreview />
+          <StudioHeroDashboard />
         </div>
       </section>
 
-      <section aria-label="Channels and tools" className="relative overflow-hidden border-y border-line bg-paper py-8">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.06]">
-          <Photo k="cameraShoot" sizes="100vw" />
+      {/* Channel rail */}
+      <section aria-label="Ad channels" className="overflow-hidden border-y border-line bg-paper py-6">
+        <div className="container-x">
+          <p className="text-center text-[10.5px] font-bold uppercase tracking-[0.1em] text-mute">We run ads where your buyers are</p>
         </div>
-        <div className="container-x relative">
-          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-mute">One team across every channel</p>
-          <div className="mt-5 flex flex-wrap justify-center gap-2">
-            {S.channels.map((c) => (
-              <span key={c.label} title={c.label} aria-label={c.label} className="group relative flex size-11 items-center justify-center rounded-xl bg-frame text-night transition-colors hover:bg-night hover:text-white">
-                <Icon name={c.icon} className="size-5" />
-                <span className="pointer-events-none absolute -top-8 z-10 whitespace-nowrap rounded bg-night px-2 py-1 text-[10px] font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">{c.label}</span>
+        <div className="mt-4 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+          <div className="flex w-max animate-marquee items-center gap-10 px-3" style={{ animationDuration: "34s" }}>
+            {[...S.channels, ...S.channels].map((c, i) => (
+              <span key={`${c.name}-${i}`} className="text-[20px] font-extrabold tracking-[-0.03em] text-mute/40 transition-colors hover:text-ocean" title={c.name}>
+                {c.name}
               </span>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="ai-content" data-nav-section="ai-content" className="section scroll-mt-20 bg-paper">
-        <span id="samples" className="block scroll-mt-20" aria-hidden="true" />
-        <div className="container-x">
-          <Head eyebrow="What we do" title="One team to attract, convert and keep your customers." intro="Content, social, ads and CRM in one AI-native team — reported against one number: your sales." />
-          <div className="mt-10 rounded-3xl border border-line bg-white p-5 md:p-7">
-            <div className="mx-auto max-w-[360px] rounded-2xl bg-night p-4 text-center text-white">
-              <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-ice">Content Studio</p>
-              <p className="mt-1 text-[15px] font-semibold">Real shoots + AI production</p>
-              <p className="mt-1 text-[12px] text-haze">Stills · Videos · Copy</p>
-            </div>
-            <div className="my-3 flex justify-center text-mute"><ArrowRight className="size-4 rotate-90" /></div>
-            <div className="grid gap-2 md:grid-cols-3">
-              {[
-                { title: "Attract", text: "Social · Organic · Influencers" },
-                { title: "Convert", text: "Performance · Meta · Google" },
-                { title: "Keep", text: "Personalisation · WhatsApp · Email" },
-              ].map((s) => (
-                <div key={s.title} className="rounded-xl bg-frame px-4 py-3 text-center">
-                  <p className="text-[14px] font-semibold text-night">{s.title}</p>
-                  <p className="mt-0.5 text-[11.5px] text-mute">{s.text}</p>
-                </div>
-              ))}
-            </div>
-            <div className="my-3 flex justify-center text-mute"><ArrowRight className="size-4 rotate-90" /></div>
-            <div className="rounded-2xl bg-ice px-4 py-3 text-center">
-              <p className="text-[13px] font-semibold text-night">Reporting on real revenue</p>
-              <p className="mt-0.5 text-[11.5px] text-slate">What worked · What's next</p>
-            </div>
-          </div>
-          <div className="mt-4 grid gap-4 md:grid-cols-2">
-            {S.services.map((service, i) => <ServiceCard key={service.id} service={service} wide={i >= 2} />)}
-          </div>
-        </div>
-      </section>
-
-      <section id="growth-loop" data-nav-section="growth-loop" className="section scroll-mt-20 bg-night text-white">
-        <div className="container-x">
-          <p className="eyebrow text-ice">The growth loop</p>
-          <h2 className="h-section mt-3 max-w-[720px] text-white">Create. Launch. Measure. Scale. Every week.</h2>
-          <div className="mt-10 grid gap-2 md:grid-cols-4">
-            {S.loop.steps.map((s, i) => (
-              <div key={s.title} className="relative rounded-2xl bg-white/10 p-5">
-                <p className="font-mono text-[12px] font-bold text-ice">0{i + 1}</p>
-                <h3 className="mt-3 text-[18px] text-white">{s.title}</h3>
-                <p className="mt-1.5 text-[13px] text-haze">{s.text}</p>
-                {i < S.loop.steps.length - 1 && <ArrowRight className="absolute -right-3 top-1/2 hidden size-4 -translate-y-1/2 text-ice md:block" />}
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 grid gap-3 md:grid-cols-4">
-            {S.loop.weeks.map((w) => (
-              <div key={w.week} className="rounded-xl border border-white/15 p-4">
-                <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-ice">{w.week}</p>
-                <p className="mt-1 text-[15px] font-semibold text-white">{w.title}</p>
-                <p className="mt-1 text-[12px] text-haze">{w.text}</p>
-              </div>
-            ))}
-          </div>
-          <p className="mt-6 text-[13px] font-semibold text-ice">↻ After that, the loop runs every week.</p>
-        </div>
-      </section>
-
-      <section className="section bg-sand">
+      {/* Audiences */}
+      <section className="section bg-paper">
         <div className="container-x">
           <Head eyebrow="Who it's for" title="Built for brands that sell." />
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
             {S.audiences.map((a) => (
-              <article key={a.title} className="rounded-2xl border border-line bg-white p-5">
-                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name={a.icon} className="size-6" /></span>
-                <h3 className="mt-4 text-[18px] text-night">{a.title}</h3>
-                <p className="mt-2 text-[13px] text-slate">{a.text}</p>
+              <article key={a.title} className="group relative aspect-[4/5] overflow-hidden rounded-3xl bg-night">
+                <img src={asset(a.image)} alt={a.alt} loading="lazy" className="absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/25 to-transparent" />
+                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-white/15 text-ice"><Icon name={a.icon} className="size-4" /></span>
+                  <h3 className="mt-3 text-[20px] leading-6">{a.title}</h3>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="packs" data-nav-section="packs" className="section scroll-mt-20 bg-paper">
-        <span id="pricing" className="block scroll-mt-20" aria-hidden="true" />
+      {/* Services */}
+      <section id="services" data-nav-section="services" className="section scroll-mt-20 bg-sand">
         <div className="container-x">
-          <Head eyebrow="Packs" title="Start with what you need. Grow into the rest." intro="Each pack builds on the last. Unused creatives never expire." center />
+          <Head eyebrow="What we do" title="One team. Content to conversions." />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {S.services.map((s) => (
+              <article key={s.title} className="rounded-2xl border border-line bg-white p-5">
+                <span className="flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name={s.icon} className="size-6" /></span>
+                <h3 className="mt-4 text-[18px] text-night">{s.title}</h3>
+                <p className="mt-1 text-[13px] text-slate">{s.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Work */}
+      <section id="work" data-nav-section="work" className="section scroll-mt-20 bg-paper">
+        <div className="container-x">
+          <Head eyebrow="Work" title="See what we make." intro="Studio concepts, made to show creative direction and format." />
+          <StudioWorkGrid />
+          <div className="mt-6">
+            <SiteLink href="#creative-audit" className="link-arrow text-night">Want this for your brand? Get a creative strategy audit <ArrowRight className="size-4" /></SiteLink>
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="section bg-sand">
+        <div className="container-x">
+          <Head eyebrow="How it works" title="Small moves, every week." />
+          <div className="mt-10 grid gap-3 md:grid-cols-4">
+            {S.process.map((p, i) => (
+              <article key={p.title} className="relative rounded-2xl border border-line bg-white p-5">
+                <div className="flex items-center justify-between">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-night font-mono text-[11px] font-bold text-white">{i + 1}</span>
+                  <span className="flex size-9 items-center justify-center rounded-lg bg-ice text-ocean"><Icon name={p.icon} className="size-4" /></span>
+                </div>
+                <h3 className="mt-4 text-[18px] text-night">{p.title}</h3>
+                <p className="mt-1 text-[12.5px] text-slate">{p.text}</p>
+                {i < S.process.length - 1 && <ArrowRight className="absolute -right-3 top-1/2 hidden size-4 -translate-y-1/2 text-mute md:block" />}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Growth audit */}
+      <section id="growth-audit" data-nav-section="" className="section scroll-mt-20 bg-paper">
+        <div className="container-x">
+          <div className="grid items-center gap-8 rounded-[32px] bg-[#EAF8FB] p-6 md:p-10 lg:grid-cols-[0.9fr_1.1fr]">
+            <div>
+              <p className="eyebrow text-ocean">Free growth audit</p>
+              <h2 className="h-section mt-3 text-night">{S.growthAudit.title}</h2>
+              <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+                {S.growthAudit.points.map((p) => (
+                  <li key={p.text} className="flex items-start gap-2.5 text-[13px] text-night">
+                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-white text-ocean"><Icon name={p.icon} className="size-4" /></span>
+                    {p.text}
+                  </li>
+                ))}
+              </ul>
+              <SiteLink href={S.growthAudit.cta.path} className="btn-dark mt-6 h-11"><Calendar className="size-4" /> {S.growthAudit.cta.label}</SiteLink>
+            </div>
+            <AuditReport />
+          </div>
+        </div>
+      </section>
+
+      {/* Creative audit */}
+      <section id="creative-audit" data-nav-section="" className="section scroll-mt-20 bg-sand">
+        <div className="container-x">
+          <div className="grid items-center gap-8 rounded-[32px] border border-line bg-white p-6 md:p-10 lg:grid-cols-[1.05fr_0.95fr]">
+            <CreativeAuditVisual />
+            <div>
+              <p className="eyebrow text-ocean">Creative strategy audit</p>
+              <h2 className="h-section mt-3 text-night">{S.creativeAudit.title}</h2>
+              <p className="mt-3 text-slate">{S.creativeAudit.sub}</p>
+              <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                {S.creativeAudit.points.map((p) => (
+                  <li key={p.text} className="flex items-start gap-2.5 text-[12.5px] text-night">
+                    <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-ice text-ocean"><Icon name={p.icon} className="size-4" /></span>
+                    {p.text}
+                  </li>
+                ))}
+              </ul>
+              <SiteLink href={S.creativeAudit.cta.path} className="btn-dark mt-6 h-11"><Target className="size-4" /> {S.creativeAudit.cta.label}</SiteLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="pricing" data-nav-section="pricing" className="section scroll-mt-20 bg-paper">
+        <div className="container-x">
+          <Head eyebrow="Pricing" title="Packs with no expiry." center />
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
-            {S.packs.map((p) => (
+            {S.pricing.map((p) => (
               <article key={p.name} className={`flex flex-col rounded-2xl p-6 ${p.featured ? "bg-night text-white" : "border border-line bg-white"}`}>
                 <div className="flex min-h-6 items-center justify-between gap-2">
                   <h3 className={`text-[22px] ${p.featured ? "text-white" : "text-night"}`}>{p.name}</h3>
@@ -167,85 +197,103 @@ function StudioHomeContent() {
                 </div>
                 <p className={`mt-4 font-sans text-[30px] font-semibold tracking-[-0.02em] ${p.featured ? "text-white" : "text-night"}`}>{p.price}</p>
                 <p className={`mt-1 text-[13px] ${p.featured ? "text-haze" : "text-slate"}`}>{p.note}</p>
-                <ul className="mt-6 flex flex-1 flex-col gap-2.5">
-                  {p.features.map((f) => <li key={f} className={`flex items-start gap-2.5 text-[13.5px] ${p.featured ? "text-white" : "text-night"}`}><Check className={`mt-0.5 size-4 shrink-0 ${p.featured ? "text-ice" : "text-up"}`} strokeWidth={2.5} /> {f}</li>)}
+                <ul className="mt-5 flex flex-1 flex-col gap-2.5">
+                  {p.features.map((f) => <li key={f} className={`flex items-start gap-2.5 text-[13px] ${p.featured ? "text-white" : "text-night"}`}><Check className={`mt-0.5 size-3.5 shrink-0 ${p.featured ? "text-ice" : "text-up"}`} strokeWidth={2.5} /> {f}</li>)}
                 </ul>
-                <SiteLink href={resolve(p.cta.path, "studio")} className={`${p.featured ? "btn-ice" : "btn-dark"} mt-7 h-11`}>{p.cta.label}</SiteLink>
+                <SiteLink href={p.cta.path} className={`${p.featured ? "btn-ice" : "btn-dark"} mt-7 h-11`}>{p.cta.label}</SiteLink>
               </article>
             ))}
           </div>
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-line bg-white">
-            <table className="w-full min-w-[720px] border-collapse text-left text-[13px]">
-              <thead><tr className="bg-frame"><th className="px-5 py-3.5 text-[12px] font-semibold text-mute">Compare packs</th><th className="px-5 py-3.5 text-[13px] font-semibold text-night">Starter</th><th className="px-5 py-3.5 text-[13px] font-semibold text-night">Growth</th><th className="px-5 py-3.5 text-[13px] font-semibold text-night">Scale</th></tr></thead>
-              <tbody>
-                {S.compare.rows.map((r) => (
-                  <tr key={r.label} className="border-t border-line align-top">
-                    <th scope="row" className="px-5 py-3.5 text-[12.5px] font-semibold text-night">{r.label}</th>
-                    <td className="px-5 py-3.5 text-slate">{r.starter}</td><td className="px-5 py-3.5 text-slate">{r.growth}</td><td className="px-5 py-3.5 text-slate">{r.scale}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4 text-[12px] text-mute">{S.compare.note}</p>
-          <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-white">
-            <div className="border-b border-line bg-frame px-5 py-3"><h3 className="text-[16px] text-night">Add-ons</h3></div>
-            <dl className="divide-y divide-line">
-              {S.addons.map((a) => <div key={a.name} className="flex flex-col justify-between gap-1 px-5 py-3 text-[14px] sm:flex-row sm:items-center"><dt className="text-night">{a.name}</dt><dd className="font-semibold text-night">{a.price}</dd></div>)}
-            </dl>
-          </div>
-          <p className="mt-3 text-[12px] text-mute">Add-on prices are indicative; final scope and price are confirmed in your proposal.</p>
-          <p className="mt-5 text-center text-[13px] text-mute">Not sure which pack fits? <SiteLink href={CALENDLY_URL} className="font-semibold text-night underline underline-offset-2">Start with a free audit →</SiteLink></p>
+          <p className="mt-6 text-center text-[13px] text-mute">Not sure? <SiteLink href={CALENDLY_URL} className="font-semibold text-night underline underline-offset-2">Start with a free growth audit →</SiteLink></p>
+          <p className="mt-2 text-center text-[11.5px] text-mute">Prices exclude 18% GST. Ad spend is paid directly to the platforms.</p>
         </div>
       </section>
 
-      <section className="section bg-sand">
+      {/* Trust */}
+      <section id="trust" className="border-y border-line bg-white py-10">
         <div className="container-x">
-          <Head eyebrow="The Pinaka ecosystem" title="Marketing that knows what actually sold." intro="Studio reads real sales from the rest of Pinaka Play." />
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {S.ecosystem.map((e) => (
-              <div key={e.title} className="rounded-2xl border border-line bg-white p-5">
-                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name={e.icon} className="size-6" /></span>
-                <h3 className="mt-4 text-[18px] text-night">{e.title}</h3>
-                <p className="mt-1.5 text-[13px] text-slate">{e.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="trust" data-nav-section="" className="section scroll-mt-20 bg-paper">
-        <div className="container-x">
-          <Head eyebrow="Trust & security" title="Your brand, your data, your customers." />
-          <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <h2 className="text-[24px] text-night">Your brand. Your data.</h2>
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
             {S.trust.map((t) => (
-              <div key={t.title} className="rounded-2xl bg-sand p-5">
-                <span className="inline-flex size-12 items-center justify-center rounded-xl bg-white text-night"><Icon name={t.icon} className="size-6" /></span>
-                <h3 className="mt-4 text-[16px] text-night">{t.title}</h3>
-                <p className="mt-1.5 text-[13px] text-slate">{t.text}</p>
+              <div key={t.title} className="flex items-start gap-3 rounded-2xl bg-paper p-4">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white text-night"><Icon name={t.icon} className="size-4" /></span>
+                <div>
+                  <h3 className="text-[14px] font-semibold text-night">{t.title}</h3>
+                  <p className="mt-0.5 text-[12px] text-slate">{t.text}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <div id="faq" data-nav-section="" className="scroll-mt-20">
-        <Faq items={S.faq} title="Questions brands ask us" />
+      {/* FAQ */}
+      <div id="faq" data-nav-section="faq" className="scroll-mt-20">
+        <Faq items={S.faq} title="Before you book." />
       </div>
 
-      <section id="audit" data-nav-section="" className="section scroll-mt-20 bg-sand">
-        <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <div>
-            <Head eyebrow={S.audit.eyebrow} title={S.audit.title} intro={S.audit.intro} />
-            <ul className="mt-7 flex flex-col gap-3">
-              {S.audit.aside.map((a) => <li key={a} className="flex items-start gap-2.5 text-[14px] text-night"><Check className="mt-0.5 size-4 shrink-0 text-up" strokeWidth={3} /> {a}</li>)}
-            </ul>
-            <p className="mt-6 text-[12.5px] text-mute">We reply within one working day. NDA available on request.</p>
+      {/* Final CTA */}
+      <section className="relative overflow-hidden bg-[linear-gradient(135deg,#033855_0%,#0E7490_60%,#22A7C5_100%)] text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-1/2 size-80 -translate-y-1/2 rounded-full bg-ice opacity-10 blur-3xl" />
+        <div className="container-x relative py-16 text-center md:py-20">
+          <h2 className="mx-auto max-w-[680px] text-[32px] font-extrabold leading-[1.05] tracking-[-0.03em] text-white md:text-[42px]">Find out what's holding your ads back.</h2>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <SiteLink href={CALENDLY_URL} className="btn-ice h-11"><Calendar className="size-4" /> Get a free growth audit</SiteLink>
+            <SiteLink href="#creative-audit" className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 px-4 text-[13px] font-semibold text-white hover:bg-white/10"><Target className="size-4" /> Get a creative strategy audit</SiteLink>
+            <SiteLink href={PARENT.whatsapp} className="inline-flex h-11 items-center gap-2 rounded-lg px-4 text-[13px] font-semibold text-ice hover:text-white"><Icon name="message" className="size-4" /> WhatsApp</SiteLink>
           </div>
-          <LeadForm fields={S.audit.fields} submit="Get my free audit" subject="Pinaka Studio growth audit" site="studio" />
         </div>
       </section>
     </>
+  );
+}
+
+function AuditReport() {
+  return (
+    <div className="relative rounded-2xl border border-line bg-white p-4 shadow-[0_24px_50px_-30px_rgba(3,56,85,0.35)] md:p-5">
+      <div className="flex items-center justify-between border-b border-line pb-3">
+        <p className="text-[12px] font-bold text-night">Growth audit · sample</p>
+        <span className="pill bg-frame text-mute">Sample</span>
+      </div>
+      <div className="mt-3 space-y-2">
+        {[
+          { label: "Tracking", value: "Gap found", tone: "bg-[#FFE0D6] text-[#D64B2A]" },
+          { label: "Wasted spend", value: "2 campaigns", tone: "bg-[#FFE0D6] text-[#D64B2A]" },
+          { label: "ROAS by campaign", value: "Check", tone: "bg-[#FEF3C7] text-[#92400E]" },
+          { label: "Quick wins", value: "3 ready", tone: "bg-[#E3F4EC] text-up" },
+        ].map((r) => (
+          <div key={r.label} className="flex items-center gap-3 rounded-lg border border-line px-3 py-2.5">
+            <span className="text-[10.5px] font-semibold text-night">{r.label}</span>
+            <span className="ml-auto"><span className={`rounded-full px-2 py-0.5 text-[8px] font-bold ${r.tone}`}>{r.value}</span></span>
+          </div>
+        ))}
+      </div>
+      <div className="mt-4 flex items-center justify-between border-t border-line pt-3 text-[9px] font-semibold text-mute"><span>Account · tracking · creative</span><span>1 of 4 pages</span></div>
+    </div>
+  );
+}
+
+function CreativeAuditVisual() {
+  return (
+    <div className="relative">
+      <div className="relative mx-auto aspect-[4/5] w-full max-w-[300px] overflow-hidden rounded-2xl bg-[linear-gradient(145deg,#0E7490,#22A7C5)] p-4 text-white shadow-[0_24px_50px_-28px_rgba(3,56,85,0.5)]">
+        <span className="absolute left-3 top-3 rounded bg-[#D64B2A] px-2 py-1 text-[8px] font-bold">Weak hook ✗</span>
+        <span className="absolute right-3 bottom-3 rounded bg-[#15803D] px-2 py-1 text-[8px] font-bold">Strong CTA ✓</span>
+        <p className="mt-10 text-[10px] font-bold uppercase tracking-[0.1em] text-ice">New season</p>
+        <p className="mt-1 max-w-[150px] text-[24px] font-extrabold leading-6">Small rituals. Big energy.</p>
+        <span className="mt-6 flex size-10 items-center justify-center rounded-full bg-white/15"><Icon name="clapperboard" className="size-4" /></span>
+        <div className="absolute inset-x-4 bottom-12 flex gap-1"><span className="h-1 flex-1 rounded-full bg-white/40" /><span className="h-1 flex-1 rounded-full bg-white/20" /><span className="h-1 flex-1 rounded-full bg-white/20" /></div>
+      </div>
+      <div className="mx-auto mt-3 grid max-w-[300px] grid-cols-3 gap-2">
+        {["Hook 01", "Hook 02", "Hook 03"].map((h, i) => (
+          <div key={h} className="aspect-[4/5] rounded-lg border border-line bg-frame p-2">
+            <span className="block h-1.5 w-1/2 rounded-full bg-mute/30" />
+            <span className="mt-2 block text-[8px] font-bold uppercase tracking-[0.06em] text-mute">{h}</span>
+            <span className={`mt-2 block h-8 rounded ${i === 0 ? "bg-[#FFE0D6]" : i === 1 ? "bg-ice" : "bg-[#F3E3C9]"}`} />
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 
