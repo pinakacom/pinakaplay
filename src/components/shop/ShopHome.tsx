@@ -250,8 +250,12 @@ function ShopHomeContent() {
           <div>
             <Head eyebrow={S.demo.eyebrow} title={S.demo.title} intro={S.demo.intro} />
             <p className="mt-6 text-[12.5px] text-mute">We reply within one working day. NDA available on request.</p>
+            <SiteLink href={CALENDLY_URL} className="btn-dark mt-5 h-11">
+              Book a 30-minute demo <ArrowRight className="size-4" />
+            </SiteLink>
+            <p className="mt-2 text-[11.5px] text-mute">Or send your details with the form.</p>
           </div>
-          <LeadForm fields={S.demo.fields} submit="Book my demo" subject="Pinaka Shop demo request" site="shop" />
+          <LeadForm fields={S.demo.fields} submit="Send request" subject="Pinaka Shop demo request" site="shop" />
         </div>
       </section>
     </>

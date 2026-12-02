@@ -1,5 +1,6 @@
 import type { SiteContent } from "./types";
 import { BUSINESS_OPTIONS, F, TRUST } from "./shared";
+import { PARENT } from "@/lib/sites";
 
 export const group: SiteContent = {
   home: {
@@ -75,7 +76,7 @@ export const group: SiteContent = {
         { icon: "zap", title: "AI-native teams", text: "Every business uses AI to move faster — with people accountable for the output." },
         { icon: "handshake", title: "No lock-in", text: "Use one business or all four. Leave any time with your data and documents." },
       ],
-      primary: { label: "Talk to us", path: "/contact" },
+      primary: { label: "Talk to us", path: PARENT.whatsapp },
       secondary: { label: "About Pinaka", path: "/about" },
     },
     steps: {
