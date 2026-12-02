@@ -31,7 +31,7 @@ export const SHOP_PAGE = {
     ],
   },
   why: {
-    eyebrow: "Why switch",
+    eyebrow: "Launch Store",
     title: "Stop paying extra to sell.",
     global: [
       { label: "Gateway fee", width: 68, value: "Gateway" },
@@ -88,8 +88,39 @@ export const SHOP_PAGE = {
     ],
     cta: { label: "See all integrations", path: "#integrations" },
   },
-  audiences: [
-    {
+  insights: {
+    eyebrow: "Customer insights",
+    titleA: "Know who buys.",
+    titleB: "Target who will.",
+    intro: "We turn store, ad and WhatsApp data into segments for ads, offers and messages.",
+    cta: { label: "See your segments in the free audit", path: "#demo" },
+    sources: [
+      { icon: "store", title: "Store orders", sub: "Shop, POS and marketplaces" },
+      { icon: "bar-chart", title: "GA4 & ad accounts", sub: "Meta, Google, marketplaces" },
+      { icon: "message", title: "WhatsApp & email", sub: "Opens, clicks, replies" },
+      { icon: "star", title: "Reviews & feedback", sub: "Ratings, returns, chats" },
+    ],
+    segments: [
+      { name: "New", pct: 42, color: "#6FA8B8", play: "Welcome + first-order offer", insight: "1,240 first-time buyers this month", action: "Welcome journey on WhatsApp" },
+      { name: "Loyal", pct: 28, color: "#1FA971", play: "Early access + referrals", insight: "Loyal buyers reorder every 34 days", action: "Reorder reminder on day 30" },
+      { name: "At-risk", pct: 18, color: "#E2583E", play: "Win-back on WhatsApp", insight: "312 buyers quiet for 60+ days", action: "Win-back offer journey" },
+      { name: "VIP", pct: 12, color: "#033855", play: "Exclusive drops", insight: "VIPs: 12% of buyers, 41% of revenue", action: "Early access to festive drop" },
+      { name: "Lookalikes", pct: null, color: "#D9A15A", play: "New buyers like your best", insight: "Built from your top 500 buyers", action: "Lookalike audiences on Meta + Google" },
+    ],
+    markets: [
+      { label: "US · D2C", line: "Subscribers reorder every ~30 days", action: "Auto-reminder on day 27", image: "newYorkSkyline", alt: "New York skyline at dusk" },
+      { label: "Southeast Asia · Retail", line: "Most orders on mobile, 8–11 pm", action: "Ads scheduled for evening peaks", image: "singaporeSkyline", alt: "Singapore skyline at dusk" },
+      { label: "Middle East · Gifting", line: "Festive gifting peaks 3 weeks early", action: "Gift bundles launched early", image: "dubaiSkyline", alt: "Dubai skyline at blue hour" },
+    ],
+    finds: [
+      { icon: "users", title: "Who your best buyers are", text: "City, first product, basket size", stat: "Top city: your best market" },
+      { icon: "repeat", title: "When they come back", text: "Your real reorder window", stat: "Every 34 days" },
+      { icon: "alert", title: "Who is slipping away", text: "At-risk buyers before they churn", stat: "312 at risk" },
+      { icon: "sparkles", title: "What hooks them", text: "Creative and offer that brought them in", stat: "UGC reel + 15% off" },
+    ],
+    note: "Only opted-in customers · Consent-first messaging · Your data is never used to train shared models · Figures are illustrative.",
+  },
+  audiences: [    {
       id: "solutions-d2c",
       icon: "shopping-bag",
       title: "For D2C brands",

@@ -7,6 +7,7 @@ import { Faq, Trust } from "../sections/home";
 import { LeadForm } from "../forms/LeadForm";
 import { ShopHeroDevices } from "./ShopHeroDevices";
 import { ShopPlatform } from "./ShopPlatform";
+import { ShopInsights } from "./ShopInsights";
 import { ShopPricing } from "./ShopPricing";
 import { resolve, CALENDLY_URL, asset } from "@/lib/sites";
 
@@ -148,6 +149,7 @@ function ShopHomeContent() {
 
       <span id="features" className="block scroll-mt-20" aria-hidden="true" />
       <ShopPlatform />
+      <ShopInsights />
 
       <section id="who-its-for" data-nav-section="who-its-for" className="section scroll-mt-20 bg-paper">
         <span id="solutions" className="block scroll-mt-20" aria-hidden="true" />
