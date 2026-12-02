@@ -94,6 +94,7 @@ export const STUDIO_PAGE = {
     {
       name: "Starter",
       price: "₹9,999",
+      priceUsd: "$199",
       note: "Creatives only.",
       features: ["12 stills · 4 videos", "Ad-ready 4:5 and 9:16 formats", "Brand kit + human review", "No expiry"],
       cta: { label: "Start with Starter", path: CALENDLY_URL },
@@ -101,6 +102,7 @@ export const STUDIO_PAGE = {
     {
       name: "Growth",
       price: "₹19,999",
+      priceUsd: "$399",
       note: "Creatives + ads.",
       features: ["24 stills · 8 videos · 1 shoot", "Meta + Google ads", "WhatsApp + email journeys", "Loyalty + account lead"],
       cta: { label: "Start with Growth", path: CALENDLY_URL },
@@ -110,7 +112,8 @@ export const STUDIO_PAGE = {
     {
       name: "Scale",
       price: "Custom",
-      note: "Full team, every channel.",
+      priceUsd: "",
+      note: "Full team, every channel. INR or USD, scoped to your team.",
       features: ["50+ stills · 15+ videos", "All platforms incl. marketplaces", "AI targeting + segments", "Full CX + social"],
       cta: { label: "Talk to us", path: CALENDLY_URL },
     },

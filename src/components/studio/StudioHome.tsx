@@ -233,6 +233,9 @@ function StudioHomeContent() {
                   {p.badge && <span className="pill bg-ice text-night">{p.badge}</span>}
                 </div>
                 <p className={`mt-4 font-sans text-[30px] font-semibold tracking-[-0.02em] ${p.featured ? "text-white" : "text-night"}`}>{p.price}</p>
+                {p.priceUsd ? (
+                  <p className={`mt-1 text-[14px] font-semibold ${p.featured ? "text-ice" : "text-slate"}`}>{p.priceUsd}</p>
+                ) : null}
                 <p className={`mt-1 text-[13px] ${p.featured ? "text-haze" : "text-slate"}`}>{p.note}</p>
                 <ul className="mt-5 flex flex-1 flex-col gap-2.5">
                   {p.features.map((f) => <li key={f} className={`flex items-start gap-2.5 text-[13px] ${p.featured ? "text-white" : "text-night"}`}><Check className={`mt-0.5 size-3.5 shrink-0 ${p.featured ? "text-ice" : "text-up"}`} strokeWidth={2.5} /> {f}</li>)}
@@ -242,7 +245,7 @@ function StudioHomeContent() {
             ))}
           </div>
           <p className="mt-6 text-center text-[13px] text-mute">Not sure? <SiteLink href={CALENDLY_URL} className="font-semibold text-night underline underline-offset-2">Start with a free growth audit →</SiteLink></p>
-          <p className="mt-2 text-center text-[11.5px] text-mute">Prices exclude applicable taxes. Ad spend is paid directly to the platforms.</p>
+          <p className="mt-2 text-center text-[11.5px] text-mute">Prices in INR or USD, excluding applicable taxes. Ad spend is paid directly to the platforms.</p>
         </div>
       </section>
 
