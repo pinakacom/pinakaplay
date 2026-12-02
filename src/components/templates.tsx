@@ -15,6 +15,7 @@ import { ProblemStory } from "./motion/ProblemStory";
 import { ShopHome } from "./shop/ShopHome";
 import { StudioHome } from "./studio/StudioHome";
 import { LabsHome } from "./labs/LabsHome";
+import { StructuredData } from "./seo/StructuredData";
 
 /**
  * Home pages share a shell; the group page is deliberately shorter than the four detailed business pages.
@@ -29,6 +30,7 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
   const anchor = site === "group" ? "scroll-mt-32" : "scroll-mt-20";
   return (
     <SiteShell site={site} hideAnnouncement={site === "group"}>
+      <StructuredData site={site} faqs={data.faq} />
       {site === "group" ? (
         <>
           <GroupHero data={data.hero} />

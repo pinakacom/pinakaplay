@@ -275,5 +275,7 @@ export const STUDIO_PAGE = {
     { q: "Who owns the creatives?", a: "You do, including raw footage, source files and ad accounts." },
     { q: "Is there a minimum spend?", a: "No. We work with your budget and recommend a sensible test spend." },
     { q: "How fast can we start?", a: "The audit starts within a week; first creatives follow brand-kit approval." },
+    { q: "Do you work with brands outside India?", a: "Yes. We run creative and performance for D2C, retail and food brands in India, the US and the Middle East." },
+    { q: "What do you need to start?", a: "A brand kit, product access and ad account access. The first audit is free." },
   ],
 };

@@ -299,6 +299,8 @@ export const SHOP_PAGE = {
     { q: "Is there a free trial?", a: "Yes. You get a guided trial on a demo store before you go live." },
     { q: "What if the internet goes down?", a: "The POS keeps billing offline and syncs automatically when you are back online." },
     { q: "Am I locked in?", a: "No. Monthly plans can be cancelled at the start of any month. Yearly plans are billed upfront at a two-months-free discount." },
+    { q: "Is Pinaka Shop a Shopify alternative?", a: "It can be. Pinaka Shop gives D2C, retail and F&B brands their own storefront, POS and inventory in one platform, with 0% platform fee. Compare the full stack on a demo." },
+    { q: "Do you support stores outside India?", a: "Yes. The platform supports multi-store and multi-currency operations, and we work with teams in India, the US and the Middle East." },
   ],
   demo: {
     eyebrow: "Book a demo",

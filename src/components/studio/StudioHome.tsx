@@ -9,6 +9,7 @@ import { StudioWorkGrid } from "./StudioWorkGrid";
 import { CampaignStudio } from "./CampaignStudio";
 import { StudioPricing } from "./StudioPricing";
 import { PartnerProgram, type PartnerProgramData } from "../sections/partner-program";
+import { StructuredData } from "../seo/StructuredData";
 import { CALENDLY_URL, CONTACT_EMAIL, PARENT, asset, resolve } from "@/lib/sites";
 
 const PARTNERS: PartnerProgramData = {
@@ -317,6 +318,7 @@ function CreativeAuditVisual() {
 export function StudioHome() {
   return (
     <SiteShell site="studio">
+      <StructuredData site="studio" faqs={S.faq} />
       <StudioHomeContent />
     </SiteShell>
   );

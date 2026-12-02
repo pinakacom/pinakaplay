@@ -13,7 +13,7 @@ const contactForm = (title: string, subject: string, submit: string) => ({
 
 export const labs: SiteContent = {
   home: {
-    meta: { title: "Pinaka Labs — AI infrastructure, product consulting & AI-native ERP", description: "AI infrastructure, product consulting and Launchpad — plus an AI-native ERP data platform that is open-source and scalable." },
+    meta: { title: "AI Infrastructure, ERP & Product Consulting | Pinaka Labs", description: "AI infrastructure, ERP implementation and product consulting, plus Launchpad AI pods and GCCs. For teams in India, the US and the Middle East." },
     hero: {
       eyebrow: "Pinakaplay Labs",
       titleA: "Put AI to work.",
@@ -97,6 +97,8 @@ export const labs: SiteContent = {
       { q: "Which ERP should we choose?", a: "It depends on your size, industry and budget. Our ERP fit check compares open-source and enterprise options for your business before you commit." },
       { q: "Where does our data live?", a: "In your cloud account, under your control. We work with access you grant and can revoke." },
       { q: "How do you price?", a: "A fixed price for the first step, then sprint-based or retainer pricing. No open-ended time-and-materials surprises." },
+      { q: "Do you work with companies in the US and the Middle East?", a: "Yes. We deliver AI and ERP programmes for teams in India, the US and the Middle East, with overlap hours agreed up front." },
+      { q: "How quickly can an AI pod start?", a: "A pod can start in a few weeks, and the first use case is usually in production within 90 days." },
     ],
     trust: TRUST,
     cta: { title: "Let's build something that runs.", sub: "Tell us what you're working on. An engineer replies within one working day." },

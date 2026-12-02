@@ -9,6 +9,7 @@ import { Icon } from "../Icon";
 import { SiteLink } from "../SiteLink";
 import { LabsPricing } from "./LabsPricing";
 import { detailAccent } from "@/lib/detail-accents";
+import { StructuredData } from "../seo/StructuredData";
 
 const SERVICES = [
   { slug: "ai-infrastructure", icon: "server-cog", title: "AI infrastructure", text: "Agents, RAG and LLMs running in production.", count: "8 services" },
@@ -63,6 +64,7 @@ export function LabsHome() {
 
   return (
     <SiteShell site="labs">
+      <StructuredData site="labs" faqs={home.faq} />
       <BusinessHero site="labs" />
       <Marquee data={home.marquee} />
 
