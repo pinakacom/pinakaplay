@@ -12,7 +12,7 @@ function SpendCard() {
   let offset = 0;
 
   return (
-    <div className="flex flex-col rounded-2xl border border-line bg-white p-4 shadow-[0_24px_50px_-40px_rgba(3,56,85,0.45)]">
+    <div data-ci-in style={{ animationDelay: "0.1s" }} className="flex flex-col rounded-2xl border border-line bg-white p-4 shadow-[0_24px_50px_-40px_rgba(3,56,85,0.45)]">
       <div className="flex items-center justify-between gap-2">
         <p className="text-[12.5px] font-bold text-night">{C.spend.title}</p>
         <span className="text-[10px] font-semibold text-mute">{C.spend.note}</span>
@@ -22,25 +22,26 @@ function SpendCard() {
         <div className="relative size-[118px] shrink-0 sm:size-[128px]">
           <svg viewBox="0 0 120 120" className="size-full" role="img" aria-label="Sample spend split: Meta 45%, Google 30%, YouTube 15%, marketplaces 10%">
             <circle cx="60" cy="60" r={R} fill="none" stroke="#EEF1F3" strokeWidth="16" />
-            {rows.map((r) => {
-              const dash = (r.value / 100) * circumference;
-              const el = (
-                <circle
-                  key={r.name}
-                  cx="60"
-                  cy="60"
-                  r={R}
-                  fill="none"
-                  stroke={r.color}
-                  strokeWidth="16"
-                  strokeDasharray={`${dash} ${circumference - dash}`}
-                  strokeDashoffset={-offset}
-                  transform="rotate(-90 60 60)"
-                />
-              );
-              offset += dash;
-              return el;
-            })}
+            <g className="ci-donut">
+              {rows.map((r) => {
+                const dash = (r.value / 100) * circumference;
+                const el = (
+                  <circle
+                    key={r.name}
+                    cx="60"
+                    cy="60"
+                    r={R}
+                    fill="none"
+                    stroke={r.color}
+                    strokeWidth="16"
+                    strokeDasharray={`${dash} ${circumference - dash}`}
+                    strokeDashoffset={-offset}
+                  />
+                );
+                offset += dash;
+                return el;
+              })}
+            </g>
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
             <span className="font-sans text-[24px] font-extrabold leading-none tracking-[-0.03em] text-night">45%</span>
@@ -74,7 +75,7 @@ function SpendCard() {
 
 export function CampaignStudio() {
   return (
-    <section id="campaign-studio" data-nav-section="campaign-studio" className="section scroll-mt-20 border-t border-line bg-paper">
+    <section id="campaign-studio" data-nav-section="campaign-studio" className="ci-stage reveal section scroll-mt-20 border-t border-line bg-paper">
       <div className="container-x">
         {/* Header */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -98,8 +99,8 @@ export function CampaignStudio() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">{C.plan.label}</p>
             <ul className="mt-3 flex flex-col gap-2">
-              {C.plan.items.map((p) => (
-                <li key={p.title} className="flex items-start gap-3 rounded-xl border border-line bg-white p-3">
+              {C.plan.items.map((p, i) => (
+                <li key={p.title} data-ci-in style={{ animationDelay: `${0.12 + i * 0.06}s` }} className="flex items-start gap-3 rounded-xl border border-line bg-white p-3">
                   <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ice text-night"><Icon name={p.icon} className="size-4" /></span>
                   <div>
                     <p className="text-[13px] font-semibold leading-5 text-night">{p.title}</p>
@@ -115,8 +116,8 @@ export function CampaignStudio() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">{C.run.label}</p>
             <ul className="mt-3 flex flex-col gap-2">
-              {C.run.items.map((r) => (
-                <li key={r.name} className="flex items-start gap-3 rounded-xl border border-line bg-white p-3">
+              {C.run.items.map((r, i) => (
+                <li key={r.name} data-ci-in style={{ animationDelay: `${0.16 + i * 0.06}s` }} className="flex items-start gap-3 rounded-xl border border-line bg-white p-3">
                   <span className="mt-0.5 size-2.5 shrink-0 rounded-full" style={{ background: r.color }} />
                   <div>
                     <p className="text-[13px] font-semibold leading-5 text-night">{r.name}</p>
@@ -130,8 +131,8 @@ export function CampaignStudio() {
 
         {/* Two lenses */}
         <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          {C.lenses.map((l) => (
-            <div key={l.title} className={`rounded-2xl p-5 ${l.tone === "peach" ? "bg-[#FFE9E1]" : "bg-[#EAF8FB]"}`}>
+          {C.lenses.map((l, i) => (
+            <div key={l.title} data-ci-in style={{ animationDelay: `${0.1 + i * 0.1}s` }} className={`rounded-2xl p-5 ${l.tone === "peach" ? "bg-[#FFE9E1]" : "bg-[#EAF8FB]"}`}>
               <div className="flex items-start gap-3">
                 <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-night"><Icon name={l.icon} className="size-5" /></span>
                 <div>
@@ -159,7 +160,7 @@ export function CampaignStudio() {
           <p className="eyebrow text-mute">{C.funnel.label}</p>
           <div className="mt-3 grid gap-3 md:grid-cols-3">
             {C.funnel.items.map((f, i) => (
-              <article key={f.title} className="relative overflow-hidden rounded-2xl border border-line bg-white p-4">
+              <article key={f.title} data-ci-in style={{ animationDelay: `${0.08 * i}s` }} className="relative overflow-hidden rounded-2xl border border-line bg-white p-4">
                 <span className="absolute inset-x-0 top-0 h-1" style={{ background: f.tone === "night" ? "#033855" : f.tone === "coral" ? "#F26B4E" : "#008173" }} />
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="flex items-baseline gap-2">
@@ -191,7 +192,7 @@ export function CampaignStudio() {
 
         {/* Test fast · find buyers */}
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-          <article className="rounded-2xl border border-line bg-white p-4 md:p-5">
+          <article data-ci-in style={{ animationDelay: "0.05s" }} className="rounded-2xl border border-line bg-white p-4 md:p-5">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF8FB] text-ocean"><Icon name="gauge" className="size-5" /></span>
               <div>
@@ -200,23 +201,53 @@ export function CampaignStudio() {
               </div>
             </div>
 
-            <div className="mt-4 flex gap-3">
-              <div className="grid flex-1 grid-cols-4 gap-1.5" aria-hidden="true">
-                {Array.from({ length: 12 }).map((_, i) => (
-                  <span key={i} className={`flex h-9 items-center justify-center rounded ${i === 5 ? "bg-[#008173]" : "bg-frame"}`}>
-                    {i === 5 && <Check className="size-4 text-white" strokeWidth={3} />}
-                  </span>
+            <div className="relative mt-5 pb-3">
+              <div className="grid grid-cols-8 gap-1.5" aria-hidden="true">
+                {Array.from({ length: 24 }).map((_, i) => (
+                  <span
+                    key={i}
+                    className={`h-8 rounded-md bg-[#EEF3F5] ${[3, 9, 14, 21].includes(i) ? "ab-t" : ""}`}
+                    style={{ animationDelay: `${[0, 3, 1.5, 4.5][[3, 9, 14, 21].indexOf(i)] ?? 0}s` }}
+                  />
                 ))}
               </div>
-              <div className="hidden w-[92px] shrink-0 flex-col justify-center gap-1.5 text-[10px] font-semibold text-mute sm:flex">
-                <span className="text-[#F26B4E]">Festive</span>
-                <span>Women</span>
-                <span>Discount-led</span>
-                <span className="text-up">Winner · ROAS 4.2x</span>
+
+              {[
+                { label: "Summer", icon: "sparkles", left: "4%", top: 2, delay: "0s", color: "#8A5A12" },
+                { label: "Men", icon: "users", left: "30%", top: 52, delay: "0.8s", color: "#033855" },
+                { label: "Content-led", icon: "book-open", left: "58%", top: 8, delay: "1.6s", color: "#033855" },
+                { label: "Free shipping", icon: "truck", left: "6%", top: 92, delay: "2.4s", color: "#033855" },
+                { label: "Bundle", icon: "package", left: "44%", top: 96, delay: "3.2s", color: "#17734E" },
+                { label: "UGC hook", icon: "camera", left: "52%", top: 56, delay: "4.0s", color: "#C2412A" },
+                { label: "Story ad", icon: "clapperboard", left: "20%", top: 34, delay: "4.8s", color: "#033855" },
+              ].map((c) => (
+                <span
+                  key={c.label}
+                  className="ab-blink absolute z-10 hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-2 py-1 text-[10px] font-semibold shadow-[0_6px_16px_rgba(3,56,85,0.14)] sm:inline-flex"
+                  style={{ left: c.left, top: c.top, color: c.color, animationDelay: c.delay }}
+                >
+                  <Icon name={c.icon} className="size-3" /> {c.label}
+                </span>
+              ))}
+
+              <div className="ab-stay absolute -right-1 -top-3 z-20 hidden flex-col items-end gap-1 sm:flex">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white bg-[#FDE8E3] px-2 py-1 text-[10px] font-bold text-[#C2412A] shadow-[0_6px_16px_rgba(3,56,85,0.16)]"><Icon name="sparkles" className="size-3" /> Festive</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white bg-[#E3F1F4] px-2 py-1 text-[10px] font-bold text-night shadow-[0_6px_16px_rgba(3,56,85,0.16)]"><Icon name="users" className="size-3" /> Women</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white bg-[#E4F6EC] px-2 py-1 text-[10px] font-bold text-[#17734E] shadow-[0_6px_16px_rgba(3,56,85,0.16)]"><Icon name="tag" className="size-3" /> Discount-led</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1FA971] px-2 py-1 text-[10px] font-bold text-white shadow-[0_6px_16px_rgba(3,56,85,0.16)]"><Check className="size-3" strokeWidth={3} /> Winner · ROAS 4.2x</span>
               </div>
             </div>
 
-            <p className="mt-3 rounded-lg bg-frame px-2.5 py-2 text-center text-[11px] font-semibold text-night">{C.test.formula}</p>
+            <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[10.5px] font-semibold text-night">
+              {C.test.formula.split(" = ")[0].split(" × ").map((f, i) => (
+                <span key={f} className="flex items-center gap-1.5">
+                  {i > 0 && <span className="text-mute">×</span>}
+                  <span className="rounded-full bg-frame px-2.5 py-1">{f}</span>
+                </span>
+              ))}
+              <span className="text-mute">=</span>
+              <span className="rounded-full bg-night px-2.5 py-1 text-white">{C.test.formula.split(" = ")[1]}</span>
+            </div>
 
             <ul className="mt-3 flex flex-col gap-1.5">
               {C.test.winners.map((w) => (
@@ -239,7 +270,7 @@ export function CampaignStudio() {
             <p className="mt-3 text-[11px] leading-4 text-slate">{C.test.note}</p>
           </article>
 
-          <article className="rounded-2xl border border-line bg-white p-4 md:p-5">
+          <article data-ci-in style={{ animationDelay: "0.15s" }} className="rounded-2xl border border-line bg-white p-4 md:p-5">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#FFE9E1] text-[#D64B2A]"><Icon name="users" className="size-5" /></span>
               <div>
@@ -256,7 +287,7 @@ export function CampaignStudio() {
                     <span className="font-mono font-bold text-night">{r.value}</span>
                   </div>
                   <div className="mt-1 h-2 overflow-hidden rounded-full bg-frame">
-                    <span className="block h-2 rounded-full" style={{ width: r.width, background: i === C.audience.rows.length - 1 ? "#F26B4E" : "#7EC8E3" }} />
+                    <span className="ci-bar block h-2 rounded-full" style={{ width: r.width, background: i === C.audience.rows.length - 1 ? "#F26B4E" : "#7EC8E3", animationDelay: `${i * 0.15}s` }} />
                   </div>
                 </li>
               ))}
@@ -275,8 +306,8 @@ export function CampaignStudio() {
         <div className="mt-4">
           <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-mute">{C.whatWeTest.label}</p>
           <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {C.whatWeTest.items.map((t) => (
-              <article key={t.title} className="rounded-2xl border border-line bg-white p-4">
+            {C.whatWeTest.items.map((t, i) => (
+              <article key={t.title} data-ci-in style={{ animationDelay: `${0.06 * i}s` }} className="rounded-2xl border border-line bg-white p-4">
                 <span className="flex size-9 items-center justify-center rounded-lg bg-[#EAF8FB] text-ocean"><Icon name={t.icon} className="size-4" /></span>
                 <h3 className="mt-3 text-[15px] leading-5 text-night">{t.title}</h3>
                 <p className="mt-1 text-[11.5px] leading-4 text-slate">{t.text}</p>

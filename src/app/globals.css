@@ -119,6 +119,24 @@
 .cable-flow { stroke-dasharray: 8 92; animation: cable-flow 1.4s ease-out both; }
 .cable-flow-late { animation-delay: 0.25s; }
 
+/* Campaign Studio: entrance, donut, bars and the A/B test loop from the reference. */
+@keyframes ci-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ci-spin { from { opacity: 0; transform: rotate(-120deg) scale(.85); } to { opacity: 1; transform: rotate(-90deg) scale(1); } }
+@keyframes ci-bar { from { width: 0; } }
+@keyframes ab-win { 0%, 30% { background: #eef3f5; color: #7e97a2; transform: none; } 40%, 90% { background: #1fa971; color: #fff; transform: scale(1.08); } 100% { background: #eef3f5; color: #7e97a2; transform: none; } }
+@keyframes ab-blink { 0% { opacity: 0; transform: translateY(6px) scale(.9); } 8%, 30% { opacity: 1; transform: none; } 40%, 100% { opacity: 0; transform: translateY(-6px) scale(.95); } }
+@keyframes ab-stay { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.ci-donut { transform: rotate(-90deg); transform-origin: 60px 60px; }
+.ci-stage [data-ci-in] { opacity: 0; }
+.ci-stage .ab-blink, .ci-stage .ab-stay { opacity: 0; }
+.ci-stage.is-in .ci-donut { animation: ci-spin 1s cubic-bezier(.2, .8, .2, 1) both; }
+.ci-stage.is-in .ci-bar { animation: ci-bar 1s ease-out both; }
+.ci-stage.is-in .ab-t { animation: ab-win 6s ease-in-out infinite; }
+.ci-stage.is-in .ab-blink { animation: ab-blink 5.6s ease-in-out infinite; }
+.ci-stage.is-in .ab-stay { animation: ab-stay 0.6s ease-out 1.2s both; }
+.ci-stage.is-in [data-ci-in] { animation: ci-in 0.5s ease-out both; }
+
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
 .reveal.is-in { opacity: 1; transform: none; }
 
@@ -126,4 +144,8 @@
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
   .cable-flow { stroke-dasharray: none; opacity: 0.35; }
+  .ci-stage [data-ci-in], .ci-stage .ab-stay { opacity: 1; }
+  .ab-blink { display: none !important; }
+  .ab-t { background: #1fa971 !important; color: #fff !important; }
+  .ci-donut { transform: rotate(-90deg); }
 }
