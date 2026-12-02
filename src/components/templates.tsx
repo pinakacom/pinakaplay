@@ -12,7 +12,6 @@ import { SummaryTable } from "./sections/summary-table";
 import { Blocks, PageHero } from "./sections/blocks";
 import { AlsoFromPinaka, FlowDiagram, IndustriesGrid, Spotlight } from "./sections/visuals";
 import { ProblemStory } from "./motion/ProblemStory";
-import { ProductTabs } from "./motion/ProductTabs";
 import { ShopHome } from "./shop/ShopHome";
 import { StudioHome } from "./studio/StudioHome";
 import { LabsPricing } from "./labs/LabsPricing";
@@ -57,16 +56,17 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
           {site !== "labs" && (
             <div id="overview" data-nav-section="" className={anchor}>
               <Pillars data={data.pillars} site={site} />
-              <ProductTabs data={data.tabs} site={site} />
             </div>
           )}
           <div id="services" className={anchor}><CategoryBands site={site as BusinessSite} /></div>
           {site === "labs" && <LabsPricing />}
-          <div id="process" data-nav-section="" className={anchor}>
-            <FlowDiagram data={x.flow} site={site} />
-            <Steps {...data.steps} />
-          </div>
-          {site !== "labs" && (
+          {site !== "books" && (
+            <div id="process" data-nav-section="" className={anchor}>
+              <FlowDiagram data={x.flow} site={site} />
+              {site !== "labs" && <Steps {...data.steps} />}
+            </div>
+          )}
+          {site !== "labs" && site !== "books" && (
             <div id="proof" data-nav-section="" className={anchor}><Proof data={data.proof} site={site} /></div>
           )}
         </>

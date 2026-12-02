@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Minus } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { SHOP_PAGE as S } from "@/content/shop-page";
 import { SiteShell } from "../layout/SiteShell";
 import { SiteLink } from "../SiteLink";
@@ -8,7 +8,7 @@ import { LeadForm } from "../forms/LeadForm";
 import { ShopHeroDevices } from "./ShopHeroDevices";
 import { ShopPlatform } from "./ShopPlatform";
 import { ShopPricing } from "./ShopPricing";
-import { resolve, CALENDLY_URL } from "@/lib/sites";
+import { resolve, CALENDLY_URL, asset } from "@/lib/sites";
 
 function Head({ eyebrow, title, intro, center = false }: { eyebrow: string; title: string; intro?: string; center?: boolean }) {
   return (
@@ -44,22 +44,23 @@ function BarCard({ title, rows, featured = false }: { title: string; rows: reado
 
 function AudienceCard({ audience }: { audience: (typeof S.audiences)[number] }) {
   return (
-    <article id={audience.id} className="flex flex-col rounded-2xl border border-line bg-white p-6">
-      <span className="inline-flex size-12 items-center justify-center rounded-xl bg-ice text-night"><Icon name={audience.icon} className="size-6" /></span>
-      <h3 className="mt-5 text-[22px] leading-7 text-night">{audience.title}</h3>
-      <p className="mt-2 text-[14px] font-medium text-slate">{audience.subtitle}</p>
-      <p className="mt-5 text-[10.5px] font-bold uppercase tracking-[0.06em] text-down">Sound familiar?</p>
-      <ul className="mt-2 flex flex-col gap-1.5">
-        {audience.pains.map((p) => (
-          <li key={p} className="flex items-start gap-2 text-[13px] text-slate"><Minus className="mt-0.5 size-3.5 shrink-0 text-down" /> {p}</li>
-        ))}
-      </ul>
-      <ul className="mt-4 flex flex-1 flex-col gap-2 border-t border-line pt-4">
-        {audience.wins.map((w) => (
-          <li key={w} className="flex items-start gap-2 text-[13px] text-night"><Check className="mt-0.5 size-3.5 shrink-0 text-up" strokeWidth={2.5} /> {w}</li>
-        ))}
-      </ul>
-      <p className="mt-5 rounded-lg bg-sand px-3 py-2 text-[12px] font-medium text-slate">{audience.plan}</p>
+    <article id={audience.id} className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white">
+      <div className="relative aspect-[16/10] overflow-hidden">
+        <img src={asset(audience.image)} alt={audience.alt} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/90 via-night/20 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+          <span className="flex size-9 items-center justify-center rounded-lg bg-white/15 text-ice"><Icon name={audience.icon} className="size-4" /></span>
+          <h3 className="mt-3 text-[20px] leading-6 text-white">{audience.title}</h3>
+        </div>
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-[13px] font-medium text-slate">{audience.subtitle}</p>
+        <ul className="mt-4 flex flex-1 flex-col gap-2">
+          {audience.wins.map((w) => (
+            <li key={w} className="flex items-start gap-2 text-[12.5px] text-night"><Check className="mt-0.5 size-3.5 shrink-0 text-up" strokeWidth={2.5} /> {w}</li>
+          ))}
+        </ul>
+      </div>
     </article>
   );
 }
@@ -202,22 +203,8 @@ function ShopHomeContent() {
                 <p className="font-mono text-[12px] font-bold text-ocean">{String(i + 1).padStart(2, "0")}</p>
                 <h3 className="mt-3 text-[17px] text-night">{s.title}</h3>
                 <p className="mt-1.5 text-[13px] text-slate">{s.text}</p>
-                <p className="mt-3 text-[11px] font-semibold text-mute">{s.sub}</p>
               </div>
             ))}
-          </div>
-          <div className="mt-8 rounded-2xl bg-white p-6">
-            <h3 className="text-[19px] text-night">Try before you switch</h3>
-            <p className="mt-1.5 text-[13.5px] text-slate">Explore a demo store with sample data for a D2C coffee brand, a two-store apparel retailer or a South Indian café.</p>
-            <div className="mt-4 grid gap-3 md:grid-cols-3">
-              {S.switching.demos.map((d) => (
-                <SiteLink key={d.title} href={CALENDLY_URL} className="rounded-xl border border-line p-4 hover:border-night">
-                  <p className="text-[14px] font-semibold text-night">{d.title}</p>
-                  <p className="mt-1 text-[12.5px] text-slate">{d.text}</p>
-                  <span className="link-arrow mt-3 text-[12px] text-night">Book a demo <ArrowRight className="size-3.5" /></span>
-                </SiteLink>
-              ))}
-            </div>
           </div>
         </div>
       </section>
@@ -234,9 +221,6 @@ function ShopHomeContent() {
         <div className="container-x grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <Head eyebrow={S.demo.eyebrow} title={S.demo.title} intro={S.demo.intro} />
-            <ul className="mt-7 flex flex-col gap-3">
-              {S.demo.aside.map((a) => <li key={a} className="flex items-start gap-2.5 text-[14px] text-night"><Check className="mt-0.5 size-4 shrink-0 text-up" strokeWidth={3} /> {a}</li>)}
-            </ul>
             <p className="mt-6 text-[12.5px] text-mute">We reply within one working day. NDA available on request.</p>
           </div>
           <LeadForm fields={S.demo.fields} submit="Book my demo" subject="Pinaka Shop demo request" site="shop" />

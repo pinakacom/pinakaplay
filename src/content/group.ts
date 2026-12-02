@@ -11,13 +11,13 @@ export const group: SiteContent = {
       eyebrow: "Pinaka Play",
       titleA: "Build. Sell. Grow. Run.",
       titleB: "One partner for your whole business.",
-      intro: "Tech and AI, commerce, marketing and finance — four businesses, one team that already knows how the pieces fit together.",
+      intro: "Engineering, commerce, marketing and finance. One team.",
       card: {
         kind: "tiles",
         title: "Where do you want to start?",
         items: [
           { name: "Pinaka Labs", text: "AI infrastructure, ERP and product engineering", site: "labs" },
-          { name: "Launchpad", text: "Your AI team and GCC in India", site: "labs" },
+          { name: "Launchpad", text: "Your AI team and GCC", site: "labs" },
           { name: "Pinaka Shop", text: "Commerce for D2C, retail and F&B", site: "shop" },
           { name: "Pinaka Studio", text: "AI content and performance marketing", site: "studio" },
           { name: "Pinaka Books", text: "Bookkeeping to virtual CFO", site: "books" },
@@ -57,8 +57,8 @@ export const group: SiteContent = {
       intro: "Each business stands on its own. Together, they share data, people and a single point of contact.",
       items: [
         { label: "Labs", icon: "cpu", title: "Take AI and ERP from pilot to production.", text: "Architecture, build and support for AI infrastructure, ERP rollouts and new products.", link: { label: "Explore Pinaka Labs", path: "labs:/" }, rec: { title: "Move AI pilot to production", badge: "Plan ready", current: { label: "Current state", value: "Pilot only" }, proposed: { label: "Proposed", value: "Live in 8 weeks" }, reason: "Data pipeline and evaluation are the blockers. Fix both before scaling users." } },
-        { label: "Launchpad", icon: "rocket", title: "Your AI team and GCC in India.", text: "Start with a 3–5 person AI pod, grow into a team, then into your own Global Capability Centre.", link: { label: "Explore Launchpad", path: "labs:/launchpad" }, rec: { title: "Start with an AI pod", badge: "Recommended", current: { label: "Hiring alone", value: "6+ months" }, proposed: { label: "With Launchpad", value: "Pod in weeks" }, reason: "Prove two use cases with a pod, then scale into a team without re-hiring." } },
-        { label: "Shop", icon: "shopping-bag", title: "Sell online, in-store and at the counter.", text: "Storefront, POS, inventory, payments and F&B tools in one platform built for India.", link: { label: "Explore Pinaka Shop", path: "shop:/" }, rec: { title: "Unify three sales channels", badge: "Setup plan", current: { label: "Today", value: "3 systems" }, proposed: { label: "With Pinaka Shop", value: "1 platform" }, reason: "One catalogue and stock count across website, stores and aggregators." } },
+        { label: "Launchpad", icon: "rocket", title: "Your AI team and GCC.", text: "Start with a 3–5 person AI pod, grow into a team, then into your own Global Capability Centre.", link: { label: "Explore Launchpad", path: "labs:/launchpad" }, rec: { title: "Start with an AI pod", badge: "Recommended", current: { label: "Hiring alone", value: "6+ months" }, proposed: { label: "With Launchpad", value: "Pod in weeks" }, reason: "Prove two use cases with a pod, then scale into a team without re-hiring." } },
+        { label: "Shop", icon: "shopping-bag", title: "Sell online, in-store and at the counter.", text: "Storefront, POS, inventory, payments and F&B tools in one platform built for how you sell.", link: { label: "Explore Pinaka Shop", path: "shop:/" }, rec: { title: "Unify three sales channels", badge: "Setup plan", current: { label: "Today", value: "3 systems" }, proposed: { label: "With Pinaka Shop", value: "1 platform" }, reason: "One catalogue and stock count across website, stores and aggregators." } },
         { label: "Studio", icon: "sparkles", title: "More creatives, better return on spend.", text: "AI-native content production and performance marketing managed week by week.", link: { label: "Explore Pinaka Studio", path: "studio:/" }, rec: { title: "Refresh fatigued creatives", badge: "Action needed", current: { label: "Live creatives", value: "4" }, proposed: { label: "Proposed", value: "20 variants" }, reason: "Frequency is rising on the same ads. Test new hooks before raising budget." } },
         { label: "Books", icon: "calculator", title: "Clean books, clear numbers.", text: "Monthly books, compliance, MIS and a virtual CFO when you need one.", link: { label: "Explore Pinaka Books", path: "books:/" }, rec: { title: "Close books by the 5th", badge: "Monthly plan", current: { label: "Today", value: "Day 20+" }, proposed: { label: "With Pinaka Books", value: "Day 5" }, reason: "Bank feeds and a fixed document calendar remove most of the delay." } },
       ],

@@ -16,4 +16,4 @@ export const F = {
   message: { name: "message", label: "What do you need help with?", type: "textarea" } as FormField,
 };
 
-export const BUSINESS_OPTIONS = ["Pinaka Labs — tech, AI, ERP", "Launchpad — AI team or GCC in India", "Pinaka Shop — commerce platform", "Pinaka Studio — marketing", "Pinaka Books — finance", "Not sure yet"];
+export const BUSINESS_OPTIONS = ["Pinaka Labs — tech, AI, ERP", "Launchpad — AI team or GCC", "Pinaka Shop — commerce platform", "Pinaka Studio — marketing", "Pinaka Books — finance", "Not sure yet"];

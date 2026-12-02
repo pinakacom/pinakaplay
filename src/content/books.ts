@@ -1,20 +1,6 @@
 import type { SiteContent } from "./types";
-import { F, TRUST } from "./shared";
+import { TRUST } from "./shared";
 import { CALENDLY_URL } from "@/lib/sites";
-
-const healthForm = {
-  type: "form" as const,
-  title: "Book your free consultation",
-  intro: "A 30-minute call with a finance expert. We'll review your books and processes, then recommend the right plan.",
-  subject: "Pinaka Books free consultation",
-  submit: "Book my free call",
-  aside: ["30-minute call with a finance expert", "Review of your current books and processes", "A recommendation for the right plan", "Strictly confidential, NDA on request"],
-  fields: [F.name, F.email, F.company, F.phone,
-    { name: "business_type", label: "Business type", type: "select" as const, options: ["D2C", "Retail", "F&B", "Startup / SaaS", "Services", "GCC / subsidiary", "Other"], required: true },
-    { name: "revenue", label: "Annual revenue", type: "select" as const, options: ["Under ₹1 Cr", "₹1–10 Cr", "₹10–50 Cr", "₹50 Cr+"] },
-    { name: "tool", label: "Current accounting tool", type: "select" as const, options: ["Tally", "Zoho Books", "QuickBooks", "Xero", "Excel", "Other"] },
-    { name: "message", label: "Main problems today", type: "textarea" as const }],
-};
 
 export const books: SiteContent = {
   home: {
@@ -101,7 +87,7 @@ export const books: SiteContent = {
       { q: "Which accounting software do you use?", a: "Yours. We work in Tally, Zoho Books, QuickBooks and Xero, and can help you move if needed." },
       { q: "Do you file GST and TDS returns?", a: "We prepare and check everything for filing. Where a qualified professional must sign or file, we coordinate with your CA or ours." },
       { q: "How do you keep our data confidential?", a: "NDA by default, named access only, and your data deleted when we part ways." },
-      { q: "How is pricing set?", a: "Fixed monthly plans: bookkeeping from ₹7,999, bookkeeping with compliance from ₹14,999, and bookkeeping with FP&A and CFO advisory from ₹39,999. India pricing excludes 18% GST; international pricing is in USD." },
+      { q: "How is pricing set?", a: "Fixed monthly plans: bookkeeping from ₹7,999, bookkeeping with compliance from ₹14,999, and bookkeeping with FP&A and CFO advisory from ₹39,999. INR prices exclude 18% GST; USD prices exclude applicable taxes." },
     ],
     trust: TRUST,
     cta: { title: "Close your books on time, every month.", sub: "Start with a free consultation. Strictly confidential." },
@@ -166,17 +152,17 @@ export const books: SiteContent = {
     {
       slug: "pricing",
       meta: { title: "Pricing — Pinaka Books", description: "Bookkeeping from ₹7,999/month, compliance from ₹14,999/month, and FP&A plus CFO advisory from ₹39,999/month. Start with a free consultation." },
-      hero: { eyebrow: "Pricing", titleA: "Simple monthly plans.", titleB: "Start with a free call.", intro: "Bookkeeping to CFO advisory, priced monthly. INR + 18% GST in India; USD elsewhere.", primary: { label: "Book a free call", path: CALENDLY_URL } },
+      hero: { eyebrow: "Pricing", titleA: "Simple monthly plans.", titleB: "Start with a free call.", intro: "Bookkeeping to CFO advisory, priced monthly. INR + GST; USD for international clients.", primary: { label: "Book a free call", path: CALENDLY_URL } },
       blocks: [
-        { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then pick your level of support.", note: "India pricing is in INR and excludes 18% GST. International pricing is in USD.", custom: { title: "Custom pack", text: "Need a different scope? Choose a shared finance pod or a dedicated team, priced by the number of hours after the free consultation.", cta: { label: "Book a free call", path: CALENDLY_URL } }, plans: [
+        { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then pick your level of support.", note: "INR prices exclude 18% GST; USD prices exclude applicable taxes.", custom: { title: "Custom pack", text: "Need a different scope? Choose a shared finance pod or a dedicated team, priced by the number of hours after the free consultation.", cta: { label: "Book a free call", path: CALENDLY_URL } }, plans: [
           { name: "Free consultation", price: "₹0", priceUsd: "$0", note: "No commitment", features: ["30-minute call with a finance expert", "Review of your current books and processes", "Recommendation on the right plan"], cta: { label: "Book a free call", path: CALENDLY_URL } },
           { name: "Bookkeeping", price: "₹7,999", priceUsd: "$249", period: "/month", note: "For clean, current books", features: ["Monthly bookkeeping", "Bank reconciliation", "Monthly P&L and Balance Sheet"], cta: { label: "Book a free call", path: CALENDLY_URL } },
-          { name: "Bookkeeping + Compliance", price: "₹14,999", priceUsd: "$499", period: "/month", note: "For businesses that need to file", features: ["Everything in Bookkeeping", "GST and TDS filings (India) or sales tax filings (International)", "Compliance calendar and reminders"], cta: { label: "Book a free call", path: CALENDLY_URL }, featured: true, badge: "Most Popular" },
+          { name: "Bookkeeping + Compliance", price: "₹14,999", priceUsd: "$499", period: "/month", note: "For businesses that need to file", features: ["Everything in Bookkeeping", "GST and TDS filings, or sales tax filings internationally", "Compliance calendar and reminders"], cta: { label: "Book a free call", path: CALENDLY_URL }, featured: true, badge: "Most Popular" },
           { name: "Bookkeeping + Compliance + FP&A + CFO Advisory", price: "₹39,999", priceUsd: "$1,299", period: "/month", note: "For a full finance function", features: ["Everything in Bookkeeping and Compliance", "Budgeting and forecasting", "Monthly MIS and KPI dashboard", "Monthly CFO advisory call"], cta: { label: "Book a free call", path: CALENDLY_URL } },
         ] },
         { type: "faq", items: [
           { q: "What is included in the free consultation?", a: "A 30-minute call with a finance expert, a review of your current books and processes, and a recommendation for the right plan. No obligation." },
-          { q: "How does billing work?", a: "Plans are billed monthly. India pricing excludes 18% GST; international pricing is charged in USD. Your first month is a paid pilot." },
+          { q: "How does billing work?", a: "Plans are billed monthly. INR prices exclude 18% GST; USD prices exclude applicable taxes. Your first month is a paid pilot." },
           { q: "Can we start with a smaller scope?", a: "Yes. We can scope a custom pack with a shared finance pod or a dedicated team, priced by the number of hours after the free consultation." },
         ] },
       ],
@@ -211,12 +197,6 @@ export const books: SiteContent = {
         ] },
         { type: "callout", title: "Get these for your business", text: "Start with a free consultation.", cta: { label: "Book a free call", path: CALENDLY_URL } },
       ],
-    },
-    {
-      slug: "health-check",
-      meta: { title: "Free consultation — Pinaka Books", description: "Book a free 30-minute consultation with a finance expert. Review your books, compliance and reporting, and get a recommendation." },
-      hero: { eyebrow: "Free consultation", titleA: "Talk to a finance expert.", titleB: "Start with a free call.", intro: "Thirty minutes on your books, compliance and reporting. We'll recommend the right plan — no obligation." },
-      blocks: [healthForm],
     },
   ],
 };

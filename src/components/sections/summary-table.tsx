@@ -22,8 +22,8 @@ const ROWS = [
     site: "labs" as const,
     icon: "rocket",
     name: "Launchpad",
-    what: "An AI team, then your own GCC in India",
-    for: "Global companies setting up in India",
+    what: "An AI team, then your own GCC",
+    for: "Global companies building delivery teams",
     path: "/launchpad",
   },
   {

@@ -17,7 +17,7 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes(`href="#${id}"`), `${site}: missing #${id} navigation`);
     assert.ok(html.includes(`data-nav-section="${id}"`), `${site}: missing #${id} scroll marker`);
   }
-  const unlisted = site === "labs" ? ["process", "pricing", "trust", "questions"] : site === "shop" ? ["switching", "trust", "faq", "demo"] : site === "studio" ? ["growth-audit", "creative-audit", "trust"] : ["overview", "process", "proof", "trust", "questions"];
+  const unlisted = site === "labs" ? ["process", "pricing", "trust", "questions"] : site === "shop" ? ["switching", "trust", "faq", "demo"] : site === "studio" ? ["growth-audit", "creative-audit", "trust"] : site === "books" ? ["overview", "trust", "questions"] : ["overview", "process", "proof", "trust", "questions"];
   for (const id of unlisted) {
     assert.ok(html.includes(`id="${id}"`), `${site}: missing unlisted #${id} content`);
   }
@@ -79,7 +79,7 @@ assert.ok(!booksHtml.includes("Finance operations, handled."), "books: removed F
 for (const text of ["Free consultation", "₹7,999", "$249", "₹14,999", "$499", "₹39,999", "$1,299", "Most Popular", "Book a free call", "Custom pack", "shared finance pod", "dedicated team"]) {
   assert.ok(booksHtml.includes(text), `books: missing pricing content: ${text}`);
 }
-assert.ok(booksHtml.includes("excludes 18% GST"), "books: GST note missing");
+assert.ok(booksHtml.includes("18% GST"), "books: GST note missing");
 assert.ok(booksHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "books: Calendly CTA missing");
 assert.ok(!booksHtml.includes("Custom quote"), "books: old custom-quote pricing still present");
 
