@@ -49,7 +49,7 @@ export type Block =
   | { type: "chevrons"; title: string; intro?: string; items: { title: string; text: string }[] }
   | { type: "checklist"; title: string; intro?: string; items: string[]; aside?: { title: string; text: string } }
   | { type: "table"; title: string; intro?: string; columns: string[]; rows: string[][]; note?: string }
-  | { type: "pricing"; title: string; intro?: string; cols?: 2 | 4; plans: { name: string; price: string; priceUsd?: string; period?: string; note: string; features: string[]; cta: Link; featured?: boolean; badge?: string }[]; custom?: { title: string; text: string; cta: Link }; addons?: { name: string; text: string; tag: string }[]; note?: string }
+  | { type: "pricing"; title: string; intro?: string; cols?: 2 | 4; plans: { name: string; price: string; priceUsd?: string; period?: string; note: string; features: string[]; cta: Link; featured?: boolean; badge?: string }[]; custom?: { title: string; text: string; cta: Link }; addons?: { name: string; text: string; tag: string }[]; note?: string; talk?: Link }
   | { type: "faq"; title?: string; items: { q: string; a: string }[] }
   | { type: "experts" }
   | { type: "form"; title: string; intro: string; fields: FormField[]; submit: string; aside: string[]; subject: string }

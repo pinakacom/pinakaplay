@@ -1,6 +1,6 @@
 import type { SiteContent } from "./types";
 import { TRUST } from "./shared";
-import { CALENDLY_URL } from "@/lib/sites";
+import { CALENDLY_URL, PARENT } from "@/lib/sites";
 
 export const books: SiteContent = {
   home: {
@@ -156,7 +156,7 @@ export const books: SiteContent = {
       meta: { title: "Pricing — Pinaka Books", description: "Bookkeeping from ₹7,999/month, compliance from ₹14,999/month, and a custom Scale plan for FP&A and CFO advisory. Start with a free consultation." },
       hero: { eyebrow: "Pricing", titleA: "Simple monthly plans.", titleB: "Start with a free call.", intro: "Clear monthly plans for bookkeeping and compliance, plus a custom Scale plan for FP&A and CFO advisory. INR + GST; USD for international clients.", primary: { label: "Book a free call", path: CALENDLY_URL } },
       blocks: [
-        { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then pick your level of support.", note: "INR prices exclude 18% GST; USD prices exclude applicable taxes.", custom: { title: "Custom pack", text: "Need a different scope? Choose a shared finance pod or a dedicated team, priced by the number of hours after the free consultation.", cta: { label: "Book a free call", path: CALENDLY_URL } }, plans: [
+        { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then pick your level of support.", note: "INR prices exclude 18% GST; USD prices exclude applicable taxes.", talk: { label: "Talk to us", path: PARENT.whatsapp }, custom: { title: "Custom pack", text: "Need a different scope? Choose a shared finance pod or a dedicated team, priced by the number of hours after the free consultation.", cta: { label: "Book a free call", path: CALENDLY_URL } }, plans: [
           { name: "Free consultation", price: "₹0", priceUsd: "$0", note: "No commitment", features: ["30-minute call with a finance expert", "Review of your current books and processes", "Recommendation on the right plan"], cta: { label: "Book a free call", path: CALENDLY_URL } },
           { name: "Bookkeeping", price: "₹7,999", priceUsd: "$249", period: "/month", note: "For clean, current books", features: ["Monthly bookkeeping", "Bank reconciliation", "Monthly P&L and Balance Sheet"], cta: { label: "Book a free call", path: CALENDLY_URL } },
           { name: "Bookkeeping + Compliance", price: "₹14,999", priceUsd: "$499", period: "/month", note: "For businesses that need to file", features: ["Everything in Bookkeeping", "GST and TDS filings, or sales tax filings internationally", "Compliance calendar and reminders"], cta: { label: "Book a free call", path: CALENDLY_URL }, featured: true, badge: "Most Popular" },
