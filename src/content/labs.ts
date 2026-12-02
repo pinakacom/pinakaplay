@@ -1,15 +1,5 @@
 import type { SiteContent } from "./types";
-import { F, TRUST } from "./shared";
-
-const contactForm = (title: string, subject: string, submit: string) => ({
-  type: "form" as const,
-  title,
-  intro: "Tell us about your systems and what you want to change. An engineer — not a salesperson — replies within one working day.",
-  subject,
-  submit,
-  aside: ["Reply within one working day", "NDA before any detail is shared", "Fixed-price first step", "Prefer to talk? Call or WhatsApp +91 96643 69464"],
-  fields: [F.name, F.email, F.company, F.phone, { name: "service", label: "Service", type: "select" as const, options: ["AI infrastructure", "ERP", "Product Consulting", "Launchpad — AI pod / team / GCC", "Not sure yet"], required: true }, { name: "timeline", label: "Timeline", type: "select" as const, options: ["Now", "Next 3 months", "Exploring"] }, F.message],
-});
+import { TRUST } from "./shared";
 
 export const labs: SiteContent = {
   home: {
@@ -239,7 +229,7 @@ export const labs: SiteContent = {
       slug: "contact",
       meta: { title: "Contact — Pinaka Labs", description: "Talk to an engineer at Pinaka Labs." },
       hero: { eyebrow: "Contact", titleA: "Talk to an engineer,", titleB: "not a sales team.", intro: "Tell us what you're building or fixing. We reply within one working day." },
-      blocks: [contactForm("Book a tech consultation", "Pinaka Labs enquiry", "Book a consultation")],
+      blocks: [{ type: "contact", title: "Talk to an engineer", intro: "Tell us what you're building or fixing. Message us on WhatsApp, book a call, or email.", subject: "Pinaka Labs enquiry" }],
     },
   ],
 };

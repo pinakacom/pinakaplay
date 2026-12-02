@@ -133,7 +133,7 @@ export function GroupHero({ data }: { data: HomeContent["hero"] }) {
             <LeadInline site="group" buttonLabel="Talk to us" mobileButtonLabel="Talk to us" />
           </div>
           <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-            <SiteLink href="https://wa.me/919664369464" className="font-semibold text-night underline underline-offset-2 hover:text-ocean">WhatsApp +91 96643 69464</SiteLink>
+            <SiteLink href="https://wa.me/919664369464" className="font-semibold text-night underline underline-offset-2 hover:text-ocean">WhatsApp</SiteLink>
           </div>
         </div>
         <ConnectedHub />

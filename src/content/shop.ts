@@ -231,7 +231,7 @@ export const shop: SiteContent = {
           { icon: "compass", title: "Roadmap input", text: "Direct say in which features we build next." },
         ] },
         { type: "checklist", title: "What we ask in return", items: ["Honest feedback in a monthly call", "Patience with early rough edges — we fix fast", "Permission for a case study, only if you're happy"] },
-        { type: "form", title: "Apply for early access", intro: "Tell us about your business. We reply within one working day.", subject: "Pinaka Shop early access", submit: "Apply", aside: ["Limited founding-merchant slots", "No commitment to apply", "Free migration for founding merchants"], fields: [F.name, F.email, F.company, F.phone, BIZ, { name: "locations", label: "Number of stores / outlets", type: "select", options: ["Online only", "1", "2–5", "6–20", "20+"] }, F.website, F.message] },
+        { type: "contact", title: "Apply for early access", intro: "Tell us about your business. We reply within one working day.", subject: "Pinaka Shop early access" },
       ],
     },
     {
@@ -239,7 +239,7 @@ export const shop: SiteContent = {
       meta: { title: "Book a demo — Pinaka Shop", description: "See Pinaka Shop set up for your business in 30 minutes." },
       hero: { eyebrow: "Book a demo", titleA: "See it set up", titleB: "for your business.", intro: "A 30-minute walkthrough on a demo store configured for D2C, retail or F&B." },
       blocks: [
-        { type: "form", title: "Book your 30-minute demo", intro: "Tell us a little about your business so we can set up the right demo.", subject: "Pinaka Shop demo request", submit: "Book a demo", aside: ["Your channels: website, store, tables, aggregators", "A live demo store for your business type", "Pricing and migration for your setup", "Your questions answered"], fields: [F.name, F.email, F.phone, F.company, BIZ, { name: "volume", label: "Monthly orders (approx.)", type: "select", options: ["Under 500", "500–5,000", "5,000–50,000", "50,000+"] }] },
+        { type: "contact", title: "Book a 30-minute demo", intro: "See the platform set up for a business like yours, or message us first.", subject: "Pinaka Shop demo" },
         { type: "prose", title: "Security and data ownership", paragraphs: ["Your customer and order data belongs to you and can be exported at any time. Payments are processed by regulated payment gateways; we never store card details."] },
       ],
     },

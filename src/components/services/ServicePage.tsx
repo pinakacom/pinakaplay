@@ -26,7 +26,6 @@ export function ServicePage({ site, page }: { site: BusinessSite; page: ServiceP
       name: "Pinaka Play",
       url: base,
       email: CONTACT_EMAIL,
-      telephone: PARENT.phone,
       areaServed,
     },
     {

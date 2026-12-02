@@ -6,7 +6,6 @@ const demoFields: FormField[] = [
   F.name,
   F.email,
   F.company,
-  F.phone,
   { name: "business_type", label: "Business type", type: "select", options: ["D2C brand", "Retail store / chain", "Restaurant / café", "Cloud kitchen", "Other"], required: true },
   { name: "stores", label: "Stores / outlets", type: "select", options: ["Online only", "1", "2–5", "6–20", "20+"], required: true },
   { name: "orders", label: "Monthly orders", type: "select", options: ["Under 500", "500–5,000", "5,000–50,000", "50,000+"], required: true },

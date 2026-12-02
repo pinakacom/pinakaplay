@@ -10,6 +10,7 @@ import { resolve, href, SITES, type SiteKey } from "@/lib/sites";
 import { detailAccent } from "@/lib/detail-accents";
 import { BooksExperts } from "../books/BooksExperts";
 import { PricingPlans } from "./pricing-plans";
+import { ContactCta } from "./contact-cta";
 
 export function PageHero({ data, site, chips }: { data: PageContent["hero"]; site: SiteKey; chips: Chip[] }) {
   const meta = SITES[site];
@@ -304,6 +305,8 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
       return <Faq items={b.items} title={b.title} />;
     case "experts":
       return <BooksExperts />;
+    case "contact":
+      return <ContactCta title={b.title} intro={b.intro} subject={b.subject} />;
     case "form":
       return (
         <section className={`section ${bg}`}>

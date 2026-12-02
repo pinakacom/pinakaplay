@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, PARENT, SITES, type SiteKey } from "@/lib/sites";
+import { CONTACT_EMAIL, SITES, type SiteKey } from "@/lib/sites";
 import { productionUrl } from "@/lib/urls";
 
 const SERVICES: Record<SiteKey, string[]> = {
@@ -62,14 +62,12 @@ export function StructuredData({ site, faqs }: { site: SiteKey; faqs: { q: strin
     logo: { "@type": "ImageObject", url: `${base}brand/pinaka-mark-official.png` },
     description: "Pinaka Play builds and runs technology, commerce, marketing and finance for growing companies.",
     email: CONTACT_EMAIL,
-    telephone: PARENT.phone,
     areaServed,
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "sales",
         email: CONTACT_EMAIL,
-        telephone: PARENT.phone,
         areaServed,
         availableLanguage: ["en"],
       },
