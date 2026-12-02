@@ -25,8 +25,8 @@ function StudioHomeContent() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#EAF8FB_0%,#FFFFFF_100%)]">
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 size-[560px] rounded-full bg-[#7EE7FF] opacity-25 blur-[100px]" />
-        <div className="container-x relative grid items-center gap-10 py-14 lg:grid-cols-[0.92fr_1.08fr] lg:py-20">
-          <div>
+        <div className="container-x relative grid items-center gap-8 py-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:py-20">
+          <div className="min-w-0">
             <span className="ps-hero-in inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-ocean shadow-[0_4px_14px_-8px_rgba(3,56,85,0.45)]" style={{ animationDelay: "0s" }}>
               <Icon name="sparkles" className="sparkle-twinkle size-4 text-night" strokeWidth={1.8} />
               {S.hero.eyebrow}
