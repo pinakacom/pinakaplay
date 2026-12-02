@@ -76,6 +76,7 @@ for (const id of ["growth-audit", "creative-audit", "pricing", "campaign-studio"
   assert.ok(studioHtml.includes(`id="${id}"`), `studio: missing section #${id}`);
 }
 assert.ok(studioHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "studio: Calendly CTA missing");
+assert.ok(studioHtml.includes("ci-stage") && studioHtml.includes("ab-t") && studioHtml.includes("ab-blink"), "studio: campaign motion classes missing");
 const studioNavOrder = ["services", "campaign-studio", "work", "pricing", "faq"].map((id) => studioHtml.indexOf(`href="#${id}"`));
 assert.ok(studioNavOrder.every((at, i) => at > -1 && (i === 0 || at > studioNavOrder[i - 1])), "studio: header sections out of order");
 
