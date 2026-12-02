@@ -27,25 +27,29 @@ function StudioHomeContent() {
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 size-[560px] rounded-full bg-[#7EE7FF] opacity-25 blur-[100px]" />
         <div className="container-x relative grid items-center gap-10 py-14 lg:grid-cols-[0.92fr_1.08fr] lg:py-20">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-ocean shadow-[0_4px_14px_-8px_rgba(3,56,85,0.45)]">
-              <Icon name="sparkles" className="size-4 text-night" strokeWidth={1.8} />
+            <span className="ps-hero-in inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-ocean shadow-[0_4px_14px_-8px_rgba(3,56,85,0.45)]" style={{ animationDelay: "0s" }}>
+              <Icon name="sparkles" className="sparkle-twinkle size-4 text-night" strokeWidth={1.8} />
               {S.hero.eyebrow}
             </span>
             <h1 className="mt-5 max-w-[620px] text-[42px] font-extrabold leading-[1.02] tracking-[-0.04em] text-night sm:text-[52px] lg:text-[54px]">
-              {S.hero.titleA} <span className="text-[#F26B4E]">{S.hero.titleB}</span>
+              <span className="ps-hero-in block" style={{ animationDelay: "0.1s" }}>{S.hero.titleA}</span>
+              <span className="ps-hero-in mt-1 block" style={{ animationDelay: "0.25s" }}>
+                <span className="ps-sweep-text inline-block">{S.hero.titleB}</span>
+              </span>
             </h1>
-            <p className="mt-5 max-w-[520px] text-[17px] font-medium text-slate md:text-[19px]">{S.hero.intro}</p>
-            <div className="mt-7 flex flex-col gap-2 sm:flex-row sm:flex-nowrap sm:items-center sm:gap-2.5">
-              <SiteLink href={resolve(S.hero.primary.path, "studio")} className="btn-dark h-12 rounded-xl px-4 text-[13.5px]">
+            <p className="ps-hero-in mt-5 max-w-[520px] text-[17px] font-medium text-slate md:text-[19px]" style={{ animationDelay: "0.4s" }}>{S.hero.intro}</p>
+            <div className="ps-hero-in mt-7 flex flex-col gap-2 sm:flex-row sm:flex-nowrap sm:items-center sm:gap-2.5" style={{ animationDelay: "0.55s" }}>
+              <SiteLink href={resolve(S.hero.primary.path, "studio")} className="group btn-dark h-12 rounded-xl px-4 text-[13.5px] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-18px_rgba(3,56,85,0.55)]">
                 <Calendar className="size-4" /> {S.hero.primary.label}
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
               </SiteLink>
-              <SiteLink href={S.hero.secondary.path} className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border border-night/15 bg-white px-4 text-[13px] font-semibold text-night transition-colors hover:border-night">
+              <SiteLink href={S.hero.secondary.path} className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border border-night/15 bg-white px-4 text-[13px] font-semibold text-night transition-colors duration-200 hover:border-ocean hover:bg-[#EAF8FB]">
                 <Target className="size-4" /> {S.hero.secondary.label}
               </SiteLink>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5">
-              {S.hero.points.map((p) => (
-                <li key={p.label} className="flex items-center gap-2 text-[12px] font-semibold text-slate">
+              {S.hero.points.map((p, i) => (
+                <li key={p.label} className="ps-hero-in flex items-center gap-2 text-[12px] font-semibold text-slate" style={{ animationDelay: `${0.7 + i * 0.1}s` }}>
                   <span className="flex size-7 items-center justify-center rounded-lg bg-white text-ocean shadow-[0_2px_8px_-4px_rgba(3,56,85,0.4)]">
                     <Icon name={p.icon} className="size-3.5" strokeWidth={1.8} />
                   </span>
