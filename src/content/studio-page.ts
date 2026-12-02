@@ -1,4 +1,4 @@
-import { CALENDLY_URL } from "@/lib/sites";
+import { CALENDLY_URL, PARENT } from "@/lib/sites";
 
 export const STUDIO_PAGE = {
   hero: {
@@ -115,7 +115,7 @@ export const STUDIO_PAGE = {
       priceUsd: "",
       note: "Full team, every channel. INR or USD, scoped to your team.",
       features: ["50+ stills · 15+ videos", "All platforms incl. marketplaces", "AI targeting + segments", "Full CX + social"],
-      cta: { label: "Talk to us", path: CALENDLY_URL },
+      cta: { label: "Talk to us", path: PARENT.whatsapp },
     },
   ],
   trust: [

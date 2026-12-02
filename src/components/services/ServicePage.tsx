@@ -167,7 +167,7 @@ export function ServicePage({ site, page }: { site: BusinessSite; page: ServiceP
               </SiteLink>
             </div>
           </div>
-          <SiteLink href={CALENDLY_URL} className="btn-dark h-11 shrink-0 px-5">
+          <SiteLink href={PARENT.whatsapp} className="btn-dark h-11 shrink-0 px-5">
             Talk to us <ArrowRight className="size-4" />
           </SiteLink>
         </div>

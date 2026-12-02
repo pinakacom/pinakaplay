@@ -2,12 +2,27 @@
 
 import { useId } from "react";
 import { ArrowRight } from "lucide-react";
-import { resolve, SITES, type SiteKey } from "@/lib/sites";
+import { resolve, SITES, CONTACT_EMAIL, type SiteKey } from "@/lib/sites";
+import { SiteLink } from "../SiteLink";
 
-/** Email field with the button inside (Triple Whale style). Sends the visitor to the site's main form with the email filled in. */
+/** Primary conversion. External destinations (Calendly, WhatsApp) render as a direct link; internal ones as an email capture form. */
 export function LeadInline({ site, buttonLabel, mobileButtonLabel = "Start", dark = false }: { site: SiteKey; buttonLabel: string; mobileButtonLabel?: string; dark?: boolean }) {
   const id = useId();
   const target = resolve(SITES[site].primaryCta.path, site);
+
+  if (/^https?:/i.test(target)) {
+    return (
+      <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <SiteLink href={target} className={`${dark ? "btn-ice" : "btn-dark"} h-11 px-5`}>
+          {buttonLabel} <ArrowRight className="size-4" aria-hidden="true" />
+        </SiteLink>
+        <a href={`mailto:${CONTACT_EMAIL}`} className={`link-arrow text-[13px] ${dark ? "text-ice" : "text-night"}`}>
+          Email us <ArrowRight className="size-3.5" aria-hidden="true" />
+        </a>
+      </div>
+    );
+  }
+
   return (
     <form
       action={target}

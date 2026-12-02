@@ -22,7 +22,7 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes(`id="${id}"`), `${site}: missing unlisted #${id} content`);
   }
   assert.ok(html.includes("data-nav-section=\"\""), `${site}: no unlisted scroll markers`);
-  if (site !== "studio") assert.ok(html.includes("<form"), `${site}: missing lead form`);
+  if (site === "shop") assert.ok(html.includes("<form"), `${site}: missing demo form`);
   assert.ok(html.includes('aria-label="Main"'), `${site}: missing header section menu`);
   assert.ok(html.includes('application/ld+json') && html.includes('"@type":"Organization"'), `${site}: missing organization structured data`);
   assert.ok(html.includes('"@type":"FAQPage"'), `${site}: missing FAQ structured data`);
@@ -81,7 +81,7 @@ for (const site of ["shop", "studio", "books", "labs"]) {
 }
 
 const shopHtml = readFileSync("out/shop/index.html", "utf8");
-for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS and operations, all connected.", "Stop paying extra to sell.", "Launch Store", "Customer Insights", "₹1,799", "₹4,999", "Custom pricing", "Get started", "Talk to us", "Included in every plan", "Compare all features", "$ USD", "₹499/mo", "$9/mo", "Book a free demo", "Questions merchants ask us", "Book my demo", "0% platform fee", "AI: restock 24 units", "Order paid", "Know who buys.", "Target who will.", "A playbook for every market", "Only opted-in customers", "Grow with Pinaka Shop.", "Become a partner"]) {
+for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS and operations, all connected.", "Stop paying extra to sell.", "Launch Store", "Customer Insights", "₹1,799", "₹4,999", "Custom pricing", "Get started", "Talk to us", "Included in every plan", "Compare all features", "$ USD", "₹499/mo", "$9/mo", "Book a free demo", "Questions merchants ask us", "Send request", "0% platform fee", "AI: restock 24 units", "Order paid", "Know who buys.", "Target who will.", "A playbook for every market", "Only opted-in customers", "Grow with Pinaka Shop.", "Become a partner"]) {
   assert.ok(shopHtml.includes(text), `shop: missing page content: ${text}`);
 }
 assert.ok(shopHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "shop: Calendly CTA missing");

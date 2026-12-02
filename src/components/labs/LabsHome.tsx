@@ -10,6 +10,7 @@ import { SiteLink } from "../SiteLink";
 import { LabsPricing } from "./LabsPricing";
 import { detailAccent } from "@/lib/detail-accents";
 import { StructuredData } from "../seo/StructuredData";
+import { CALENDLY_URL } from "@/lib/sites";
 
 const SERVICES = [
   { slug: "ai-infrastructure", icon: "server-cog", title: "AI infrastructure", text: "Agents, RAG and LLMs running in production.", count: "8 services" },
@@ -73,7 +74,7 @@ export function LabsHome() {
           data={home.pillars}
           site="labs"
           eyebrow="How we deliver"
-          cta={{ label: "Book a free call", path: "/contact" }}
+          cta={{ label: "Book a free call", path: CALENDLY_URL }}
         />
       </div>
 

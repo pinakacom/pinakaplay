@@ -1,6 +1,6 @@
 import type { FormField } from "./types";
 import { F } from "./shared";
-import { CALENDLY_URL } from "@/lib/sites";
+import { CALENDLY_URL, PARENT } from "@/lib/sites";
 
 const demoFields: FormField[] = [
   F.name,
@@ -220,7 +220,7 @@ export const SHOP_PAGE = {
           { icon: "plug", label: "API & ERP integration" },
           { icon: "user-check", label: "Dedicated account manager" },
         ],
-        cta: { label: "Talk to us", path: CALENDLY_URL },
+        cta: { label: "Talk to us", path: PARENT.whatsapp },
         footnote: "30-min call · tailored quote",
       },
     ],
