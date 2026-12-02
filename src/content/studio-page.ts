@@ -120,6 +120,153 @@ export const STUDIO_PAGE = {
     { icon: "folder-check", title: "You own everything", text: "Creatives, source files and data." },
     { icon: "users", title: "Role-based access", text: "Named people only, removed on exit." },
   ],
+  campaignStudio: {
+    eyebrow: "Campaign Studio",
+    titleA: "Data-driven campaigns.",
+    titleB: "Creative that converts.",
+    intro: "Creative strategy and performance marketing in one plan: the right message, to the right buyer, on the right channel, measured on sales.",
+    cta: { label: "Get a creative strategy audit", path: "#creative-audit" },
+    spend: {
+      title: "Spend by channel",
+      note: "This month · sample",
+      insight: "UGC hook B holds 46% past 3s",
+      action: "Scale hook B, pause 3 losers",
+      rows: [
+        { name: "Meta", value: 45, color: "#033855" },
+        { name: "Google", value: 30, color: "#F26B4E" },
+        { name: "YouTube", value: 15, color: "#E8A33D" },
+        { name: "Marketplaces", value: 10, color: "#008173" },
+      ],
+    },
+    plan: {
+      label: "What we plan",
+      items: [
+        { icon: "magnet", title: "Hook map", text: "12 opening hooks, ranked" },
+        { icon: "layout", title: "Angle matrix", text: "Price, proof, problem, prestige" },
+        { icon: "search", title: "Competitor scan", text: "What is winning in your category" },
+        { icon: "panels", title: "Format mix", text: "Reels, statics, carousels, UGC" },
+      ],
+    },
+    run: {
+      label: "Where we run",
+      items: [
+        { name: "Meta", text: "Reels, stories, retargeting", color: "#0866FF" },
+        { name: "Google", text: "Search, Shopping, PMax", color: "#4285F4" },
+        { name: "YouTube", text: "Shorts + 15s pre-roll", color: "#FF0000" },
+        { name: "Marketplaces", text: "Amazon, Flipkart ads", color: "#033855" },
+        { name: "Quick-commerce", text: "Blinkit, Zepto, Instamart", color: "#E8A33D" },
+      ],
+    },
+    lenses: [
+      {
+        tone: "peach",
+        icon: "palette",
+        title: "Creative lens",
+        sub: "What we say, and how it looks",
+        items: [
+          { icon: "message", title: "Message", text: "A different angle per audience: proof for new buyers, newness for loyal ones" },
+          { icon: "magnet", title: "Hook", text: "First 3 seconds tested in 4+ variants" },
+          { icon: "layout", title: "Format", text: "Reel, static, carousel or UGC, matched to placement" },
+          { icon: "tag", title: "Offer", text: "Discount, bundle or free shipping by segment" },
+        ],
+      },
+      {
+        tone: "ice",
+        icon: "trending-up",
+        title: "Performance lens",
+        sub: "Who sees it, and what it earns",
+        items: [
+          { icon: "users", title: "Audiences", text: "Prospecting, lookalikes, retargeting and past buyers" },
+          { icon: "target", title: "Bidding", text: "ROAS or CPA targets set per campaign" },
+          { icon: "wallet", title: "Budget", text: "Daily shifts to winners, stop rules on losers" },
+          { icon: "bar-chart", title: "Measurement", text: "GA4 + store revenue, not only platform numbers" },
+        ],
+      },
+    ],
+    funnel: {
+      label: "Campaign targeting · full funnel",
+      items: [
+        {
+          number: "01",
+          title: "Prospect",
+          sub: "Find new buyers",
+          tone: "night",
+          rows: [
+            { icon: "users", label: "Who", text: "Lookalikes of top buyers, interest stacks, local radius" },
+            { icon: "sparkles", label: "Creative", text: "UGC hooks, problem → solution reels" },
+            { icon: "megaphone", label: "Channels", text: "Meta, YouTube Shorts, Google Demand Gen" },
+            { icon: "gauge", label: "KPI", text: "Hook rate, CPM, cost per visit" },
+          ],
+        },
+        {
+          number: "02",
+          title: "Convert",
+          sub: "Turn interest into orders",
+          tone: "coral",
+          rows: [
+            { icon: "users", label: "Who", text: "Site visitors, cart abandoners, video viewers" },
+            { icon: "sparkles", label: "Creative", text: "Reviews, proof, offer statics, carousels" },
+            { icon: "megaphone", label: "Channels", text: "Meta retargeting, Google Search + Shopping, marketplaces" },
+            { icon: "gauge", label: "KPI", text: "CPA, ROAS, conversion rate" },
+          ],
+        },
+        {
+          number: "03",
+          title: "Retain",
+          sub: "Bring them back",
+          tone: "up",
+          rows: [
+            { icon: "users", label: "Who", text: "Past buyers, at-risk, VIPs" },
+            { icon: "sparkles", label: "Creative", text: "New drops, bundles, win-back offers" },
+            { icon: "megaphone", label: "Channels", text: "WhatsApp, email, custom audiences" },
+            { icon: "gauge", label: "KPI", text: "Repeat rate, LTV, revenue per buyer" },
+          ],
+        },
+      ],
+    },
+    test: {
+      title: "A/B tests at scale",
+      sub: "Many small bets every week. Keep the winners.",
+      formula: "3 hooks × 2 seasons × 2 audiences × 2 leads = 24 variants / week",
+      winners: [
+        { text: "Festive × Women × Discount-led → Hook B", metric: "ROAS 4.2x" },
+        { text: "Summer × Men × Content-led → Hook A", metric: "CPA ↓ 34%" },
+      ],
+      stats: [
+        { value: "24", label: "variants live" },
+        { value: "4", label: "winners scaled" },
+        { value: "20", label: "paused by stop rules" },
+      ],
+      note: "One change per test, a fixed budget and a clear stop rule, so every result is a real lesson, not a lucky guess.",
+    },
+    audience: {
+      title: "Finding the right customers",
+      sub: "From everyone, to the people most likely to buy.",
+      rows: [
+        { label: "All shoppers in your market", value: "2.4M", width: "100%" },
+        { label: "Match your best buyers (lookalikes)", value: "180K", width: "42%" },
+        { label: "Showing buying intent", value: "22K", width: "24%" },
+        { label: "Bought from you", value: "1,240", width: "8%" },
+      ],
+      signalsLabel: "Signals we use",
+      signals: ["Past purchases", "Basket size", "City & pincode", "Time of day", "Ad engagement", "WhatsApp replies"],
+    },
+    whatWeTest: {
+      label: "What we test",
+      items: [
+        { icon: "magnet", title: "Hooks", text: "Which first 3 seconds stop the scroll", metric: "Hook B → 46% hold" },
+        { icon: "layout", title: "Angles", text: "Why people buy: price, proof or problem", metric: "Proof beats price 2:1" },
+        { icon: "panels", title: "Formats", text: "Reel vs static vs carousel, same message", metric: "Reels → CPA ↓ 31%" },
+        { icon: "tag", title: "Offers", text: "Discount, bundle or free shipping", metric: "Bundle → AOV ↑ 22%" },
+      ],
+    },
+    weekly: {
+      label: "Every week",
+      steps: ["Strategy", "Creative", "Launch tests", "Measure on revenue", "Scale winners"],
+    },
+    guarantees: ["Human sign-off on every ad", "No mark-up on ad spend", "You own the ad accounts", "Stop rules on every test"],
+    disclaimer: "All figures shown are illustrative",
+  },
   faq: [
     { q: "What's the difference between the two audits?", a: "Growth audit reviews your account and spend. Creative audit reviews your ads and hooks. Both are free." },
     { q: "Will it match my brand?", a: "Yes. We build from your real shoots, brand kit and approved examples." },
