@@ -98,22 +98,95 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
     }
     case "industries": {
       return (
-        <section className={`section ${bg} relative overflow-hidden`}>
-          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[46%] opacity-[0.09] [mask-image:radial-gradient(115%_100%_at_100%_50%,#000_25%,transparent_72%)] md:block">
-            <Photo k="warehouseBoxes" sizes="50vw" />
-          </div>
-          <div className="container-x relative">
+        <section className={`section ${bg}`}>
+          <div className="container-x">
             <Head title={b.title} intro={b.intro} />
             <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {b.items.map((it, i) => (
-                <article key={it.title} className="reveal rounded-2xl border border-line bg-white p-6" style={{ transitionDelay: `${(i % 3) * 80}ms` }}>
-                  <span className="inline-flex size-14 items-center justify-center rounded-2xl" style={{ background: detailAccent(i).bg, color: detailAccent(i).ink }}>
-                    <Icon name={it.icon} className="size-7" />
-                  </span>
-                  <h3 className="mt-5 text-[20px] leading-7 text-night">{it.title}</h3>
-                  <p className="mt-1.5 text-[14px] text-slate">{it.text}</p>
-                </article>
-              ))}
+              {b.items.map((it, i) => {
+                const accent = detailAccent(i);
+                return (
+                  <article
+                    key={it.title}
+                    className="reveal group overflow-hidden rounded-2xl border border-line bg-white"
+                    style={{ transitionDelay: `${(i % 3) * 80}ms` }}
+                  >
+                    {it.img && (
+                      <div className="aspect-[4/3] overflow-hidden bg-shell">
+                        <Photo
+                          k={it.img}
+                          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                          className="transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </div>
+                    )}
+                    <div className="px-5 pb-5">
+                      <span
+                        className={`inline-flex size-11 items-center justify-center rounded-xl border border-white/80 shadow-[0_8px_20px_-12px_rgba(3,56,85,0.45)] ${it.img ? "relative z-10 -mt-6" : "mb-4"}`}
+                        style={{ background: accent.bg, color: accent.ink }}
+                      >
+                        <Icon name={it.icon ?? "building"} className="size-5" />
+                      </span>
+                      <h3 className="mt-4 text-[20px] leading-7 text-night">{it.title}</h3>
+                      <p className="mt-1.5 text-[14px] leading-6 text-slate">{it.text}</p>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      );
+    }
+    case "engagements": {
+      return (
+        <section className={`section ${bg}`}>
+          <div className="container-x">
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <Head title={b.title} intro={b.intro} />
+              {b.note && (
+                <div className="reveal rounded-2xl border border-line bg-white px-5 py-4 md:max-w-[280px]">
+                  <p className="eyebrow text-mute">Start here</p>
+                  <p className="mt-2 text-[14px] leading-6 text-slate">{b.note}</p>
+                </div>
+              )}
+            </div>
+            <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              {b.items.map((m, i) => {
+                const accent = detailAccent(i);
+                const featured = Boolean(m.featured);
+                return (
+                  <article
+                    key={m.name}
+                    className={`reveal flex flex-col rounded-2xl border p-6 ${featured ? "border-night bg-night" : "border-line bg-white"}`}
+                    style={{ transitionDelay: `${i * 80}ms` }}
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <span className={`font-mono text-[11px] tracking-[0.08em] ${featured ? "text-haze" : "text-mute"}`}>
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className="inline-flex size-11 items-center justify-center rounded-xl"
+                        style={featured ? { background: "rgba(255,255,255,0.12)", color: "var(--color-ice)" } : { background: accent.bg, color: accent.ink }}
+                      >
+                        <Icon name={m.icon} className="size-5" />
+                      </span>
+                    </div>
+                    <h3 className={`mt-8 text-[20px] leading-7 ${featured ? "text-white" : "text-night"}`}>{m.name}</h3>
+                    {m.text && <p className={`mt-3 text-[14px] leading-6 ${featured ? "text-white/70" : "text-slate"}`}>{m.text}</p>}
+                    <div className={`mt-5 border-t pt-5 ${featured ? "border-white/15" : "border-line"}`}>
+                      <p className={`eyebrow ${featured ? "text-haze" : "text-mute"}`}>How it&apos;s priced</p>
+                      <p className={`mt-2 text-[15px] font-semibold leading-6 ${featured ? "text-white" : "text-night"}`}>{m.price}</p>
+                    </div>
+                    <div className="mt-auto pt-6">
+                      <p className={`eyebrow ${featured ? "text-haze" : "text-mute"}`}>Best for</p>
+                      <p className={`mt-2 text-[14px] leading-6 ${featured ? "text-white/80" : "text-slate"}`}>{m.bestFor}</p>
+                    </div>
+                    {m.tag && (
+                      <span className={`pill mt-5 w-fit ${featured ? "bg-ice text-night" : "bg-shell text-night"}`}>{m.tag}</span>
+                    )}
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

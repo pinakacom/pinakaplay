@@ -145,12 +145,12 @@ export const labs: SiteContent = {
           { icon: "wrench", title: "Support", text: "Fixes, changes and upgrades, monthly." },
         ] },
         { type: "industries", title: "Industries we know", intro: "One ERP, shaped to how your business runs.", items: [
-          { icon: "package", title: "D2C & e-commerce", text: "Marketplace orders, returns and multi-warehouse stock." },
-          { icon: "store", title: "Retail & FMCG", text: "Store-wise stock, POS and GST billing." },
-          { icon: "utensils", title: "Food & beverage", text: "Central kitchen, recipes and outlet P&L." },
-          { icon: "boxes", title: "Manufacturing", text: "BOMs, production planning and quality." },
-          { icon: "truck", title: "Distribution", text: "Purchase, pricing tiers and credit control." },
-          { icon: "briefcase", title: "Professional services", text: "Project costing, timesheets and billing." },
+          { icon: "package", img: "packing", title: "D2C & e-commerce", text: "Marketplace orders, returns and multi-warehouse stock." },
+          { icon: "store", img: "shopkeeper", title: "Retail & FMCG", text: "Store-wise stock, POS and GST billing." },
+          { icon: "utensils", img: "kitchen", title: "Food & beverage", text: "Central kitchen, recipes and outlet P&L." },
+          { icon: "boxes", img: "factory", title: "Manufacturing", text: "BOMs, production planning and quality." },
+          { icon: "truck", img: "warehouse", title: "Distribution", text: "Purchase, pricing tiers and credit control." },
+          { icon: "briefcase", img: "teamMeeting", title: "Professional services", text: "Project costing, timesheets and billing." },
         ] },
       ],
       cta: { title: "Get an ERP fit check.", sub: "Find the right platform and plan before you spend on licences." },
@@ -218,11 +218,11 @@ export const labs: SiteContent = {
       meta: { title: "How we work — Pinaka Labs", description: "Engagement models, team structure, reporting, security and pricing at Pinaka Labs." },
       hero: { eyebrow: "How we work", titleA: "Clear scope, weekly demos,", titleB: "no lock-in.", intro: "How we price, staff, report and protect your work — so there are no surprises." },
       blocks: [
-        { type: "table", title: "Engagement models", columns: ["Model", "How it's priced", "Best for"], rows: [
-          ["Project", "Fixed price per phase", "Clear scope with a defined end"],
-          ["Dedicated team", "Monthly, per team member", "Ongoing roadmaps"],
-          ["Retainer", "Monthly hours for support and changes", "Systems already live"],
-          ["Build-Operate-Transfer", "Setup, monthly run and transfer fees", "AI teams and GCCs via Launchpad"],
+        { type: "engagements", title: "Engagement models", intro: "Pick the model that matches the work.", note: "Every engagement starts with a fixed-price assessment or pilot.", items: [
+          { name: "Project", price: "Fixed price per phase", bestFor: "Clear scope with a defined end", text: "A defined outcome, quoted phase by phase.", icon: "target" },
+          { name: "Dedicated team", price: "Monthly, per team member", bestFor: "Ongoing roadmaps", text: "A squad that plugs into your roadmap.", icon: "users" },
+          { name: "Retainer", price: "Monthly hours for support and changes", bestFor: "Systems already live", text: "Support and changes on a monthly rhythm.", icon: "calendar" },
+          { name: "Build-Operate-Transfer", price: "Setup, monthly run and transfer fees", bestFor: "AI teams and GCCs via Launchpad", text: "We build and run it, then hand it over.", icon: "repeat", tag: "Launchpad", featured: true },
         ] },
         { type: "features", title: "What to expect", cols: 3, items: [
           { icon: "users", title: "A named lead", text: "One person accountable for delivery, plus the specialists you need." },
