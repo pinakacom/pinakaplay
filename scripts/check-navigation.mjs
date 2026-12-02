@@ -58,7 +58,7 @@ for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS
   assert.ok(shopHtml.includes(text), `shop: missing page content: ${text}`);
 }
 assert.ok(shopHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "shop: Calendly CTA missing");
-assert.ok(shopHtml.includes("ci-donut-conic") && shopHtml.includes("ci-swap"), "shop: insights motion classes missing");
+assert.ok(shopHtml.includes("ci-donut") && shopHtml.includes("ci-swap") && shopHtml.includes("ci-flow-y"), "shop: insights motion classes missing");
 for (const city of ["New York", "Riyadh", "Kuala Lumpur", "/media/cities/new-york.webp", "/media/cities/riyadh.webp", "/media/cities/kuala-lumpur.webp"]) {
   assert.ok(shopHtml.includes(city), `shop: missing insights market content: ${city}`);
 }
@@ -79,6 +79,7 @@ for (const id of ["growth-audit", "creative-audit", "pricing", "campaign-studio"
 assert.ok(studioHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "studio: Calendly CTA missing");
 assert.ok(studioHtml.includes("ci-stage") && studioHtml.includes("ab-t") && studioHtml.includes("ab-blink"), "studio: campaign motion classes missing");
 assert.ok(studioHtml.includes("ps-in") && studioHtml.includes("ps-float") && studioHtml.includes("ci-flow"), "studio: hero or flow motion classes missing");
+assert.ok(studioHtml.includes("ps-hero-in") && studioHtml.includes("ps-sweep-text") && studioHtml.includes("ps-panel"), "studio: hero entrance classes missing");
 const studioNavOrder = ["services", "campaign-studio", "work", "pricing", "faq"].map((id) => studioHtml.indexOf(`href="#${id}"`));
 assert.ok(studioNavOrder.every((at, i) => at > -1 && (i === 0 || at > studioNavOrder[i - 1])), "studio: header sections out of order");
 

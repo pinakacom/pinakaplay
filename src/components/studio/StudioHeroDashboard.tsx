@@ -24,9 +24,9 @@ const ROAS = [22, 30, 26, 40, 52, 64, 82, 100];
 const DAYS = [38, 46, 42, 60, 72, 84, 96];
 
 const FLOATERS = [
-  { label: "New creative ready", icon: <Sparkles className="size-3.5" />, tone: "bg-[#FFE0D6] text-[#D64B2A]", cls: "bg-white text-night", pos: "-left-2 -top-10", delay: "0s" },
-  { label: "Ads learning phase", icon: <Search className="size-3.5" />, tone: "bg-[#FCF0D9] text-[#B4600E]", cls: "bg-white text-night", pos: "-right-6 top-[38%]", delay: "1.2s" },
-  { label: "Reel scheduled · Thu 7 pm", icon: <Calendar className="size-3.5" />, tone: "bg-white/15 text-ice", cls: "bg-night text-white", pos: "-left-6 bottom-6", delay: "2.2s" },
+  { label: "New creative ready", short: "New creative", icon: <Sparkles className="size-3.5" />, tone: "bg-[#FFE0D6] text-[#D64B2A]", cls: "bg-white text-night", pos: "-left-2 -top-10", delay: "0s" },
+  { label: "Ads learning phase", short: "Ads learning", icon: <Search className="size-3.5" />, tone: "bg-[#FCF0D9] text-[#B4600E]", cls: "bg-white text-night", pos: "-right-6 top-[38%]", delay: "1.2s" },
+  { label: "Reel scheduled · Thu 7 pm", short: "Reel · Thu 7 pm", icon: <Calendar className="size-3.5" />, tone: "bg-white/15 text-ice", cls: "bg-night text-white", pos: "-left-6 bottom-6", delay: "2.2s" },
 ];
 
 function Status({ children, tone = "bg-frame text-mute" }: { children: string; tone?: string }) {
@@ -37,6 +37,7 @@ export function StudioHeroDashboard() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [reset, setReset] = useState(0);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -45,15 +46,20 @@ export function StudioHeroDashboard() {
     if (!el) return;
     const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.2 });
     io.observe(el);
-    return () => io.disconnect();
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
   }, []);
 
   useEffect(() => {
-    if (!visible || hovered) return;
+    if (!visible || hidden || hovered) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = window.setInterval(() => setActive((a) => (a + 1) % TABS.length), 4000);
     return () => window.clearInterval(id);
-  }, [visible, hovered, reset]);
+  }, [visible, hidden, hovered, reset]);
 
   const pick = (i: number) => {
     setActive(i);
@@ -61,18 +67,15 @@ export function StudioHeroDashboard() {
   };
 
   return (
-    <div ref={rootRef} data-live={visible} className="relative">
+    <div ref={rootRef} data-live={visible && !hidden ? "true" : "false"} className="ps-panel relative">
       <div aria-hidden="true" className="absolute -inset-3 rounded-[34px] bg-[linear-gradient(135deg,#0E7490_0%,#22A7C5_55%,#CFF7FC_100%)] opacity-20" />
 
-      {FLOATERS.map((f) => (
-        <div
-          key={f.label}
-          aria-hidden="true"
-          className={`ps-float absolute z-10 hidden items-center gap-2 rounded-xl px-2.5 py-2 text-[10.5px] font-bold shadow-[0_16px_34px_-18px_rgba(3,56,85,0.5)] md:flex ${f.pos} ${f.cls}`}
-          style={{ animationDelay: f.delay }}
-        >
-          <span className={`flex size-6 items-center justify-center rounded-lg ${f.tone}`}>{f.icon}</span>
-          {f.label}
+      {FLOATERS.map((f, i) => (
+        <div key={f.label} aria-hidden="true" className={`ps-pop absolute z-10 hidden md:block ${f.pos}`} style={{ animationDelay: `${1 + i * 0.3}s` }}>
+          <div className={`ps-float flex items-center gap-2 rounded-xl px-2.5 py-2 text-[10.5px] font-bold shadow-[0_16px_34px_-18px_rgba(3,56,85,0.5)] ${f.cls}`} style={{ animationDelay: f.delay }}>
+            <span className={`flex size-6 items-center justify-center rounded-lg ${f.tone}`}>{f.icon}</span>
+            {f.label}
+          </div>
         </div>
       ))}
 
@@ -145,7 +148,7 @@ export function StudioHeroDashboard() {
                       <p className="mt-0.5 text-[10px] text-slate">Test 5 variations of the winning UGC hook</p>
                       <div className="mt-2 flex items-center gap-2">
                         <span className="text-[9px] font-semibold text-mute">Hook held · first 3s</span>
-                        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white"><span className="ps-bar block h-full rounded-full bg-[#F26B4E]" style={{ width: "42%" }} /></span>
+                        <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white"><span className="ps-bar block h-full rounded-full bg-[#F26B4E]" style={{ width: "42%", animationDelay: "0.3s" }} /></span>
                         <span className="font-mono text-[10px] font-bold text-night">42%</span>
                       </div>
                     </div>
@@ -225,7 +228,7 @@ export function StudioHeroDashboard() {
                 <div className="ps-in mt-2 rounded-lg border border-line p-2.5" style={{ animationDelay: "0.1s" }}>
                   <div className="flex items-center justify-between text-[9px] font-semibold text-mute"><span>Revenue from ads</span><span className="font-mono text-[11px] text-night">₹[X]</span></div>
                   <svg viewBox="0 0 200 44" className="mt-1 w-full" aria-hidden="true">
-                    <path d="M0 38 L25 34 L50 35 L75 27 L100 24 L125 18 L150 14 L175 10 L200 6" fill="none" stroke="#0E8FA8" strokeWidth="2" />
+                    <path className="ps-line" pathLength={1} d="M0 38 L25 34 L50 35 L75 27 L100 24 L125 18 L150 14 L175 10 L200 6" fill="none" stroke="#0E8FA8" strokeWidth="2" />
                   </svg>
                 </div>
                 <div className="mt-2 flex h-14 items-end gap-1.5">
@@ -244,6 +247,16 @@ export function StudioHeroDashboard() {
           <span>Illustrative campaign · sample data</span>
           <span>Studio preview</span>
         </div>
+      </div>
+
+      {/* Mobile: one row of small chips, no float. */}
+      <div className="mt-3 flex gap-2 overflow-x-auto pb-1 md:hidden">
+        {FLOATERS.map((f) => (
+          <span key={f.label} className="flex shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-2 py-1 text-[9.5px] font-semibold text-night shadow-[0_6px_14px_-10px_rgba(3,56,85,0.5)]">
+            <span className={`flex size-5 items-center justify-center rounded-md ${f.tone}`}>{f.icon}</span>
+            {f.short}
+          </span>
+        ))}
       </div>
     </div>
   );
