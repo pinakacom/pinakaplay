@@ -1,6 +1,7 @@
 import { Logo } from "./Logo";
 import { SiteLink } from "../SiteLink";
 import { href, SITES, CONTACT_EMAIL, PARENT, type SiteKey } from "@/lib/sites";
+import { marketsFor, servicesFor } from "@/content/services";
 
 const COLUMNS = (["labs", "shop", "studio", "books"] as const).map((site) => ({
   site,
@@ -33,6 +34,20 @@ export function Footer() {
                   <li key={l.label}><SiteLink href={href(c.site, l.path)} className="text-sm text-haze hover:text-white">{l.label}</SiteLink></li>
                 ))}
               </ul>
+              <div className="mt-4 border-t border-night-line pt-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-ice/80">Services</p>
+                <ul className="mt-2 flex flex-col gap-1.5">
+                  {servicesFor(c.site).map((p) => (
+                    <li key={p.slug}><SiteLink href={href(c.site, `/${p.slug}`)} className="text-[12px] text-haze hover:text-white">{p.linkLabel}</SiteLink></li>
+                  ))}
+                </ul>
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-[0.1em] text-ice/80">Markets</p>
+                <ul className="mt-2 flex flex-col gap-1.5">
+                  {marketsFor(c.site).map((p) => (
+                    <li key={p.slug}><SiteLink href={href(c.site, `/${p.slug}`)} className="text-[12px] text-haze hover:text-white">{p.linkLabel}</SiteLink></li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
           <div>
