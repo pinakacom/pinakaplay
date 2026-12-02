@@ -4,9 +4,8 @@ import { SiteShell } from "../layout/SiteShell";
 import { SiteLink } from "../SiteLink";
 import { Icon } from "../Icon";
 import { Faq, Trust } from "../sections/home";
-import { Photo } from "../sections/visuals";
 import { LeadForm } from "../forms/LeadForm";
-import { ShopHeroPreview } from "./ShopHeroPreview";
+import { ShopHeroDevices } from "./ShopHeroDevices";
 import { ShopPricing } from "./ShopPricing";
 import { resolve, CALENDLY_URL } from "@/lib/sites";
 
@@ -119,38 +118,66 @@ function CompareCell({ value, good }: { value: string; good?: boolean }) {
 }
 
 function ShopHomeContent() {
+  const titleWords = S.hero.titleB.split(" ");
+  const titleLead = titleWords.slice(0, -2).join(" ");
+  const titleTail = titleWords.slice(-2).join(" ");
   return (
     <>
       <section className="relative overflow-hidden bg-[linear-gradient(180deg,#E8F6FF_0%,#FFFFFF_100%)]">
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-32 size-[560px] rounded-full bg-[#7EE7FF] opacity-20 blur-[100px]" />
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 [background-image:radial-gradient(#0A6EB4_1px,transparent_1px)] [background-size:26px_26px] opacity-[0.14] [mask-image:radial-gradient(115%_95%_at_65%_30%,#000_30%,transparent_80%)]" />
-        <div className="container-x relative grid items-center gap-12 py-16 lg:grid-cols-[1.02fr_0.98fr] lg:py-24">
+        <div className="container-x relative grid items-center gap-12 py-16 lg:grid-cols-[0.92fr_1.08fr] lg:py-24">
           <div>
-            <span className="eyebrow text-ocean">{S.hero.eyebrow}</span>
-            <h1 className="h-display mt-4 max-w-[680px] text-night">
-              {S.hero.titleA} <span className="text-mute">{S.hero.titleB}</span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-ocean shadow-[0_4px_14px_-8px_rgba(3,56,85,0.45)]">
+              <Icon name="sparkles" className="size-4 text-night" strokeWidth={1.8} />
+              {S.hero.eyebrow}
+            </span>
+            <h1 className="mt-5 max-w-[660px] text-balance text-[42px] font-extrabold leading-[1.02] tracking-[-0.04em] text-night sm:text-[52px] lg:text-[52px]">
+              {S.hero.titleA}
+              <br />
+              <span className="text-ocean">{titleLead} <span className="whitespace-nowrap">{titleTail}</span></span>
             </h1>
-            <p className="mt-5 max-w-[560px] text-[17px] text-slate">{S.hero.intro}</p>
-            <div className="mt-7 flex flex-wrap items-center gap-5">
-              <SiteLink href={resolve(S.hero.primary.path, "shop")} className="btn-dark h-11 px-5">{S.hero.primary.label} <ArrowRight className="size-4" /></SiteLink>
-              <SiteLink href={resolve(S.hero.secondary.path, "shop")} className="link-arrow text-night">{S.hero.secondary.label} <ArrowRight className="size-4" /></SiteLink>
+            <p className="mt-5 max-w-[500px] text-[17px] font-medium text-slate md:text-[19px]">{S.hero.intro}</p>
+
+            <div className="mt-6 grid max-w-[430px] grid-cols-6 gap-2 md:mt-7 md:gap-3">
+              {[
+                { icon: "store", label: "Store" },
+                { icon: "phone", label: "Apps" },
+                { icon: "receipt", label: "POS" },
+                { icon: "message", label: "WhatsApp" },
+                { icon: "layout", label: "Pages" },
+                { icon: "sparkles", label: "AI", dark: true },
+              ].map((c) => (
+                <div key={c.label} className="flex flex-col items-center gap-1.5">
+                  <span className={`flex size-11 items-center justify-center rounded-xl shadow-[0_8px_20px_-14px_rgba(3,56,85,0.45)] md:size-12 ${c.dark ? "bg-night text-ice" : "bg-white text-ocean"}`}>
+                    <Icon name={c.icon} className="size-5 md:size-6" strokeWidth={1.6} />
+                  </span>
+                  <span className="text-[10.5px] font-semibold text-slate md:text-[11px]">{c.label}</span>
+                </div>
+              ))}
             </div>
-            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2">
-              {S.hero.proof.map((p) => (
-                <li key={p} className="flex items-center gap-1.5 text-[12px] font-semibold text-slate"><Check className="size-3.5 text-up" strokeWidth={3} /> {p}</li>
+
+            <div className="mt-7 flex flex-wrap items-center gap-5">
+              <SiteLink href={resolve(S.hero.primary.path, "shop")} className="btn-dark h-12 rounded-xl px-6 text-[15px]">{S.hero.primary.label} <ArrowRight className="size-4" /></SiteLink>
+              <SiteLink href={resolve(S.hero.secondary.path, "shop")} className="link-arrow text-[14px] text-night">{S.hero.secondary.label} <ArrowRight className="size-4" /></SiteLink>
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {S.hero.trust.map((t) => (
+                <li key={t.label} className="flex items-center gap-2 rounded-full bg-white px-2.5 py-1.5 text-[11.5px] font-semibold text-night shadow-[0_4px_14px_-10px_rgba(3,56,85,0.45)] md:text-[12.5px]">
+                  <span className="flex size-6 items-center justify-center rounded-md bg-[#E8F6FF] text-ocean">
+                    <Icon name={t.icon} className="size-3.5" strokeWidth={1.75} />
+                  </span>
+                  {t.label}
+                </li>
               ))}
             </ul>
           </div>
-          <ShopHeroPreview />
+          <ShopHeroDevices />
         </div>
       </section>
 
       <section id="why-switch" data-nav-section="why-switch" className="section relative scroll-mt-20 overflow-hidden bg-paper">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.05]">
-          <Photo k="warehouseBoxes" sizes="100vw" />
-        </div>
         <div className="container-x relative">
-          <Head eyebrow={S.why.eyebrow} title={S.why.title} intro={S.why.intro} />
+          <Head eyebrow={S.why.eyebrow} title={S.why.title} />
           <div className="mt-10 grid gap-4 lg:grid-cols-2">
             <BarCard title="Global platform" rows={S.why.global} />
             <BarCard title="Pinaka Shop" rows={S.why.pinaka} featured />

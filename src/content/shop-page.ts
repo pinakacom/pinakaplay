@@ -11,25 +11,28 @@ const demoFields: FormField[] = [
   { name: "stores", label: "Stores / outlets", type: "select", options: ["Online only", "1", "2–5", "6–20", "20+"], required: true },
   { name: "orders", label: "Monthly orders", type: "select", options: ["Under 500", "500–5,000", "5,000–50,000", "50,000+"], required: true },
   { name: "plan", label: "Plan you're interested in", type: "select", options: ["Launch", "Grow", "Scale", "Not sure yet"] },
-  { name: "current", label: "Currently using", type: "select", options: ["Another online store platform", "WooCommerce", "Marketplace only", "Offline / POS only", "Other"] },
+  { name: "current", label: "Currently using", type: "select", options: ["Another platform", "Marketplace only", "Offline / POS only", "Other"] },
   F.website,
   { name: "headache", label: "What's your biggest selling headache right now?", type: "textarea" },
 ];
 
 export const SHOP_PAGE = {
   hero: {
-    eyebrow: "Pinaka Shop",
-    titleA: "Your store, apps, landing pages and operations.",
-    titleB: "One platform.",
-    intro: "Website, apps, orders, stock and payments in one console.",
-    primary: { label: "Book a free 30-min demo", path: CALENDLY_URL },
+    eyebrow: "AI-native commerce",
+    titleA: "One platform.",
+    titleB: "Every way you sell.",
+    intro: "Store, apps, POS and operations, all connected.",
+    primary: { label: "Book a free demo", path: CALENDLY_URL },
     secondary: { label: "See pricing", path: "/pricing" },
-    proof: ["Plans from ₹1,799/month", "0% platform fee on sales", "Free migration", "Works offline at the counter"],
+    trust: [
+      { icon: "percent", label: "0% platform fee" },
+      { icon: "arrow-right-left", label: "Free migration" },
+      { icon: "wifi-off", label: "Works offline" },
+    ],
   },
   why: {
     eyebrow: "Why switch",
-    title: "On global platforms, every prepaid order costs you twice.",
-    intro: "Global platforms charge extra on prepaid orders, apps and POS. Pinaka bundles them into one bill.",
+    title: "Stop paying extra to sell.",
     global: [
       { label: "Gateway fee", width: 68, value: "Gateway" },
       { label: "Platform fee (≤2%)", width: 36, value: "≤2%" },
@@ -42,7 +45,7 @@ export const SHOP_PAGE = {
       { label: "Apps", width: 4, value: "Built in" },
       { label: "POS", width: 4, value: "Built in" },
     ],
-    math: "On a typical 2% platform fee, a store doing ₹3 lakh a month in prepaid orders pays ₹6,000 a month in fees alone. With Pinaka, that money stays with you.",
+    math: "A 2% fee on ₹3 lakh of prepaid orders costs ₹6,000 a month. Keep it.",
     cta: { label: "See how we compare", path: "/compare" },
   },
   platform: {

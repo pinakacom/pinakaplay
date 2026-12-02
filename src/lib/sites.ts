@@ -145,7 +145,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     ],
     primaryCta: { label: "Book a demo", path: CALENDLY_URL },
     secondaryCta: { label: "See pricing", path: "shop:/pricing" },
-    announcement: { text: "Plans from ₹1,499/month. No cut of your sales. Free migration.", label: "Book a demo", site: "shop", path: CALENDLY_URL },
+    announcement: { text: "No cut of your sales. Free migration.", label: "Book a demo", site: "shop", path: CALENDLY_URL },
   },
   studio: {
     key: "studio",
