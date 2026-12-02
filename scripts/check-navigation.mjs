@@ -31,7 +31,8 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes("data-scene-band"), `${site}: missing subtle image band`);
   }
   assert.ok(!html.includes("City and work photography"), `${site}: captioned photo gallery still present`);
-  assert.equal((sitemap.match(/<loc>/g) ?? []).length, 1, `${site}: retired detail URLs in sitemap`);
+  const expectedSitemapUrls = { labs: 7, shop: 7, studio: 7, books: 6 };
+  assert.equal((sitemap.match(/<loc>/g) ?? []).length, expectedSitemapUrls[site], `${site}: unexpected sitemap size`);
 }
 
 const labsHtml = readFileSync("out/labs/index.html", "utf8");
@@ -55,6 +56,22 @@ for (const vendor of ["Odoo", "NetSuite", "SAP Business One", "Zoho", "Dynamics"
   assert.ok(!labsHtml.includes(vendor), `labs: ERP vendor name still present: ${vendor}`);
 }
 assert.ok(!labsHtml.includes("Industries and what matters to them"), "labs: ERP industry table still present");
+
+for (const page of [
+  "shop/ecommerce-platform",
+  "shop/ecommerce-usa",
+  "studio/ai-content-production",
+  "studio/ai-marketing-usa",
+  "books/bookkeeping-services",
+  "books/bookkeeping-usa",
+  "labs/ai-consulting",
+  "labs/ai-consulting-usa",
+]) {
+  const html = readFileSync(`out/${page}/index.html`, "utf8");
+  assert.ok(html.includes("application/ld+json"), `${page}: missing structured data`);
+  assert.ok(!html.includes("noindex"), `${page}: service page must be indexable`);
+  assert.ok(html.includes('rel="canonical"'), `${page}: missing canonical`);
+}
 
 const shopHtml = readFileSync("out/shop/index.html", "utf8");
 for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS and operations, all connected.", "Stop paying extra to sell.", "Launch Store", "Customer Insights", "₹1,799", "₹4,999", "Custom pricing", "Get started", "Talk to us", "Included in every plan", "Compare all features", "$ USD", "₹499/mo", "$9/mo", "Book a free demo", "Questions merchants ask us", "Book my demo", "0% platform fee", "AI: restock 24 units", "Order paid", "Know who buys.", "Target who will.", "A playbook for every market", "Only opted-in customers", "Grow with Pinaka Shop.", "Become a partner"]) {

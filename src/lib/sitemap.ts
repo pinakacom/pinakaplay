@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { CONTENT } from "@/content";
+import { marketsFor, servicesFor } from "@/content/services";
 import { USE_SUBDOMAINS, type SiteKey } from "./sites";
 import { productionUrl } from "./urls";
 
@@ -32,6 +33,14 @@ export function siteEntries(site: SiteKey): MetadataRoute.Sitemap {
       url: withSlash(productionUrl(site, `/${page.slug}`)),
       changeFrequency: "monthly",
       priority: 0.6,
+    });
+  }
+
+  for (const page of [...servicesFor(site), ...marketsFor(site)]) {
+    entries.push({
+      url: withSlash(productionUrl(site, `/${page.slug}`)),
+      changeFrequency: "monthly",
+      priority: 0.7,
     });
   }
 

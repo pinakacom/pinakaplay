@@ -6,6 +6,8 @@ import { LegacySectionRedirect } from "@/components/LegacySectionRedirect";
 import { pageMeta } from "./meta";
 import { href, type SiteKey } from "./sites";
 import { productionUrl } from "./urls";
+import { findLanding, marketsFor, servicesFor } from "@/content/services";
+import { ServicePage } from "@/components/services/ServicePage";
 
 /** Route helpers shared by every site folder (app/labs, app/shop…). */
 export function siteHome(site: SiteKey) {
@@ -29,6 +31,7 @@ export function siteSlugPages(site: SiteKey) {
   return {
     generateStaticParams: () => [
       ...CONTENT[site].pages.map((p) => ({ slug: p.slug.split("/") })),
+      ...[...servicesFor(site), ...marketsFor(site)].map((p) => ({ slug: [p.slug] })),
       ...(site === "books" ? [...retiredBooksSlugs].map((slug) => ({ slug: [slug] })) : []),
     ],
     generateMetadata: async ({ params }: SlugParams): Promise<Metadata> => {
@@ -37,6 +40,8 @@ export function siteSlugPages(site: SiteKey) {
         return { title: slug.join("/") === "health-check" ? "Pinaka Books — Pricing" : "Pinaka Books — Bookkeeping", robots: { index: false, follow: true },
           alternates: { canonical: productionUrl("books", "/") } };
       }
+      const landing = findLanding(site, slug.join("/"));
+      if (landing) return pageMeta(site, `/${landing.slug}`, { title: landing.title, description: landing.description });
       const page = find(slug);
       if (!page) return {};
       return site === "group"
@@ -49,6 +54,8 @@ export function siteSlugPages(site: SiteKey) {
       if (isRetiredBooksSlug(slug)) {
         return <LegacySectionRedirect destination={retiredDestination(slug)} />;
       }
+      const landing = findLanding(site, slug.join("/"));
+      if (landing) return <ServicePage site={site as Exclude<SiteKey, "group">} page={landing} />;
       const page = find(slug);
       if (!page) notFound();
       if (site !== "group") {
