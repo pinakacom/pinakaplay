@@ -5,7 +5,6 @@ import { SiteLink } from "../SiteLink";
 import { Icon } from "../Icon";
 import { Faq } from "../sections/home";
 import { StudioHeroDashboard } from "./StudioHeroDashboard";
-import { StudioWorkGrid } from "./StudioWorkGrid";
 import { CampaignStudio } from "./CampaignStudio";
 import { StudioPricing } from "./StudioPricing";
 import { PartnerProgram, type PartnerProgramData } from "../sections/partner-program";
@@ -143,18 +142,6 @@ function StudioHomeContent() {
 
       {/* Campaign Studio */}
       <CampaignStudio />
-
-      {/* Work */}
-      <section id="work" data-nav-section="work" className="section scroll-mt-20 bg-paper">
-        <span id="samples" className="block scroll-mt-20" aria-hidden="true" />
-        <div className="container-x">
-          <Head eyebrow="Work" title="See what we make." intro="Studio concepts, made to show creative direction and format." />
-          <StudioWorkGrid />
-          <div className="mt-6">
-            <SiteLink href="#creative-audit" className="link-arrow text-night">Want this for your brand? Get a creative strategy audit <ArrowRight className="size-4" /></SiteLink>
-          </div>
-        </div>
-      </section>
 
       {/* Process */}
       <section className="section bg-sand">

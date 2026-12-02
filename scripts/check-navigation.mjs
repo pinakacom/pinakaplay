@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 const sections = {
   labs: ["ai-infrastructure", "product", "launchpad", "erp", "playbooks", "how-we-work"],
   shop: ["why-switch", "platform", "customer-insights", "compare", "pricing"],
-  studio: ["services", "campaign-studio", "work", "pricing", "faq"],
+  studio: ["services", "campaign-studio", "pricing", "faq"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries"],
 };
 
@@ -106,10 +106,11 @@ for (const id of ["growth-audit", "creative-audit", "pricing", "campaign-studio"
   assert.ok(studioHtml.includes(`id="${id}"`), `studio: missing section #${id}`);
 }
 assert.ok(studioHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "studio: Calendly CTA missing");
+assert.ok(!studioHtml.includes("See what we make.") && !studioHtml.includes('id="work"'), "studio: Work section still present");
 assert.ok(studioHtml.includes("ci-stage") && studioHtml.includes("ab-t") && studioHtml.includes("ab-blink"), "studio: campaign motion classes missing");
 assert.ok(studioHtml.includes("ps-in") && studioHtml.includes("ps-float") && studioHtml.includes("ci-flow"), "studio: hero or flow motion classes missing");
 assert.ok(studioHtml.includes("ps-hero-in") && studioHtml.includes("ps-sweep-text") && studioHtml.includes("ps-panel"), "studio: hero entrance classes missing");
-const studioNavOrder = ["services", "campaign-studio", "work", "pricing", "faq"].map((id) => studioHtml.indexOf(`href="#${id}"`));
+const studioNavOrder = ["services", "campaign-studio", "pricing", "faq"].map((id) => studioHtml.indexOf(`href="#${id}"`));
 assert.ok(studioNavOrder.every((at, i) => at > -1 && (i === 0 || at > studioNavOrder[i - 1])), "studio: header sections out of order");
 
 const booksHtml = readFileSync("out/books/index.html", "utf8");
