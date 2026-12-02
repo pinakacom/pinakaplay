@@ -1,4 +1,5 @@
 import { labs } from "@/content/labs";
+import { ArrowRight } from "lucide-react";
 import { SiteShell } from "../layout/SiteShell";
 import { BusinessHero } from "../sections/business-hero";
 import { CategoryBands } from "../sections/category-bands";
@@ -28,21 +29,24 @@ function WhatWeBuild() {
           {SERVICES.map((s, i) => {
             const accent = detailAccent(i);
             const card = (
-              <article className="flex h-full flex-col rounded-2xl border border-line bg-white p-5 transition-colors hover:border-night/25">
+              <article className="labs-tile group flex h-full flex-col rounded-2xl border border-line bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-night/25 hover:shadow-[0_18px_34px_-26px_rgba(3,56,85,0.5)]">
                 <span className="flex size-11 items-center justify-center rounded-xl" style={{ background: accent.bg, color: accent.ink }}>
                   <Icon name={s.icon} className="size-[22px]" />
                 </span>
                 <h3 className="mt-4 text-[18px] leading-6 text-night">{s.title}</h3>
                 <p className="mt-1 flex-1 text-[13px] leading-5 text-slate">{s.text}</p>
-                <p className="mt-4 text-[11.5px] font-bold" style={{ color: accent.ink }}>{s.count}</p>
+                <p className="mt-4 flex items-center justify-between gap-2 text-[11.5px] font-bold" style={{ color: accent.ink }}>
+                  {s.count}
+                  <ArrowRight className="tile-arrow size-3.5" />
+                </p>
               </article>
             );
             return s.href ? (
-              <div key={s.slug} className="reveal" style={{ transitionDelay: `${i * 60}ms` }}>
+              <div key={s.slug} className="reveal" style={{ transitionDelay: `${i * 120}ms` }}>
                 <SiteLink href={s.href} className="block h-full">{card}</SiteLink>
               </div>
             ) : (
-              <div key={s.slug} id={s.slug} data-nav-section={s.slug} className="reveal scroll-mt-20" style={{ transitionDelay: `${i * 60}ms` }}>
+              <div key={s.slug} id={s.slug} data-nav-section={s.slug} className="reveal scroll-mt-20" style={{ transitionDelay: `${i * 120}ms` }}>
                 {card}
               </div>
             );
@@ -92,8 +96,8 @@ export function LabsHome() {
       <CategoryBands site="labs" slugs={["how-we-work"]} />
 
       <div id="trust" className="scroll-mt-20"><Trust items={home.trust} /></div>
-      <div id="questions" className="scroll-mt-20"><Faq items={home.faq} /></div>
-      <div id="contact" data-nav-section="" className="scroll-mt-20">
+      <div id="questions" className="reveal scroll-mt-20"><Faq items={home.faq} /></div>
+      <div id="contact" data-nav-section="" className="reveal scroll-mt-20" style={{ transitionDelay: "100ms" }}>
         <CtaBand title={home.cta.title} sub={home.cta.sub} site="labs" />
       </div>
     </SiteShell>

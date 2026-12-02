@@ -417,20 +417,32 @@ export function BusinessHero({ site }: { site: Site }) {
             </span>
 
             <h1 className="mt-6 text-[38px] font-extrabold leading-[1.05] tracking-[-0.03em] md:text-[46px] lg:text-[58px]" style={{ color: NAVY }}>
-              {h.titleA}
+              <span className={site === "labs" ? "labs-hero-in relative inline-block" : "relative inline-block"} style={site === "labs" ? { animationDelay: "0s" } : undefined}>
+                {h.titleA}
+                {site === "labs" && <span aria-hidden="true" className="labs-underline" />}
+              </span>
               <br />
-              <span style={{ backgroundImage: `linear-gradient(135deg, ${main}, ${light})`, WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>
+              <span
+                className={site === "labs" ? "labs-hero-in inline-block" : undefined}
+                style={{
+                  backgroundImage: `linear-gradient(135deg, ${main}, ${light})`,
+                  WebkitBackgroundClip: "text",
+                  backgroundClip: "text",
+                  color: "transparent",
+                  ...(site === "labs" ? { animationDelay: "0.4s" } : {}),
+                }}
+              >
                 {h.titleB}
               </span>
             </h1>
 
-            <p className="mt-4 max-w-[500px] text-[18px] font-medium" style={{ color: BODY }}>{h.sub}</p>
+            <p className={`mt-4 max-w-[500px] text-[18px] font-medium ${site === "labs" ? "labs-hero-in" : ""}`} style={{ color: BODY, ...(site === "labs" ? { animationDelay: "0.6s" } : {}) }}>{h.sub}</p>
 
-            <div className="mt-7 max-w-[460px]">
+            <div className={`mt-7 max-w-[460px] ${site === "labs" ? "labs-hero-in" : ""}`} style={site === "labs" ? { animationDelay: "0.8s" } : undefined}>
               <LeadInline site={site} buttonLabel={h.cta} />
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className={`mt-5 flex flex-wrap gap-2 ${site === "labs" ? "labs-hero-in" : ""}`} style={site === "labs" ? { animationDelay: "1s" } : undefined}>
               {h.chips.map((c, ci) => (
                 <span key={c.label} className="inline-flex items-center gap-1.5 rounded-full bg-white py-1 pl-1 pr-3 text-[12px] font-bold" style={{ color: NAVY, boxShadow: "0 2px 10px -4px rgba(3,56,85,0.25)" }}>
                   <PaletteTile icon={c.icon} size={28} radius={9} i={ci} />
