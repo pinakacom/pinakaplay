@@ -108,9 +108,9 @@ export const SHOP_PAGE = {
       { name: "Lookalikes", pct: null, color: "#D9A15A", play: "New buyers like your best", insight: "Built from your top 500 buyers", action: "Lookalike audiences on Meta + Google" },
     ],
     markets: [
-      { label: "US · D2C", line: "Subscribers reorder every ~30 days", action: "Auto-reminder on day 27", image: "newYorkSkyline", alt: "New York skyline at dusk" },
-      { label: "Southeast Asia · Retail", line: "Most orders on mobile, 8–11 pm", action: "Ads scheduled for evening peaks", image: "singaporeSkyline", alt: "Singapore skyline at dusk" },
-      { label: "Middle East · Gifting", line: "Festive gifting peaks 3 weeks early", action: "Gift bundles launched early", image: "dubaiSkyline", alt: "Dubai skyline at blue hour" },
+      { label: "New York · US D2C", line: "Subscribers reorder every ~30 days", action: "Auto-reminder on day 27", image: "/media/cities/new-york.webp", alt: "New York skyline at sunset" },
+      { label: "Riyadh · Saudi Arabia gifting", line: "Festive gifting peaks 3 weeks early", action: "Gift bundles launched early", image: "/media/cities/riyadh.webp", alt: "Riyadh skyline" },
+      { label: "Kuala Lumpur · Malaysia retail", line: "Most orders on mobile, 8–11 pm", action: "Ads scheduled for evening peaks", image: "/media/cities/kuala-lumpur.webp", alt: "Kuala Lumpur skyline at dusk" },
     ],
     finds: [
       { icon: "users", title: "Who your best buyers are", text: "City, first product, basket size", stat: "Top city: your best market" },

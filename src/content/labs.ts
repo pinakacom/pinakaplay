@@ -8,17 +8,17 @@ const contactForm = (title: string, subject: string, submit: string) => ({
   subject,
   submit,
   aside: ["Reply within one working day", "NDA before any detail is shared", "Fixed-price first step", "Prefer to talk? Call or WhatsApp +91 96643 69464"],
-  fields: [F.name, F.email, F.company, F.phone, { name: "service", label: "Service", type: "select" as const, options: ["AI infrastructure", "ERP", "Product", "Launchpad — AI pod / team / GCC", "Not sure yet"], required: true }, { name: "timeline", label: "Timeline", type: "select" as const, options: ["Now", "Next 3 months", "Exploring"] }, F.message],
+  fields: [F.name, F.email, F.company, F.phone, { name: "service", label: "Service", type: "select" as const, options: ["AI infrastructure", "ERP", "Product Consulting", "Launchpad — AI pod / team / GCC", "Not sure yet"], required: true }, { name: "timeline", label: "Timeline", type: "select" as const, options: ["Now", "Next 3 months", "Exploring"] }, F.message],
 });
 
 export const labs: SiteContent = {
   home: {
-    meta: { title: "Pinaka Labs — AI infrastructure, products & AI-native ERP", description: "AI infrastructure, product engineering and Launchpad — plus an AI-native ERP data platform that is open-source and scalable." },
+    meta: { title: "Pinaka Labs — AI infrastructure, product consulting & AI-native ERP", description: "AI infrastructure, product consulting and Launchpad — plus an AI-native ERP data platform that is open-source and scalable." },
     hero: {
-      eyebrow: "Pinaka Labs",
-      titleA: "AI, ERP and products —",
-      titleB: "built to run, not just to demo.",
-      intro: "We design, build and support the systems growing companies run on: AI infrastructure and agents, new products, Launchpad — and an open-source, scalable ERP data platform with AI built in.",
+      eyebrow: "Pinakaplay Labs",
+      titleA: "Put AI to work.",
+      titleB: "With the crew that builds and runs it.",
+      intro: "AI infrastructure, product consulting and open-source ERP — one team, fixed-price first step.",
       card: { kind: "chat", prompt: "Why is our AI pilot still not in production?", title: "Here's the shortest path to production.", items: ["Fix the data pipeline feeding the model", "Add evaluation and guardrails before launch", "Roll out to one team, then scale"] },
     },
     marquee: { label: "Platforms our engineers work with", items: ["AWS", "Microsoft Azure", "Google Cloud", "Kubernetes", "PostgreSQL", "Python", "TypeScript", "Open-source ERP", "Enterprise ERP", "Cloud ERP", "Data platforms"] },
@@ -34,9 +34,9 @@ export const labs: SiteContent = {
       ],
     },
     pillars: {
-      titleA: "With Pinaka Labs, your systems",
-      highlight: "work the way your business does.",
-      intro: "One team across AI, ERP and product — so what we build fits together and keeps running after launch.",
+      titleA: "From idea to running system.",
+      highlight: "One crew. No hand-offs.",
+      intro: "Discover, architect, build and run — one accountable team across AI, ERP and product consulting.",
       items: [
         { icon: "search", title: "Discover", text: "Map your systems, data and goals. Find the few changes that matter most." },
         { icon: "layers", title: "Architect", text: "Design for production from day one: data, security, cost and scale." },
@@ -51,7 +51,7 @@ export const labs: SiteContent = {
       items: [
         { label: "AI Infrastructure", icon: "cpu", title: "Take AI from pilot to production.", text: "LLM and GenAI deployment, data pipelines, MLOps, cloud and GPU setup, security and governance.", link: { label: "AI infrastructure", path: "/ai-infrastructure" }, rec: { title: "Add evaluation before launch", badge: "Recommended", current: { label: "Answer quality checked", value: "Manually" }, proposed: { label: "Proposed", value: "Automated evals" }, reason: "Automated tests on 200 real questions catch regressions before users do." } },
         { label: "ERP", icon: "boxes", title: "An ERP your team actually uses.", text: "Selection, implementation, data migration, integrations and AI add-ons on open-source or enterprise platforms.", link: { label: "ERP services", path: "/erp" }, rec: { title: "Automate purchase approvals", badge: "Quick win", current: { label: "Approval route", value: "WhatsApp" }, proposed: { label: "Proposed", value: "In-ERP workflow" }, reason: "Approvals in the ERP keep an audit trail and update stock commitments instantly." } },
-        { label: "Product", icon: "layout", title: "From idea to shipped product.", text: "Product strategy, UX and UI, MVP builds, AI features and scale-up engineering.", link: { label: "Product services", path: "/product" }, rec: { title: "Cut MVP scope", badge: "Discovery output", current: { label: "Planned features", value: "24" }, proposed: { label: "Launch with", value: "7" }, reason: "Seven features cover the core job. Ship them, then let usage decide the rest." } },
+        { label: "Product Consulting", icon: "layout", title: "From idea to shipped product.", text: "Product strategy, UX and UI, MVP builds, AI features and scale-up engineering.", link: { label: "Product consulting", path: "/product" }, rec: { title: "Cut MVP scope", badge: "Discovery output", current: { label: "Planned features", value: "24" }, proposed: { label: "Launch with", value: "7" }, reason: "Seven features cover the core job. Ship them, then let usage decide the rest." } },
         { label: "Launchpad", icon: "rocket", title: "AI pods, nano GCCs and GCCs.", text: "Start with AI pods, grow into a nano GCC, then into your own GCC. We build, run and transfer.", link: { label: "Explore Launchpad", path: "/launchpad" }, rec: { title: "Start with an AI pod", badge: "Recommended", current: { label: "Hiring alone", value: "6+ months" }, proposed: { label: "With Launchpad", value: "Pod in weeks" }, reason: "Prove two use cases with a pod, then scale into a team without re-hiring." } },
       ],
     },
@@ -157,10 +157,10 @@ export const labs: SiteContent = {
     },
     {
       slug: "product",
-      meta: { title: "Product — Pinaka Labs", description: "Product strategy, UX/UI, MVP builds, AI features and scale-up engineering." },
-      hero: { eyebrow: "Product", titleA: "From idea", titleB: "to shipped product.", intro: "Strategy, design and engineering in one team.", primary: { label: "Book a discovery sprint", path: "/contact" } },
+      meta: { title: "Product Consulting — Pinaka Labs", description: "Product strategy, UX/UI, MVP builds, AI features and scale-up engineering." },
+      hero: { eyebrow: "Product Consulting", titleA: "From idea", titleB: "to shipped product.", intro: "Strategy, design and engineering in one team.", primary: { label: "Book a discovery sprint", path: "/contact" } },
       blocks: [
-        { type: "features", title: "Product services", cols: 3, items: [
+        { type: "features", title: "Product consulting services", cols: 3, items: [
           { icon: "compass", title: "Product strategy", text: "Who it's for, what job it does and what to build first." },
           { icon: "panels", title: "UX and UI", text: "Flows, prototypes and a design system your team can extend." },
           { icon: "rocket", title: "MVP build", text: "Web and mobile apps, shipped in two-week sprints." },
@@ -200,17 +200,16 @@ export const labs: SiteContent = {
     },
     {
       slug: "playbooks",
-      meta: { title: "Playbooks — Pinaka Labs", description: "Sample plans showing how Pinaka Labs approaches AI, ERP, product and GCC projects." },
-      hero: { eyebrow: "Playbooks", titleA: "How we'd solve it.", titleB: "Step by step.", intro: "We publish how we'd solve common problems. Every plan is a sample." },
+      meta: { title: "Playbooks — Pinaka Labs", description: "Sample plans showing how Pinaka Labs approaches AI, ERP, product consulting and GCC projects." },
+      hero: { eyebrow: "Playbooks", titleA: "Week by week.", titleB: "No guesswork.", intro: "Sample plans with the stages, timeline and team — each clearly marked as a sample." },
       blocks: [
-        { type: "samples", title: "Sample plans", intro: "Real plans depend on your systems. Each sample shows the approach, timeline and team.", items: [
-          { tag: "AI Infrastructure", title: "AI pilot → production", text: "8 weeks · 3 engineers · evaluation, guardrails, rollout.", lines: ["Data audit|Wk 1–2", "Retrieval pipeline|Wk 2–3", "Guardrails|Wk 3–5", "Rollout|Wk 8"] },
-          { tag: "ERP", title: "Multi-outlet F&B ERP rollout", text: "Central kitchen, outlets, purchase and recipe costing on one ERP.", lines: ["Fit check|Wk 1–2", "Core setup|Wk 3–6", "Outlets live|Wk 7–10", "Recipe costing|Wk 11–12"] },
-          { tag: "Product", title: "Marketplace MVP", text: "Discovery sprint to a launched MVP in phases.", lines: ["Discovery|2 wks", "Design|3 wks", "Build|8 wks", "Launch|Wk 13"] },
-          { tag: "Launchpad", title: "90-day AI pod", text: "4-person pod takes two use cases from audit to production.", lines: ["Use-case audit|Days 1–15", "Pilot 1|Days 15–45", "Pilot 2|Days 45–75", "Production|Day 90"] },
-          { tag: "Data", title: "One source of truth for sales", text: "Store, marketplace and ERP data in one warehouse with daily reports.", lines: ["Connectors|Wk 1–2", "Models|Wk 3–4", "Dashboards|Wk 5", "Handover|Wk 6"] },
+        { type: "timeline", cta: { label: "Get a custom plan", path: "/contact" }, items: [
+          { name: "Marketplace MVP", meta: "13 weeks", stages: [{ label: "Discovery", start: 0, end: 2 }, { label: "Design", start: 2, end: 5, tone: "mint" }, { label: "Build", start: 5, end: 13, tone: "night" }] },
+          { name: "90-day AI pod", meta: "13 weeks", stages: [{ label: "Use-case audit", start: 0, end: 2 }, { label: "Pilot 1", start: 2, end: 6, tone: "mint" }, { label: "Pilot 2", start: 6, end: 11, tone: "night" }, { label: "Production", start: 11, end: 13, tone: "night" }] },
+          { name: "F&B ERP rollout", meta: "~12 weeks", stages: [{ label: "Fit check", start: 0, end: 2 }, { label: "Outlets live", start: 6, end: 10, tone: "night" }, { label: "Recipe costing", start: 10, end: 12, tone: "mint" }] },
+          { name: "AI pilot → production", meta: "~8 weeks", stages: [{ label: "Evaluation", start: 0, end: 2 }, { label: "Guardrails", start: 2, end: 5, tone: "mint" }, { label: "Rollout", start: 5, end: 8, tone: "night" }] },
+          { name: "One source of truth: sales", meta: "~6 weeks", stages: [{ label: "Connectors", start: 0, end: 2 }, { label: "Models", start: 2, end: 4, tone: "mint" }, { label: "Reports", start: 4, end: 5, tone: "night" }, { label: "Handoff", start: 5, end: 6, tone: "night" }] },
         ] },
-        { type: "callout", title: "Want a plan like this for your business?", text: "Tell us the problem. We'll send back a short plan with the approach, timeline and team.", cta: { label: "Get this plan for your business", path: "/contact" } },
       ],
     },
     {

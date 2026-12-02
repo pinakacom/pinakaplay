@@ -53,7 +53,11 @@ export function HomeTemplate({ site, data }: { site: SiteKey; data: HomeContent 
           <Marquee data={data.marquee} />
           {/* A quiet photo band closes the hero before the page starts making its case. */}
           <div data-nav-section=""><BusinessScenes site={site as BusinessSite} /></div>
-          {site !== "labs" && (
+          {site === "labs" ? (
+            <div data-nav-section="" className={anchor}>
+              <Pillars data={data.pillars} site={site} eyebrow="How we deliver" cta={{ label: "Book a free call", path: "/contact" }} />
+            </div>
+          ) : (
             <div id="overview" data-nav-section="" className={anchor}>
               <Pillars data={data.pillars} site={site} />
             </div>

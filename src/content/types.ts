@@ -54,6 +54,7 @@ export type Block =
   | { type: "form"; title: string; intro: string; fields: FormField[]; submit: string; aside: string[]; subject: string }
   | { type: "stages"; title: string; intro?: string; items: { name: string; size: string; time: string; message: string; who: string; includes: string[] }[] }
   | { type: "samples"; title: string; intro?: string; items: { tag: string; title: string; text: string; lines?: string[] }[] }
+  | { type: "timeline"; title?: string; intro?: string; cta?: Link; items: { name: string; meta: string; stages: { label: string; start: number; end: number; tone?: "ice" | "mint" | "night" }[] }[] }
   | { type: "directory"; title: string; intro?: string; groups: { category: string; items: { name: string; status: "live" | "soon"; note?: string }[] }[] }
   | { type: "callout"; title: string; text: string; cta: Link }
   | { type: "prose"; title: string; paragraphs: string[] }

@@ -78,15 +78,21 @@ export function NotchedCards({ items, tone, site }: { items: Feature[]; tone: "i
   );
 }
 
-export function Pillars({ data, site }: { data: HomeContent["pillars"]; site: SiteKey }) {
+export function Pillars({ data, site, eyebrow, cta }: { data: HomeContent["pillars"]; site: SiteKey; eyebrow?: string; cta?: { label: string; path: string } }) {
   return (
     <section className="section bg-night text-white">
       <div className="container-x">
         <div className="reveal max-w-[760px]">
-          <h2 className="h-section text-white">
+          {eyebrow && <p className="eyebrow text-ice">{eyebrow}</p>}
+          <h2 className={`h-section text-white ${eyebrow ? "mt-3" : ""}`}>
             {data.titleA} <span className="text-glow">{data.highlight}</span>{data.titleB ? ` ${data.titleB}` : ""}
           </h2>
           <p className="mt-5 max-w-[600px] text-haze">{data.intro}</p>
+          {cta && (
+            <div className="mt-7">
+              <SiteLink href={resolve(cta.path, site)} className="btn-ice h-11 px-5">{cta.label} <ArrowRight className="size-4" /></SiteLink>
+            </div>
+          )}
         </div>
         <div className="mt-12">
           <NotchedCards items={data.items} tone="ice" site={site} />

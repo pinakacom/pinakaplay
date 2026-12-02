@@ -4,8 +4,7 @@ import { useState } from "react";
 import { SHOP_PAGE as S } from "@/content/shop-page";
 import { SiteLink } from "../SiteLink";
 import { Icon } from "../Icon";
-import { Photo } from "../sections/visuals";
-import type { ImgKey } from "@/content/images";
+import { asset } from "@/lib/sites";
 
 const I = S.insights;
 
@@ -94,7 +93,7 @@ export function ShopInsights() {
             {I.markets.map((m) => (
               <div key={m.label} className="flex gap-3 rounded-2xl border border-line bg-white p-3">
                 <div className="relative size-24 shrink-0 overflow-hidden rounded-xl">
-                  <Photo k={m.image as ImgKey} sizes="96px" className="opacity-70" />
+                  <img src={asset(m.image)} alt={m.alt} loading="lazy" className="size-full object-cover opacity-70" />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-night/40 to-transparent" />
                 </div>
                 <div className="flex min-w-0 flex-col justify-center gap-1.5">
