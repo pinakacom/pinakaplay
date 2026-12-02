@@ -94,6 +94,9 @@ function StudioHomeContent() {
 
       {/* Services */}
       <section id="services" data-nav-section="services" className="section scroll-mt-20 bg-sand">
+        <span id="ai-content" className="block scroll-mt-20" aria-hidden="true" />
+        <span id="performance" className="block scroll-mt-20" aria-hidden="true" />
+        <span id="engagement" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container-x">
           <Head eyebrow="What we do" title="One team. Content to conversions." />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -110,6 +113,7 @@ function StudioHomeContent() {
 
       {/* Work */}
       <section id="work" data-nav-section="work" className="section scroll-mt-20 bg-paper">
+        <span id="samples" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container-x">
           <Head eyebrow="Work" title="See what we make." intro="Studio concepts, made to show creative direction and format." />
           <StudioWorkGrid />
@@ -141,6 +145,7 @@ function StudioHomeContent() {
 
       {/* Growth audit */}
       <section id="growth-audit" data-nav-section="" className="section scroll-mt-20 bg-paper">
+        <span id="audit" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container-x">
           <div className="grid items-center gap-8 rounded-[32px] bg-[#EAF8FB] p-6 md:p-10 lg:grid-cols-[0.9fr_1.1fr]">
             <div>
@@ -186,6 +191,7 @@ function StudioHomeContent() {
 
       {/* Pricing */}
       <section id="pricing" data-nav-section="pricing" className="section scroll-mt-20 bg-paper">
+        <span id="packs" className="block scroll-mt-20" aria-hidden="true" />
         <div className="container-x">
           <Head eyebrow="Pricing" title="Packs with no expiry." center />
           <div className="mt-8 grid gap-4 lg:grid-cols-3">
