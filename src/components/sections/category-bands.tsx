@@ -38,6 +38,7 @@ export function CategoryBands({ site }: { site: BusinessSite }) {
         const menuId = navLabels.has(page.slug) ? id : page.slug.startsWith("solutions/") ? "solutions" : "";
         return (
           <div key={id} id={id} data-nav-section={menuId} className="scroll-mt-20" aria-labelledby={`${id}-title`}>
+            {site === "books" && page.slug === "pricing" && <span id="health-check" className="block scroll-mt-20" aria-hidden="true" />}
             <div className="border-t border-line bg-paper">
               <div className="container-x grid gap-6 py-12 md:grid-cols-[220px_1fr] md:gap-12 md:py-16">
                 <div>
