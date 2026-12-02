@@ -122,20 +122,47 @@
 /* Campaign Studio: entrance, donut, bars and the A/B test loop from the reference. */
 @keyframes ci-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes ci-spin { from { opacity: 0; transform: rotate(-120deg) scale(.85); } to { opacity: 1; transform: rotate(-90deg) scale(1); } }
+@keyframes ci-spin-conic { from { opacity: 0; transform: rotate(-120deg) scale(.85); } to { opacity: 1; transform: none; } }
 @keyframes ci-bar { from { width: 0; } }
 @keyframes ab-win { 0%, 30% { background: #eef3f5; color: #7e97a2; transform: none; } 40%, 90% { background: #1fa971; color: #fff; transform: scale(1.08); } 100% { background: #eef3f5; color: #7e97a2; transform: none; } }
 @keyframes ab-blink { 0% { opacity: 0; transform: translateY(6px) scale(.9); } 8%, 30% { opacity: 1; transform: none; } 40%, 100% { opacity: 0; transform: translateY(-6px) scale(.95); } }
 @keyframes ab-stay { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 .ci-donut { transform: rotate(-90deg); transform-origin: 60px 60px; }
+.ci-stage { opacity: 0; transform: translateY(16px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
+.ci-stage.is-in { opacity: 1; transform: none; }
 .ci-stage [data-ci-in] { opacity: 0; }
 .ci-stage .ab-blink, .ci-stage .ab-stay { opacity: 0; }
 .ci-stage.is-in .ci-donut { animation: ci-spin 1s cubic-bezier(.2, .8, .2, 1) both; }
+.ci-stage.is-in .ci-donut-conic { animation: ci-spin-conic 1s cubic-bezier(.2, .8, .2, 1) both; }
 .ci-stage.is-in .ci-bar { animation: ci-bar 1s ease-out both; }
 .ci-stage.is-in .ab-t { animation: ab-win 6s ease-in-out infinite; }
 .ci-stage.is-in .ab-blink { animation: ab-blink 5.6s ease-in-out infinite; }
 .ci-stage.is-in .ab-stay { animation: ab-stay 0.6s ease-out 1.2s both; }
 .ci-stage.is-in [data-ci-in] { animation: ci-in 0.5s ease-out both; }
+
+/* Swapping the active customer segment re-fades the centre and the insight rows. */
+.ci-swap { animation: ci-in 0.35s ease-out both; }
+
+/* Continuous dotted flow between the plan, hub and target columns. */
+@keyframes ci-flow { to { background-position: 12px 0; } }
+.ci-flow { background-image: repeating-linear-gradient(90deg, #9ec3ce 0 8px, transparent 8px 12px); background-size: 12px 2px; animation: ci-flow 1s linear infinite; }
+.ci-stage.io-out .ci-flow, .ci-stage.io-out .ab-t, .ci-stage.io-out .ab-blink { animation-play-state: paused; }
+
+/* Studio hero preview: tab bars, growth, pop and floating notifications. */
+@keyframes ps-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ps-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ps-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes ps-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(31, 169, 113, 0.5); } 50% { box-shadow: 0 0 0 6px rgba(31, 169, 113, 0); } }
+@keyframes ps-bar { from { width: 0; } }
+@keyframes ps-pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.ps-float { animation: ps-float 4s ease-in-out infinite; }
+.ps-in { animation: ps-in 0.5s ease-out both; }
+.ps-grow { transform-origin: bottom; animation: ps-grow 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.ps-bar { animation: ps-bar 0.9s ease-out both; }
+.ps-pop { animation: ps-pop 0.5s ease-out both; }
+.ps-pulse { animation: ps-pulse 1.8s ease-out infinite; }
+[data-live="false"] .ps-float, [data-live="false"] .ps-pulse { animation-play-state: paused; }
 
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 400ms ease-out, transform 400ms ease-out; }
 .reveal.is-in { opacity: 1; transform: none; }
@@ -145,6 +172,7 @@
   .reveal { opacity: 1; transform: none; }
   .cable-flow { stroke-dasharray: none; opacity: 0.35; }
   .ci-stage [data-ci-in], .ci-stage .ab-stay { opacity: 1; }
+  .ci-stage { opacity: 1; transform: none; }
   .ab-blink { display: none !important; }
   .ab-t { background: #1fa971 !important; color: #fff !important; }
   .ci-donut { transform: rotate(-90deg); }
