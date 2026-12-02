@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -46,3 +47,11 @@ jobs:
 
       - name: Verify exported one-page navigation
         run: node scripts/check-navigation.mjs
+
+      - name: Publish verify status
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ job.status }}" = "success" ]; then state=success; else state=failure; fi
+          gh api -X POST "repos/${{ github.repository }}/statuses/${{ github.sha }}" -f state="$state" -f context=verify -f description="Typecheck, build and navigation checks $state"
