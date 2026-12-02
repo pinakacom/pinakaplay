@@ -21,7 +21,7 @@ export const CALENDLY_URL = "https://calendly.com/rs-pinakaintelligence/30min";
 export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
   labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work", "contact"],
   shop: ["why-switch", "platform", "customer-insights", "who-its-for", "compare", "pricing", "features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "integrations", "early-access", "demo"],
-  studio: ["services", "campaign-studio", "work", "pricing", "faq", "growth-audit", "creative-audit"],
+  studio: ["services", "campaign-studio", "pricing", "faq", "growth-audit", "creative-audit"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
 };
 
@@ -39,7 +39,8 @@ export function sectionFor(site: SiteKey, path: string): string | undefined {
       engagement: "services",
       "growth-loop": "services",
       packs: "pricing",
-      samples: "work",
+      samples: "services",
+      work: "services",
       audit: "growth-audit",
     };
     if (legacy[slug]) return legacy[slug];
@@ -169,7 +170,6 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     nav: [
       { label: "Services", path: "studio:/services" },
       { label: "Campaign Studio", path: "studio:/campaign-studio" },
-      { label: "Work", path: "studio:/work" },
       { label: "Pricing", path: "studio:/pricing" },
       { label: "FAQ", path: "studio:/faq" },
     ],
