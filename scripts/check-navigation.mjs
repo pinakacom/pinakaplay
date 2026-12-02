@@ -31,7 +31,7 @@ for (const [site, menu] of Object.entries(sections)) {
     assert.ok(html.includes("data-scene-band"), `${site}: missing subtle image band`);
   }
   assert.ok(!html.includes("City and work photography"), `${site}: captioned photo gallery still present`);
-  const expectedSitemapUrls = { labs: 7, shop: 7, studio: 7, books: 6 };
+  const expectedSitemapUrls = { labs: 8, shop: 8, studio: 8, books: 7 };
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, expectedSitemapUrls[site], `${site}: unexpected sitemap size`);
 }
 
@@ -71,6 +71,13 @@ for (const page of [
   assert.ok(html.includes("application/ld+json"), `${page}: missing structured data`);
   assert.ok(!html.includes("noindex"), `${page}: service page must be indexable`);
   assert.ok(html.includes('rel="canonical"'), `${page}: missing canonical`);
+}
+
+for (const site of ["shop", "studio", "books", "labs"]) {
+  const html = readFileSync(`out/${site}/notes/index.html`, "utf8");
+  assert.ok(html.includes('"@type":"Blog"'), `${site}: notes page missing Blog schema`);
+  assert.ok(!html.includes("noindex"), `${site}: notes page must be indexable`);
+  assert.ok(html.includes("Source:"), `${site}: notes page missing source links`);
 }
 
 const shopHtml = readFileSync("out/shop/index.html", "utf8");

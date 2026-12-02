@@ -162,6 +162,9 @@ export function ServicePage({ site, page }: { site: BusinessSite; page: ServiceP
                   {findLanding(site, slug)?.linkLabel ?? slug.replaceAll("-", " ")} <ArrowRight className="size-3.5" />
                 </SiteLink>
               ))}
+              <SiteLink href={href(site, "/notes")} className="link-arrow text-[13px] text-night">
+                More field notes <ArrowRight className="size-3.5" />
+              </SiteLink>
             </div>
           </div>
           <SiteLink href={CALENDLY_URL} className="btn-dark h-11 shrink-0 px-5">
