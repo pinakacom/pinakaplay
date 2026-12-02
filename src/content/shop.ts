@@ -17,7 +17,7 @@ const solution = (slug: string, title: string, a: string, b: string, intro: stri
 
 export const shop: SiteContent = {
   home: {
-    meta: { title: "Pinaka Shop: Store, Apps, POS & AI Commerce", description: "One platform for your storefront, apps, landing pages, POS, inventory, payments and AI operations. Plans from ₹1,799/month; 0% platform fee." },
+    meta: { title: "Ecommerce Platform with POS & Inventory | Pinaka Shop", description: "Launch a D2C store with POS, inventory, payments and AI operations. For retail, F&B and online brands in India, the US and the Middle East. From ₹1,799/mo." },
     hero: {
       eyebrow: "Pinaka Shop",
       titleA: "Sell online, in-store and at the counter —",

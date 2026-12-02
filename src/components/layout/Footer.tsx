@@ -20,6 +20,7 @@ export function Footer() {
           <div className="flex flex-col gap-4">
             <Logo site="group" invert />
             <p className="max-w-[260px] text-sm text-haze">Build. Sell. Grow. Run. One partner for your tech, commerce, marketing and finance.</p>
+            <p className="text-xs text-haze/80">Built for teams in India, the US and the Middle East.</p>
             <a href={PARENT.phoneHref} className="text-sm text-ice hover:text-white">{PARENT.phone}</a>
             <a href={PARENT.whatsapp} className="text-sm text-ice hover:text-white">Chat on WhatsApp</a>
             <a href={`mailto:${CONTACT_EMAIL}`} className="text-sm text-haze hover:text-white">{CONTACT_EMAIL}</a>

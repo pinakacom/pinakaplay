@@ -24,6 +24,8 @@ for (const [site, menu] of Object.entries(sections)) {
   assert.ok(html.includes("data-nav-section=\"\""), `${site}: no unlisted scroll markers`);
   if (site !== "studio") assert.ok(html.includes("<form"), `${site}: missing lead form`);
   assert.ok(html.includes('aria-label="Main"'), `${site}: missing header section menu`);
+  assert.ok(html.includes('application/ld+json') && html.includes('"@type":"Organization"'), `${site}: missing organization structured data`);
+  assert.ok(html.includes('"@type":"FAQPage"'), `${site}: missing FAQ structured data`);
   assert.ok(!html.includes('aria-label="On this page"'), `${site}: floating section menu still present`);
   if (site === "books") {
     assert.ok(html.includes("data-scene-band"), `${site}: missing subtle image band`);
@@ -117,6 +119,7 @@ for (const name of ["Labs", "Launchpad", "Shop", "Studio", "Books"]) {
 }
 assert.ok(groupHtml.includes("One team behind all five"), "group hero: missing connected hub bar");
 assert.ok(groupHtml.includes("One partner for your whole business."), "group hero: missing concept A headline");
+assert.ok(groupHtml.includes('"@type":"Organization"') && groupHtml.includes('"@type":"FAQPage"'), "group: missing structured data");
 assert.match(groupHtml, /href="(?:https:\/\/labs\.pinakaplay\.cloud\/|\/labs\/?)#launchpad"/, "group hero: Launchpad link should reach its section");
 
 const oldPage = readFileSync("out/labs/erp/index.html", "utf8");

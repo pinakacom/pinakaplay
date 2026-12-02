@@ -10,6 +10,7 @@ import { ShopPlatform } from "./ShopPlatform";
 import { ShopInsights } from "./ShopInsights";
 import { ShopPricing } from "./ShopPricing";
 import { PartnerProgram, type PartnerProgramData } from "../sections/partner-program";
+import { StructuredData } from "../seo/StructuredData";
 import { resolve, CALENDLY_URL, CONTACT_EMAIL, asset } from "@/lib/sites";
 
 const PARTNERS: PartnerProgramData = {
@@ -260,6 +261,7 @@ function ShopHomeContent() {
 export function ShopHome() {
   return (
     <SiteShell site="shop">
+      <StructuredData site="shop" faqs={S.faq} />
       <ShopHomeContent />
     </SiteShell>
   );

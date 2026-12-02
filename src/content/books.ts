@@ -4,7 +4,7 @@ import { CALENDLY_URL } from "@/lib/sites";
 
 export const books: SiteContent = {
   home: {
-    meta: { title: "Pinaka Books: Bookkeeping, FP&A & Virtual CFO", description: "Monthly bookkeeping from ₹7,999, compliance from ₹14,999, and a custom Scale plan for FP&A and CFO advisory. Start with a free consultation." },
+    meta: { title: "Bookkeeping, Compliance & Virtual CFO | Pinaka Books", description: "Bookkeeping from ₹7,999/mo and compliance from ₹14,999/mo, plus a custom Scale plan for FP&A and virtual CFO. For teams in India, the US and the Middle East." },
     hero: {
       eyebrow: "Pinaka Books",
       titleA: "Clean books, clear numbers,",
@@ -88,6 +88,8 @@ export const books: SiteContent = {
       { q: "Do you file GST and TDS returns?", a: "We prepare and check everything for filing. Where a qualified professional must sign or file, we coordinate with your CA or ours." },
       { q: "How do you keep our data confidential?", a: "NDA by default, named access only, and your data deleted when we part ways." },
       { q: "How is pricing set?", a: "Bookkeeping and compliance are fixed monthly plans, from ₹7,999 and ₹14,999. The Scale plan — FP&A and CFO advisory — is priced to your scope after the free consultation. INR prices exclude 18% GST; USD prices exclude applicable taxes." },
+      { q: "Do you handle US, UAE and India compliance?", a: "Yes. Our network includes CA, CPA, ACCA, EA and UAE tax specialists, so returns are reviewed and signed where a licence is required." },
+      { q: "Can you work with our existing accountant?", a: "Yes. We can take the books, review the close, or work alongside your team." },
     ],
     trust: TRUST,
     cta: { title: "Close your books on time, every month.", sub: "Start with a free consultation. Strictly confidential." },

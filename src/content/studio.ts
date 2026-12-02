@@ -3,7 +3,7 @@ import { F, TRUST } from "./shared";
 
 export const studio: SiteContent = {
   home: {
-    meta: { title: "Pinaka Studio: AI Content & Performance Marketing", description: "AI-native creative production and performance marketing for D2C, retail and F&B brands. More creatives, better return on ad spend." },
+    meta: { title: "AI Content & Performance Marketing Studio | Pinaka Studio", description: "AI-native creative and performance marketing for D2C, retail and F&B brands. More ad variants, better ROAS. Teams in India, the US and the Middle East." },
     hero: {
       eyebrow: "Pinaka Studio",
       titleA: "More creatives, better ROAS.",
