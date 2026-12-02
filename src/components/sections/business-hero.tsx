@@ -47,8 +47,8 @@ const HERO: Record<Site, Hero> = {
     eyebrow: "Pinaka Labs",
     eyebrowIcon: "server-cog",
     titleA: "Put AI to work.",
-    titleB: "Products, teams and open-source ERP.",
-    sub: "AI infrastructure, products and ERP.",
+    titleB: "With the crew that builds and runs it.",
+    sub: "AI infrastructure, product consulting and open-source ERP — one team, fixed-price first step.",
     cta: "Talk to an engineer",
     chips: [
       { icon: "bot", label: "AI agents" },
@@ -57,7 +57,7 @@ const HERO: Record<Site, Hero> = {
     ],
     tiles: [
       { icon: "server-cog", label: "AI infrastructure" },
-      { icon: "code", label: "Product engineering" },
+      { icon: "code", label: "Product consulting" },
       { icon: "rocket", label: "Launchpad" },
       { icon: "database-zap", label: "AI-native ERP" },
     ],
@@ -285,7 +285,7 @@ function LabsPatchbay({ main }: { main: string; light: string }) {
 
         <div className="absolute right-[7%] top-[24%] flex h-[42%] w-[38%] flex-col items-center justify-center rounded-[22px] bg-ice text-night shadow-[0_24px_48px_-24px_rgba(0,0,0,0.55)]">
           <PatchChevron className="h-12 w-[76px]" />
-          <span className="mt-3 text-[13px] font-bold uppercase tracking-[0.08em]">Product</span>
+          <span className="mt-3 text-[12px] font-bold uppercase tracking-[0.08em]">Product Consulting</span>
           <span className="mt-1 text-[10px] font-medium text-night/60">Built by your pod</span>
         </div>
 
@@ -320,7 +320,7 @@ function LabsPatchbay({ main }: { main: string; light: string }) {
 
         <div className="relative rounded-2xl bg-ice px-4 py-4 text-center text-night">
           <PatchChevron className="mx-auto h-9 w-14" />
-          <p className="mt-2 text-[11px] font-bold uppercase tracking-[0.08em]">Product</p>
+          <p className="mt-2 text-[10.5px] font-bold uppercase tracking-[0.08em]">Product Consulting</p>
         </div>
 
         <div className="relative mt-3 flex items-center gap-2 rounded-xl bg-[#FFD9CC] px-3 py-2.5 text-night">

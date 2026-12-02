@@ -39,7 +39,9 @@ assert.ok(labsHtml.includes('href="#ai-infrastructure"') && labsHtml.includes('h
 assert.ok(labsHtml.indexOf('href="#erp"') > labsHtml.indexOf('href="#launchpad"'), "labs: ERP must be the last service in the menu");
 assert.ok(!labsHtml.includes('id="overview"') && !labsHtml.includes('id="proof"'), "labs: redundant overview or playbooks block still rendered");
 assert.ok(labsHtml.includes("AI-Native ERP Data Platform"), "labs: ERP platform label missing");
-assert.ok(labsHtml.includes("Custom quote"), "labs: custom engagement pricing missing");
+assert.ok(labsHtml.includes("Product Consulting"), "labs: Product Consulting label missing");
+assert.ok(labsHtml.includes("Start small. Scale when it works."), "labs: pricing heading missing");
+assert.ok(labsHtml.includes("Build-Operate-Transfer"), "labs: Build-Operate-Transfer plan missing");
 assert.ok(labsHtml.includes("Open-source core") && labsHtml.includes("Scales with you"), "labs: ERP platform choices missing");
 assert.ok(labsHtml.includes("Industries we know"), "labs: ERP industry section missing");
 assert.ok(labsHtml.includes("One ERP, shaped to how your business runs."), "labs: ERP industry intro missing");
@@ -56,6 +58,10 @@ for (const text of ["One platform.", "Every way", "you sell.", "Store, apps, POS
   assert.ok(shopHtml.includes(text), `shop: missing page content: ${text}`);
 }
 assert.ok(shopHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "shop: Calendly CTA missing");
+for (const city of ["New York", "Riyadh", "Kuala Lumpur", "/media/cities/new-york.webp", "/media/cities/riyadh.webp", "/media/cities/kuala-lumpur.webp"]) {
+  assert.ok(shopHtml.includes(city), `shop: missing insights market content: ${city}`);
+}
+assert.ok(!shopHtml.includes("media/pexels/singapore") && !shopHtml.includes("media/pexels/dubai"), "shop: old insights city images still present");
 for (const id of ["features", "solutions", "solutions-d2c", "solutions-retail", "solutions-food-and-beverage", "integrations", "early-access", "demo"]) {
   assert.ok(shopHtml.includes(`id="${id}"`), `shop: missing legacy anchor #${id}`);
 }

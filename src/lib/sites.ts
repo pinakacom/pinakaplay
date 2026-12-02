@@ -128,10 +128,10 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     accent: "#334155",
     accentLight: "#64748B",
     accentTint: "#E2E8F0",
-    description: "AI infrastructure, product engineering and Launchpad — plus an AI-native ERP data platform that is open-source and scalable.",
+    description: "AI infrastructure, product consulting and Launchpad — plus an AI-native ERP data platform that is open-source and scalable.",
     nav: [
       { label: "AI Infrastructure", path: "labs:/ai-infrastructure" },
-      { label: "Product", path: "labs:/product" },
+      { label: "Product Consulting", path: "labs:/product" },
       { label: "Launchpad", path: "labs:/launchpad" },
       { label: "ERP", path: "labs:/erp" },
       { label: "Playbooks", path: "labs:/playbooks" },

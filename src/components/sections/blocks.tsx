@@ -407,6 +407,82 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
           </div>
         </section>
       );
+    case "timeline": {
+      const span = 13;
+      const tick = (w: number) => `${(w / span) * 100}%`;
+      const toneCls = { ice: "bg-[#E8FFFF] text-night", mint: "bg-[#A8E6CF] text-night", night: "bg-night text-white" } as const;
+      return (
+        <section className={`${bg} pb-24`}>
+          <div className="container-x">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              {b.title ? <Head title={b.title} intro={b.intro} /> : <span className="hidden md:block" />}
+              {b.cta && (
+                <SiteLink href={resolve(b.cta.path, site)} className="btn-dark h-11 shrink-0 self-start px-5 md:self-auto">
+                  {b.cta.label} <ArrowRight className="size-4" />
+                </SiteLink>
+              )}
+            </div>
+
+            <div className="reveal mt-6 hidden rounded-2xl bg-frame p-6 md:block">
+              <div className="grid grid-cols-[190px_1fr] gap-4 border-b border-line pb-3">
+                <span className="eyebrow text-mute">Sample plan</span>
+                <div className="relative h-4">
+                  {[0, 3, 6, 9, 13].map((w) => (
+                    <span
+                      key={w}
+                      className="absolute top-0 whitespace-nowrap font-mono text-[11px] text-mute"
+                      style={{ left: tick(w), transform: w === 0 ? undefined : w === span ? "translateX(-100%)" : "translateX(-50%)" }}
+                    >
+                      Wk {w}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <ul className="flex flex-col">
+                {b.items.map((row) => (
+                  <li key={row.name} className="grid grid-cols-[190px_1fr] items-center gap-4 border-b border-line py-4 last:border-0">
+                    <div>
+                      <p className="text-[14px] font-semibold leading-5 text-night">{row.name}</p>
+                      <p className="mt-0.5 font-mono text-[11px] text-mute">{row.meta}</p>
+                    </div>
+                    <div className="relative h-9 rounded-md bg-shell">
+                      {row.stages.map((s) => (
+                        <span
+                          key={s.label}
+                          className={`absolute top-1 flex h-7 items-center truncate rounded px-2 text-[11px] font-semibold ${toneCls[s.tone ?? "ice"]}`}
+                          style={{ left: `calc(${tick(s.start)} + 2px)`, width: `calc(${tick(s.end - s.start)} - 4px)` }}
+                          title={`${s.label} · Wk ${s.start}–${s.end}`}
+                        >
+                          {s.label}
+                        </span>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <ul className="mt-6 flex flex-col gap-3 md:hidden">
+              {b.items.map((row) => (
+                <li key={row.name} className="reveal rounded-2xl bg-frame p-4">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <p className="text-[14px] font-semibold leading-5 text-night">{row.name}</p>
+                    <span className="shrink-0 font-mono text-[11px] text-mute">{row.meta}</span>
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    {row.stages.map((s) => (
+                      <span key={s.label} className={`rounded px-2 py-1 text-[11px] font-semibold ${toneCls[s.tone ?? "ice"]}`}>
+                        {s.label} · {s.start}–{s.end}
+                      </span>
+                    ))}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      );
+    }
     case "directory":
       return (
         <section className={`section ${bg}`}>
