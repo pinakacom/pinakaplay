@@ -439,18 +439,18 @@ function BlockView({ block: b, site, bg }: { block: Block; site: SiteKey; bg: st
                 </div>
               </div>
               <ul className="flex flex-col">
-                {b.items.map((row) => (
+                {b.items.map((row, rowIndex) => (
                   <li key={row.name} className="grid grid-cols-[190px_1fr] items-center gap-4 border-b border-line py-4 last:border-0">
                     <div>
                       <p className="text-[14px] font-semibold leading-5 text-night">{row.name}</p>
                       <p className="mt-0.5 font-mono text-[11px] text-mute">{row.meta}</p>
                     </div>
                     <div className="relative h-9 rounded-md bg-shell">
-                      {row.stages.map((s) => (
+                      {row.stages.map((s, stageIndex) => (
                         <span
                           key={s.label}
-                          className={`absolute top-1 flex h-7 items-center truncate rounded px-2 text-[11px] font-semibold ${toneCls[s.tone ?? "ice"]}`}
-                          style={{ left: `calc(${tick(s.start)} + 2px)`, width: `calc(${tick(s.end - s.start)} - 4px)` }}
+                          className={`tl-seg absolute top-1 flex h-7 items-center truncate rounded px-2 text-[11px] font-semibold ${toneCls[s.tone ?? "ice"]}`}
+                          style={{ left: `calc(${tick(s.start)} + 2px)`, width: `calc(${tick(s.end - s.start)} - 4px)`, animationDelay: `${0.2 + rowIndex * 0.18 + stageIndex * 0.12}s` }}
                           title={`${s.label} · Wk ${s.start}–${s.end}`}
                         >
                           {s.label}

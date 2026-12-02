@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, Plus } from "lucide-react";
 import Image from "next/image";
 import type { HomeContent, Feature, Chip } from "@/content/types";
 import type { ImgKey } from "@/content/images";
@@ -94,6 +94,11 @@ export function Pillars({ data, site, eyebrow, cta }: { data: HomeContent["pilla
             </div>
           )}
         </div>
+        {site === "labs" && (
+          <div className="reveal mt-8">
+            <span className="hwd-line block h-0.5 w-full origin-left bg-ice/80" />
+          </div>
+        )}
         <div className="mt-12">
           <NotchedCards items={data.items} tone="ice" site={site} />
         </div>
@@ -241,7 +246,7 @@ export function Faq({ items, title = "Questions, answered." }: { items: { q: str
             <details key={f.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-sans text-[17px] font-semibold text-night [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <ChevronDown className="size-5 shrink-0 text-mute transition-transform group-open:rotate-180" />
+                <Plus className="size-5 shrink-0 text-mute transition-transform duration-200 group-open:rotate-45" />
               </summary>
               <p className="mt-3 max-w-[640px] text-[15px] text-slate">{f.a}</p>
             </details>

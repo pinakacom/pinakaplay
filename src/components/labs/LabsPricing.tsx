@@ -36,13 +36,14 @@ export function LabsPricing() {
         </div>
 
         <div className="mt-10 grid gap-4 md:grid-cols-3">
-          {PLANS.map((plan) => (
+          {PLANS.map((plan, i) => (
             <article
               key={plan.name}
+              style={{ transitionDelay: `${i * 90}ms` }}
               className={`reveal flex flex-col rounded-2xl p-7 ${plan.featured ? "bg-night text-white" : "border border-line bg-white"}`}
             >
               <div className="flex min-h-6 items-center justify-between gap-2">
-                {plan.badge ? <span className="pill bg-ice text-night">{plan.badge}</span> : <span />}
+                {plan.badge ? <span className="pricing-badge pill bg-ice text-night">{plan.badge}</span> : <span />}
               </div>
               <h3 className={`mt-5 text-[21px] ${plan.featured ? "text-white" : "text-night"}`}>{plan.name}</h3>
               <p className={`mt-1 font-sans text-[28px] font-semibold leading-tight tracking-[-0.02em] ${plan.featured ? "text-white" : "text-night"}`}>{plan.price}</p>
@@ -55,7 +56,7 @@ export function LabsPricing() {
           ))}
         </div>
 
-        <article className="reveal mt-4 flex flex-col justify-between gap-6 rounded-2xl border border-line bg-white p-7 md:flex-row md:items-center md:p-9">
+        <article style={{ transitionDelay: "300ms" }} className="reveal mt-4 flex flex-col justify-between gap-6 rounded-2xl border border-line bg-white p-7 md:flex-row md:items-center md:p-9">
           <div>
             <div className="flex flex-wrap items-center gap-3">
               <h3 className="text-[21px] text-night">Build-Operate-Transfer</h3>

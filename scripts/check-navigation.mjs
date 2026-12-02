@@ -45,6 +45,7 @@ for (const text of ["Four ways in. Start with one.", "Agents, RAG and LLMs runni
 assert.ok(labsHtml.includes("Product Consulting"), "labs: Product Consulting label missing");
 assert.ok(labsHtml.includes("Start small. Scale when it works."), "labs: pricing heading missing");
 assert.ok(labsHtml.includes("Build-Operate-Transfer"), "labs: Build-Operate-Transfer plan missing");
+assert.ok(labsHtml.includes("labs-hero-in") && labsHtml.includes("labs-underline") && labsHtml.includes("tl-seg") && labsHtml.includes("pricing-badge"), "labs: homepage motion classes missing");
 for (const image of ["packing-", "grocery-", "kitchen-", "factory-floor-", "laptop-work-"]) {
   assert.ok(!labsHtml.includes(`media/pexels/${image}`), `labs: human industry photo still present: ${image}`);
 }
