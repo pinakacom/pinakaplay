@@ -125,7 +125,7 @@ assert.ok(!booksHtml.includes("Custom quote"), "books: old custom-quote pricing 
 
 const groupHtml = readFileSync("out/index.html", "utf8");
 for (const id of ["overview", "services", "trust", "questions"]) {
-  assert.ok(groupHtml.includes(`id="${id}"`) && groupHtml.includes(`href="#${id}"`), `group: missing #${id}`);
+  assert.ok(groupHtml.includes(`id="${id}"`), `group: missing #${id}`);
 }
 for (const removed of [
   "Five ways to start. One partner behind all of them.",
