@@ -93,7 +93,7 @@ function AudienceCard({ audience }: { audience: (typeof S.audiences)[number] }) 
 function CompareCell({ value, good }: { value: string; good?: boolean }) {
   return (
     <span className="inline-flex items-start gap-1.5 text-[13px] text-night">
-      {good ? <Check className="mt-0.5 size-4 shrink-0 text-up" strokeWidth={2.5} /> : null}
+      {good ? <Check aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-up" strokeWidth={2.5} /> : null}
       {value}
     </span>
   );
@@ -188,13 +188,18 @@ function ShopHomeContent() {
       <section id="compare" data-nav-section="compare" className="section scroll-mt-20 bg-sand">
         <div className="container-x">
           <Head eyebrow={S.compare.eyebrow} title={S.compare.title} />
-          <div className="mt-10 overflow-x-auto rounded-2xl border border-line bg-white">
+          <div
+            className="mt-10 overflow-x-auto rounded-2xl border border-line bg-white"
+            role="region"
+            aria-label="Pinaka Shop compared with Shopify"
+            tabIndex={0}
+          >
             <table className="w-full min-w-[760px] border-collapse text-left text-[13px]">
               <thead>
                 <tr className="bg-frame">
                   <th scope="col" className="px-5 py-4 font-sans text-[12px] font-semibold text-mute">What matters</th>
                   <th scope="col" className="bg-ice/60 px-5 py-4 font-sans text-[13px] font-semibold text-night">Pinaka Shop</th>
-                  <th scope="col" className="px-5 py-4 font-sans text-[13px] font-semibold text-mute">Typical global platform</th>
+                  <th scope="col" className="px-5 py-4 font-sans text-[13px] font-semibold text-mute">Shopify (India)</th>
                 </tr>
               </thead>
               <tbody>
@@ -209,6 +214,20 @@ function ShopHomeContent() {
             </table>
           </div>
           <p className="mt-4 text-[12px] text-mute">{S.compare.note}</p>
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[12px]">
+            {S.compare.sources.map((s) => (
+              <li key={s.href}>
+                <a
+                  href={s.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="underline decoration-line underline-offset-2 hover:text-night"
+                >
+                  {s.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
