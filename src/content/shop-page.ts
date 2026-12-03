@@ -147,6 +147,32 @@ export const SHOP_PAGE = {
       wins: ["Your own online ordering with zero commission", "QR table ordering, KOT and kitchen display", "Recipe costing down to each ingredient", "Swiggy and Zomato orders in the same queue"],
     },
   ],
+  useCases: {
+    eyebrow: "Use cases",
+    title: "What you'll use it for, week one.",
+    intro: "Four jobs the platform is built around — each one part of the product, not something to bolt on.",
+    items: [
+      { icon: "target", title: "Acquire shoppers", text: "Launch a campaign page in minutes, then send paid traffic to a storefront built to convert rather than a theme you have to fight." },
+      { icon: "credit-card", title: "Convert visitors", text: "UPI-first checkout with saved addresses, and COD rules that filter the orders you would rather not ship." },
+      { icon: "repeat", title: "Retain customers", text: "Segments built from your own order history, with reorder reminders and loyalty on the same customer record." },
+      { icon: "building", title: "Scale operations", text: "Add stores and counters without a second system: one stock number, transfers between locations, billing that works offline." },
+    ],
+  },
+  roles: {
+    eyebrow: "Roles",
+    title: "One console, six jobs done.",
+    intro: "The same order, stock and customer record — seen the way each person needs to see it.",
+    items: [
+      { icon: "user-check", title: "Founder & owner", text: "One bill and one dashboard for store, apps, POS and payments — with no platform fee on sales." },
+      { icon: "receipt", title: "Store manager", text: "Billing, returns and stock counts at the counter, online or off." },
+      { icon: "boxes", title: "Ops & warehouse", text: "Reorder alerts and transfers, with stock that matches every channel." },
+      { icon: "megaphone", title: "Marketing lead", text: "Segments, offers and campaign pages without waiting on a developer." },
+      { icon: "calculator", title: "Finance & CA", text: "GST invoices, payment reconciliation and exports your accountant can use." },
+      { icon: "handshake", title: "Agency & partner", text: "Run client stores from one console, with roles and approvals." },
+    ],
+    note: "Not sure where you fit? Tell us how you sell and we'll map it to your week.",
+    cta: { label: "Book a demo", path: CALENDLY_URL },
+  },
   compare: {
     eyebrow: "Compare",
     title: "Built for how you sell, not adapted for it.",

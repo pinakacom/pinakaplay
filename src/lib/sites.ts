@@ -20,7 +20,7 @@ export const CALENDLY_URL = "https://calendly.com/rs-pinakaintelligence/30min";
 /** Retired business detail routes now live as sections on their respective home pages. */
 export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
   labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work", "contact"],
-  shop: ["why-switch", "platform", "customer-insights", "who-its-for", "compare", "pricing", "features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "integrations", "early-access", "demo"],
+  shop: ["why-switch", "platform", "customer-insights", "who-its-for", "use-cases", "roles", "compare", "pricing", "features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "integrations", "early-access", "demo"],
   studio: ["services", "campaign-studio", "pricing", "faq", "growth-audit", "creative-audit"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
 };

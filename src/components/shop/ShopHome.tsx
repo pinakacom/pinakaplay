@@ -9,6 +9,8 @@ import { ShopHeroDevices } from "./ShopHeroDevices";
 import { ShopPlatform } from "./ShopPlatform";
 import { ShopInsights } from "./ShopInsights";
 import { ShopPricing } from "./ShopPricing";
+import { ShopUseCases } from "./ShopUseCases";
+import { ShopRoles } from "./ShopRoles";
 import { PartnerProgram, type PartnerProgramData } from "../sections/partner-program";
 import { StructuredData } from "../seo/StructuredData";
 import { resolve, CALENDLY_URL, CONTACT_EMAIL, asset } from "@/lib/sites";
@@ -184,6 +186,9 @@ function ShopHomeContent() {
           </div>
         </div>
       </section>
+
+      <ShopUseCases />
+      <ShopRoles />
 
       <section id="compare" data-nav-section="compare" className="section scroll-mt-20 bg-sand">
         <div className="container-x">
