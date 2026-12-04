@@ -71,23 +71,25 @@ export function SummaryTable() {
             <tbody>
               {ROWS.map((r) => {
                 const accent = SITES[r.site].accent;
+                const target = href(r.site, r.path ?? "/");
                 return (
-                  <tr key={r.name} className="border-t border-line">
+                  <tr key={r.name} className="border-t border-line transition-colors hover:bg-frame/50">
                     <th scope="row" className="px-5 py-4 align-middle">
-                      <span className="flex items-center gap-2.5">
+                      <SiteLink href={target} aria-label={`Open ${r.name}`} className="group flex items-center gap-2.5">
                         <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: accent }}>
                           <Icon name={r.icon} className="size-4" />
                         </span>
-                        <span className="font-sans text-[14.5px] font-bold text-night">{r.name}</span>
-                      </span>
+                        <span className="font-sans text-[14.5px] font-bold text-night group-hover:underline">{r.name}</span>
+                      </SiteLink>
                     </th>
                     <td className="px-5 py-4 text-[14px] text-slate">{r.what}</td>
                     <td className="hidden px-5 py-4 text-[14px] text-slate md:table-cell">{r.for}</td>
                     <td className="px-5 py-4 text-right">
                       <SiteLink
-                        href={href(r.site, r.path ?? "/")}
+                        href={target}
+                        tabIndex={-1}
+                        aria-hidden="true"
                         className="inline-flex items-center gap-1 font-sans text-[13px] font-semibold text-night hover:underline"
-                        aria-label={`Open ${r.name}`}
                       >
                         Open <Icon name="arrow-right" className="size-3.5" />
                       </SiteLink>
