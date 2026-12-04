@@ -104,7 +104,7 @@ export const STUDIO_PAGE = {
       price: "₹19,999",
       priceUsd: "$399",
       note: "Creatives + ads.",
-      features: ["24 stills · 8 videos · 1 shoot", "Meta + Google ads", "WhatsApp + email journeys", "Loyalty + account lead"],
+      features: ["24 stills · 8 videos", "Meta + Google ads", "WhatsApp + email journeys", "Loyalty + account lead"],
       cta: { label: "Start with Growth", path: CALENDLY_URL },
       featured: true,
       badge: "Popular",
