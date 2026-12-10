@@ -9,7 +9,7 @@ import { CampaignStudio } from "./CampaignStudio";
 import { StudioPricing } from "./StudioPricing";
 import { PartnerProgram, type PartnerProgramData } from "../sections/partner-program";
 import { StructuredData } from "../seo/StructuredData";
-import { CALENDLY_URL, CONTACT_EMAIL, PARENT, asset, resolve } from "@/lib/sites";
+import { CALENDLY_URL, CONTACT_EMAIL, PARENT, AUDIT_FORM_URL, asset, resolve } from "@/lib/sites";
 
 const PARTNERS: PartnerProgramData = {
   eyebrow: "Partners",
@@ -243,8 +243,8 @@ function StudioHomeContent() {
         <div className="container-x relative py-16 text-center md:py-20">
           <h2 className="mx-auto max-w-[680px] text-[32px] font-extrabold leading-[1.05] tracking-[-0.03em] text-white md:text-[42px]">Find out what's holding your ads back.</h2>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <SiteLink href={CALENDLY_URL} className="btn-ice h-11"><Calendar className="size-4" /> Get a free growth audit</SiteLink>
-            <SiteLink href="#creative-audit" className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 px-4 text-[13px] font-semibold text-white hover:bg-white/10"><Target className="size-4" /> Get a creative strategy audit</SiteLink>
+            <SiteLink href={AUDIT_FORM_URL} className="btn-ice h-11"><Target className="size-4" /> Free Audit (+90 Days Plan)</SiteLink>
+            <SiteLink href={CALENDLY_URL} className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/30 px-4 text-[13px] font-semibold text-white hover:bg-white/10"><Calendar className="size-4" /> Book a meeting</SiteLink>
             <SiteLink href={PARENT.whatsapp} className="inline-flex h-11 items-center gap-2 rounded-lg px-4 text-[13px] font-semibold text-ice hover:text-white"><Icon name="message" className="size-4" /> WhatsApp</SiteLink>
           </div>
         </div>
