@@ -8,6 +8,9 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "media:fetch": "node scripts/fetch-media.mjs",
+    "icons": "node scripts/build-icon-sprite.mjs",
+    "prebuild": "npm run icons",
+    "prebuild:static": "npm run icons",
     "build:static": "cross-env STATIC_EXPORT=true NEXT_PUBLIC_TRAILING_SLASH=true next build"
   },
   "dependencies": {
