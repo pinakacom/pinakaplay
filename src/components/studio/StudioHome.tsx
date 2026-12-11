@@ -6,6 +6,7 @@ import { Icon } from "../Icon";
 import { Faq } from "../sections/home";
 import { StudioHeroDashboard } from "./StudioHeroDashboard";
 import { CampaignStudio } from "./CampaignStudio";
+import { CreativeEngine } from "./CreativeEngine";
 import { StudioPricing } from "./StudioPricing";
 import { PartnerProgram, type PartnerProgramData } from "../sections/partner-program";
 import { StructuredData } from "../seo/StructuredData";
@@ -142,6 +143,9 @@ function StudioHomeContent() {
 
       {/* Campaign Studio */}
       <CampaignStudio />
+
+      {/* Creative engine */}
+      <CreativeEngine />
 
       {/* Process */}
       <section className="section bg-sand">
