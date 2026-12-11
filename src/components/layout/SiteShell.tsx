@@ -15,7 +15,7 @@ export function SiteShell({ site, children, hideAnnouncement = false }: { site: 
       {!hideAnnouncement && <AnnouncementBar site={site} />}
       <Nav site={site} />
       <main id="main">{children}</main>
-      <Footer />
+      <Footer site={site} />
       <RevealObserver />
     </>
   );
