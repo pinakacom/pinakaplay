@@ -82,6 +82,14 @@ export function ServicePage({ site, page }: { site: BusinessSite; page: ServiceP
               Back to {meta.short} <ArrowRight className="size-4" />
             </SiteLink>
           </div>
+          {page.partner && (
+            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] leading-5">
+              <span className="text-slate">{page.partner.text}</span>
+              <a href={page.partner.href} className="link-arrow text-night">
+                {page.partner.cta} <ArrowRight className="size-3.5" />
+              </a>
+            </div>
+          )}
         </div>
       </section>
 
