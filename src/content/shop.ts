@@ -180,15 +180,15 @@ export const shop: SiteContent = {
       hero: { eyebrow: "Pricing", titleA: "Simple plans.", titleB: "Launch pricing for founding merchants.", intro: "Pick the plan for your size. Founding merchants lock their launch price for 12 months.", primary: { label: "Apply for early access", path: "/early-access" } },
       blocks: [
         { type: "pricing", title: "Plans", intro: "Monthly billing. No long lock-in.", note: "Launch prices are shared on a call with founding merchants. Taxes extra.", plans: [
-          { name: "Starter", price: "Launch pricing", note: "For a single store or a new D2C brand", features: ["Online store or 1 POS", "Inventory for 1 location", "UPI, cards and COD", "Standard reports"], cta: { label: "Apply for early access", path: "/early-access" } },
-          { name: "Growth", price: "Launch pricing", note: "For growing brands and multi-store retail", features: ["Online store + POS", "Up to 5 locations", "Loyalty and WhatsApp", "Marketplace sync", "Priority support"], cta: { label: "Apply for early access", path: "/early-access" }, featured: true },
+          { name: "Launch", price: "Launch pricing", note: "For a single store or a new D2C brand", features: ["Online store or 1 POS", "Inventory for 1 location", "UPI, cards and COD", "Standard reports"], cta: { label: "Apply for early access", path: "/early-access" } },
+          { name: "Grow", price: "Launch pricing", note: "For growing brands and multi-store retail", features: ["Online store + POS", "Up to 5 locations", "Loyalty and WhatsApp", "Marketplace sync", "Priority support"], cta: { label: "Apply for early access", path: "/early-access" }, featured: true },
           { name: "Scale", price: "Custom", note: "For chains and multi-brand businesses", features: ["Unlimited locations", "F&B kitchen suite", "API access", "Dedicated onboarding manager"], cta: { label: "Book a demo", path: "/demo" } },
         ], addons: [
           { name: "Extra POS terminals", text: "Add billing counters to any plan.", tag: "Add-on" },
           { name: "F&B suite", text: "QR ordering, KOT and kitchen display.", tag: "Included on Scale" },
           { name: "Free migration", text: "Products, customers and order history moved for you.", tag: "Founding merchants" },
         ] },
-        { type: "table", title: "Compare plans", columns: ["Feature", "Starter", "Growth", "Scale"], rows: [
+        { type: "table", title: "Compare plans", columns: ["Feature", "Launch", "Grow", "Scale"], rows: [
           ["Online storefront", "✓", "✓", "✓"], ["POS", "1 terminal", "Up to 5", "Unlimited"], ["Locations", "1", "Up to 5", "Unlimited"],
           ["Loyalty and WhatsApp", "—", "✓", "✓"], ["Marketplace sync", "—", "✓", "✓"], ["F&B kitchen suite", "Add-on", "Add-on", "✓"], ["API access", "—", "—", "✓"],
         ] },
