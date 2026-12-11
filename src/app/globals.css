@@ -221,6 +221,9 @@
 /* Keep sub-pixel decoration from creating a sideways wobble on small phones. */
 body { overflow-x: clip; }
 
+/* Shared sprite icons: geometry comes from /brand/icons.svg, paint inherits from here. */
+.ps-icon { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+
 @media (max-width: 767px) {
   .section { padding-top: 56px; padding-bottom: 56px; }
 }
