@@ -13,7 +13,7 @@ const COMPANY = [
   { label: "Blog", path: "/blog" }, { label: "Contact", path: "/contact" },
 ];
 
-export function Footer() {
+export function Footer({ site }: { site: SiteKey }) {
   return (
     <footer className="bg-night-deep text-white">
       <div className="container-x py-16">
@@ -78,7 +78,15 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 flex flex-col justify-between gap-4 border-t border-night-line pt-6 text-xs text-haze md:flex-row">
-          <span>© {new Date().getFullYear()} {PARENT.legalName}. All rights reserved. Pinaka Play, Pinaka Labs, Pinaka Shop, Pinaka Studio and Pinaka Books are brands of {PARENT.name}.</span>
+          <div className="flex flex-col gap-1.5">
+            <span>© {new Date().getFullYear()} {PARENT.legalName}. All rights reserved. Pinaka Play, Pinaka Labs, Pinaka Shop, Pinaka Studio and Pinaka Books are brands of {PARENT.name}.</span>
+            {site === "studio" && (
+              <span>
+                AI media generation powered by{" "}
+                <a href="https://runware.ai" className="text-ice underline underline-offset-2 hover:text-white">Runware</a>.
+              </span>
+            )}
+          </div>
           <span className="flex shrink-0 gap-5">
             <SiteLink href={href("group", "/privacy")} className="hover:text-white">Privacy</SiteLink>
             <SiteLink href={href("group", "/terms")} className="hover:text-white">Terms</SiteLink>
