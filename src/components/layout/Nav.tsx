@@ -62,13 +62,21 @@ export function Nav({ site }: { site: SiteKey }) {
       <div className="container-x flex h-16 items-center justify-between gap-4">
         <Logo site={site} />
         <nav aria-label="Main" className="hidden items-center gap-4 xl:flex">
-          {meta.nav.map((n) => (
-            <SiteLink key={n.label} href={resolve(n.path, site)}
-              aria-current={isActive(n.path) ? "location" : undefined}
-              className={`whitespace-nowrap font-sans text-sm font-medium hover:text-night ${isActive(n.path) ? "text-night underline underline-offset-8" : "text-night/80"}`}>
-              {n.label}
-            </SiteLink>
-          ))}
+          {meta.nav.map((n) =>
+            n.kind === "badge" ? (
+              <SiteLink key={n.label} href={resolve(n.path, site)}
+                aria-current={isActive(n.path) ? "location" : undefined}
+                className="ml-1 inline-flex shrink-0 items-center rounded-xl transition-opacity hover:opacity-90">
+                <img src="/brand/content-engine-badge.png" alt="Content Engine — powered by Runware" width={155} height={40} className="h-10 w-auto" />
+              </SiteLink>
+            ) : (
+              <SiteLink key={n.label} href={resolve(n.path, site)}
+                aria-current={isActive(n.path) ? "location" : undefined}
+                className={`whitespace-nowrap font-sans text-sm font-medium hover:text-night ${isActive(n.path) ? "text-night underline underline-offset-8" : "text-night/80"}`}>
+                {n.label}
+              </SiteLink>
+            )
+          )}
         </nav>
         <div className="flex items-center gap-2">
           {(site === "shop" || site === "studio") && (
@@ -102,13 +110,21 @@ export function Nav({ site }: { site: SiteKey }) {
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-white xl:hidden">
           <div className="container-x flex flex-col py-3">
-            {meta.nav.map((n) => (
-              <SiteLink key={n.label} href={resolve(n.path, site)} onClick={() => setOpen(false)}
-                aria-current={isActive(n.path) ? "location" : undefined}
-                className={`py-3 font-sans text-base font-medium ${isActive(n.path) ? "text-night underline" : "text-night/80"}`}>
-                {n.label}
-              </SiteLink>
-            ))}
+            {meta.nav.map((n) =>
+              n.kind === "badge" ? (
+                <SiteLink key={n.label} href={resolve(n.path, site)} onClick={() => setOpen(false)}
+                  aria-current={isActive(n.path) ? "location" : undefined}
+                  className="py-2">
+                  <img src="/brand/content-engine-badge.png" alt="Content Engine — powered by Runware" width={170} height={44} className="h-11 w-auto" />
+                </SiteLink>
+              ) : (
+                <SiteLink key={n.label} href={resolve(n.path, site)} onClick={() => setOpen(false)}
+                  aria-current={isActive(n.path) ? "location" : undefined}
+                  className={`py-3 font-sans text-base font-medium ${isActive(n.path) ? "text-night underline" : "text-night/80"}`}>
+                  {n.label}
+                </SiteLink>
+              )
+            )}
             {(site === "shop" || site === "studio") && (
               <SiteLink href={PARENT.whatsapp} onClick={() => setOpen(false)} className="py-3 font-sans text-base font-medium text-night/80">
                 WhatsApp
