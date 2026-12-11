@@ -14,6 +14,7 @@ export type ServicePageContent = {
   why: string[];
   faqs: { q: string; a: string }[];
   related: string[];
+  partner?: { text: string; cta: string; href: string };
 };
 
 export const SERVICES: Record<BusinessSite, ServicePageContent[]> = {
@@ -135,6 +136,7 @@ export const SERVICES: Record<BusinessSite, ServicePageContent[]> = {
         { q: "Do you work with brands outside India?", a: "Yes. We run creative and performance for brands in India, the US and the Middle East." },
       ],
       related: ["ugc-ads", "performance-marketing"],
+      partner: { text: "We use Runware for AI media generation.", cta: "Explore Runware", href: "https://runware.ai/" },
     },
     {
       slug: "ugc-ads",
