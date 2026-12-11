@@ -1,4 +1,5 @@
 import { Icon } from "../Icon";
+import { CALENDLY_URL } from "@/lib/sites";
 
 const FORMATS = [
   { icon: "camera", label: "Product stills" },
@@ -121,12 +122,14 @@ export function CreativeEngine() {
           </div>
         </div>
 
-        <div className="mt-12 border-t border-line pt-6">
-          <h3 className="font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-mute">AI-powered creative engine</h3>
-          <p className="mt-2 max-w-[760px] text-[13px] leading-6 text-slate">
-            Media generation runs on{" "}
-            <a href="https://runware.ai/" className="font-semibold text-night underline underline-offset-2 hover:text-ocean">Runware</a>. Our producers direct every asset, and nothing ships without a human review.
-          </p>
+        <div className="mt-12 flex flex-col gap-5 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <h3 className="max-w-[560px] font-sans text-[20px] font-bold leading-7 tracking-[-0.02em] text-night md:text-[24px]">
+            Build your in-house bespoke creative studio.
+          </h3>
+          <a href={CALENDLY_URL} className="btn-dark h-11 shrink-0 px-5">
+            Book a call
+            <Icon name="arrow-right" className="size-4" />
+          </a>
         </div>
       </div>
     </section>
