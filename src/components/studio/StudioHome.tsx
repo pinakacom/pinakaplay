@@ -63,14 +63,22 @@ function StudioHomeContent() {
               </span>
             </h1>
             <p className="ps-hero-in mt-5 max-w-[520px] text-[17px] font-medium text-slate md:text-[19px]" style={{ animationDelay: "0.4s" }}>{S.hero.intro}</p>
-            <div className="ps-hero-in mt-7 flex flex-col gap-2 sm:flex-row sm:flex-nowrap sm:items-center sm:gap-2.5" style={{ animationDelay: "0.55s" }}>
-              <SiteLink href={resolve(S.hero.primary.path, "studio")} className="group btn-dark h-12 rounded-xl px-4 text-[13.5px] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-18px_rgba(3,56,85,0.55)]">
-                <Calendar className="size-4" /> {S.hero.primary.label}
+            <div className="ps-hero-in mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center" style={{ animationDelay: "0.55s" }}>
+              <div className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-night/15 bg-white p-1.5 shadow-[0_4px_14px_-10px_rgba(3,56,85,0.45)]">
+                <span className="px-2 text-[12.5px] font-semibold text-night">Talk to us</span>
+                <a href={CALENDLY_URL} aria-label="Book a meeting on Calendly" title="Book a meeting"
+                  className="inline-flex size-10 items-center justify-center rounded-lg bg-night text-white transition-colors hover:bg-ocean">
+                  <Calendar className="size-4" />
+                </a>
+                <a href={PARENT.whatsapp} aria-label="Message us on WhatsApp" title="WhatsApp"
+                  className="inline-flex size-10 items-center justify-center rounded-lg bg-[#25D366] text-white transition-colors hover:brightness-95">
+                  <Icon name="message" className="size-4" />
+                </a>
+              </div>
+              <a href={AUDIT_FORM_URL} className="group btn-dark h-12 rounded-xl px-4 text-[13.5px] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_18px_34px_-18px_rgba(3,56,85,0.55)]">
+                <Target className="size-4" /> Free GamePlan
                 <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
-              </SiteLink>
-              <SiteLink href={S.hero.secondary.path} className="inline-flex h-12 items-center gap-2 whitespace-nowrap rounded-xl border border-night/15 bg-white px-4 text-[13px] font-semibold text-night transition-colors duration-200 hover:border-ocean hover:bg-[#EAF8FB]">
-                <Target className="size-4" /> {S.hero.secondary.label}
-              </SiteLink>
+              </a>
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2.5">
               {S.hero.points.map((p, i) => (

@@ -6,8 +6,6 @@ export const STUDIO_PAGE = {
     titleA: "Content that stops the scroll.",
     titleB: "Campaigns that pay back.",
     intro: "Content, social and performance in one AI-native team, measured on sales.",
-    primary: { label: "Get a free growth audit", path: CALENDLY_URL },
-    secondary: { label: "Get a creative strategy audit", path: "#creative-audit" },
     points: [
       { icon: "zap", label: "AI speed, human taste" },
       { icon: "indian-rupee", label: "Measured on revenue, not likes" },
@@ -136,8 +134,7 @@ export const STUDIO_PAGE = {
         { name: "Meta", value: 45, color: "#033855", insight: "UGC hook B holds 46% past 3s", action: "Scale hook B, pause 3 losers" },
         { name: "Google", value: 30, color: "#F26B4E", insight: "Search converts 2.1× better than PMax", action: "Move 10% of PMax to Search" },
         { name: "YouTube", value: 15, color: "#E8A33D", insight: "Shorts CPA is 31% below static", action: "Double Shorts testing" },
-        { name: "Marketplaces", value: 7, color: "#008173", insight: "Flipkart ads beat Amazon on ROAS", action: "Shift 5% to Flipkart" },
-        { name: "Quick-commerce", value: 3, color: "#7E97A2", insight: "Blinkit orders peak 8–10 pm", action: "Daypart ads to the evening" },
+        { name: "Marketplaces", value: 10, color: "#008173", insight: "Flipkart ads beat Amazon on ROAS", action: "Shift 5% to Flipkart" },
       ],
     },
     plan: {
@@ -156,7 +153,6 @@ export const STUDIO_PAGE = {
         { name: "Google", text: "Search, Shopping, PMax", color: "#4285F4" },
         { name: "YouTube", text: "Shorts + 15s pre-roll", color: "#FF0000" },
         { name: "Marketplaces", text: "Amazon, Flipkart ads", color: "#033855" },
-        { name: "Quick-commerce", text: "Blinkit, Zepto, Instamart", color: "#E8A33D" },
       ],
     },
     test: {
