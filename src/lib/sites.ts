@@ -23,7 +23,7 @@ export const AUDIT_FORM_URL = "https://baserow.io/form/oOiS5prbUC_QeZ2C7idzd33KC
 export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
   labs: ["ai-infrastructure", "erp", "product", "launchpad", "playbooks", "how-we-work", "contact"],
   shop: ["why-switch", "platform", "customer-insights", "who-its-for", "use-cases", "roles", "compare", "pricing", "features", "solutions", "solutions/d2c", "solutions/retail", "solutions/food-and-beverage", "integrations", "early-access", "demo"],
-  studio: ["services", "campaign-studio", "pricing", "faq", "growth-audit", "creative-audit"],
+  studio: ["services", "campaign-studio", "content-engine", "pricing", "faq", "growth-audit", "creative-audit"],
   books: ["bookkeeping", "fpa", "virtual-cfo", "pricing", "industries", "sample-reports", "health-check"],
 };
 
@@ -172,6 +172,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     nav: [
       { label: "Services", path: "studio:/services" },
       { label: "Campaign Studio", path: "studio:/campaign-studio" },
+      { label: "Content Engine", path: "studio:/content-engine" },
       { label: "Pricing", path: "studio:/pricing" },
       { label: "FAQ", path: "studio:/faq" },
     ],

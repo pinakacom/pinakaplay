@@ -12,7 +12,7 @@ const FORMATS = [
 /** Studio: the production engine. Ported from the Option A · Overlap artboard. */
 export function CreativeEngine() {
   return (
-    <section aria-labelledby="creative-engine-title" className="section bg-[#F7F6F2]">
+    <section id="content-engine" data-nav-section="content-engine" aria-labelledby="creative-engine-title" className="section scroll-mt-20 bg-[#F7F6F2]">
       <div className="container-x">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-10">
           <div className="flex flex-col gap-7">
