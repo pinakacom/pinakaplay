@@ -16,6 +16,8 @@ const TRAILING = process.env.NEXT_PUBLIC_TRAILING_SLASH === "true";
 const slash = (u: string) => (TRAILING && !u.endsWith("/") && !u.includes("#") ? `${u}/` : u);
 export const CONTACT_EMAIL = "rs@pinakaintelligence.com";
 export const CALENDLY_URL = "https://calendly.com/rs-pinakaintelligence/30min";
+/** Free audit intake form (Baserow). Used by Studio CTAs. */
+export const AUDIT_FORM_URL = "https://baserow.io/form/oOiS5prbUC_QeZ2C7idzd33KCTJ8IJJ5ZBSXb4q6muo";
 
 /** Retired business detail routes now live as sections on their respective home pages. */
 export const BUSINESS_SECTIONS: Record<BusinessSite, readonly string[]> = {
