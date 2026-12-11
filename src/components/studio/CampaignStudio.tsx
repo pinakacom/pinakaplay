@@ -173,69 +173,8 @@ export function CampaignStudio() {
           </div>
         </div>
 
-        {/* Two lenses */}
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
-          {C.lenses.map((l, i) => (
-            <div key={l.title} data-ci-in style={{ animationDelay: `${0.05 + i * 0.1}s` }} className={`rounded-2xl p-5 ${l.tone === "peach" ? "bg-[#FFE9E1]" : "bg-[#EAF8FB]"}`}>
-              <div className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-night"><Icon name={l.icon} className="size-5" /></span>
-                <div>
-                  <h3 className="text-[17px] leading-6 text-night">{l.title}</h3>
-                  <p className="text-[11.5px] text-slate">{l.sub}</p>
-                </div>
-              </div>
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                {l.items.map((it) => (
-                  <div key={it.title} className="flex items-start gap-2">
-                    <Icon name={it.icon} className="mt-0.5 size-4 shrink-0 text-ocean" />
-                    <div>
-                      <p className="text-[12px] font-semibold text-night">{it.title}</p>
-                      <p className="mt-0.5 text-[11.5px] leading-4 text-slate">{it.text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Full funnel */}
-        <div className="mt-12">
-          <p className="eyebrow text-mute">{C.funnel.label}</p>
-          <div className="mt-3 grid gap-3 md:grid-cols-3">
-            {C.funnel.items.map((f, i) => (
-              <article key={f.title} data-ci-in style={{ animationDelay: `${[0.05, 0.15, 0.25][i] ?? 0}s` }} className="relative overflow-hidden rounded-2xl border border-line bg-white p-4">
-                <span className="absolute inset-x-0 top-0 h-1" style={{ background: f.tone === "night" ? "#033855" : f.tone === "coral" ? "#F26B4E" : "#008173" }} />
-                <div className="flex items-baseline justify-between gap-2">
-                  <div className="flex items-baseline gap-2">
-                    <span className="font-mono text-[10px] font-bold" style={{ color: f.tone === "night" ? "#033855" : f.tone === "coral" ? "#F26B4E" : "#008173" }}>{f.number}</span>
-                    <h3 className="text-[17px] leading-6 text-night">{f.title}</h3>
-                  </div>
-                  <span className="text-right text-[10.5px] text-mute">{f.sub}</span>
-                </div>
-                <dl className="mt-3 flex flex-col gap-2.5">
-                  {f.rows.map((r) => (
-                    <div key={r.label} className="grid grid-cols-[16px_1fr] gap-2">
-                      <Icon name={r.icon} className="mt-0.5 size-3.5 text-mute" />
-                      <div>
-                        <dt className="text-[9px] font-bold uppercase tracking-[0.08em] text-mute">{r.label}</dt>
-                        <dd className="text-[11.5px] leading-4 text-night">{r.text}</dd>
-                      </div>
-                    </div>
-                  ))}
-                </dl>
-                {i < C.funnel.items.length - 1 && (
-                  <span className="absolute -right-2.5 top-1/2 z-10 hidden size-5 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-white text-mute md:flex">
-                    <ArrowRight className="size-3" />
-                  </span>
-                )}
-              </article>
-            ))}
-          </div>
-        </div>
-
         {/* Test fast · find buyers */}
-        <div className="mt-4 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="mt-8 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
           <article data-ci-in style={{ animationDelay: "0.05s" }} className="rounded-2xl border border-line bg-white p-4 md:p-5">
             <div className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EAF8FB] text-ocean"><Icon name="gauge" className="size-5" /></span>

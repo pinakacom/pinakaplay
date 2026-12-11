@@ -95,7 +95,7 @@ export type SiteMeta = {
   accentLight: string;
   accentTint: string;
   description: string;
-  nav: { label: string; path: string }[];
+  nav: { label: string; path: string; kind?: "badge" }[];
   primaryCta: { label: string; path: string };
   secondaryCta: { label: string; path: string };
   announcement: { text: string; label: string; site: SiteKey; path: string };
@@ -172,9 +172,9 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     nav: [
       { label: "Services", path: "studio:/services" },
       { label: "Campaign Studio", path: "studio:/campaign-studio" },
-      { label: "Content Engine", path: "studio:/content-engine" },
       { label: "Pricing", path: "studio:/pricing" },
       { label: "FAQ", path: "studio:/faq" },
+      { label: "Content Engine", path: "studio:/content-engine", kind: "badge" },
     ],
     primaryCta: { label: "Free growth audit", path: CALENDLY_URL },
     secondaryCta: { label: "Creative strategy audit", path: "studio:/creative-audit" },
