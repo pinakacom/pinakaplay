@@ -73,7 +73,7 @@ export function SummaryTable() {
                 const accent = SITES[r.site].accent;
                 const target = href(r.site, r.path ?? "/");
                 return (
-                  <tr key={r.name} className="border-t border-line transition-colors hover:bg-frame/50">
+                  <tr key={r.name} className="border-t border-line transition-colors hover:bg-frame">
                     <th scope="row" className="px-5 py-4 align-middle">
                       <SiteLink href={target} aria-label={`Open ${r.name}`} className="group flex items-center gap-2.5">
                         <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: accent }}>
