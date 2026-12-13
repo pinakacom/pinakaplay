@@ -4,7 +4,6 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { STUDIO_PAGE as S } from "@/content/studio-page";
 import { SiteLink } from "../SiteLink";
-import { CALENDLY_URL } from "@/lib/sites";
 
 type Currency = "inr" | "usd";
 
@@ -17,7 +16,7 @@ export function StudioPricing() {
       <div className="container-x">
         <div className="reveal mx-auto max-w-[720px] text-center">
           <p className="eyebrow text-mute">Pricing</p>
-          <h2 className="h-section mt-3 text-night">Packs with no expiry.</h2>
+          <h2 className="h-section mt-3 text-night">Growth Pack: creative and performance, monthly.</h2>
         </div>
 
         <div className="mt-5 flex justify-center">
@@ -48,10 +47,14 @@ export function StudioPricing() {
                 className={`reveal flex flex-col rounded-2xl p-6 ${p.featured ? "bg-night text-white" : "border border-line bg-white"}`}
                 style={{ transitionDelay: `${i * 80}ms` }}
               >
-                <div className="flex min-h-6 items-center justify-between gap-2">
-                  <h3 className={`text-[22px] ${p.featured ? "text-white" : "text-night"}`}>{p.name}</h3>
-                  {p.badge && <span className="pill bg-ice text-night">{p.badge}</span>}
+                <div className="flex min-h-6 items-center">
+                  {p.badge ? (
+                    <span className="inline-flex items-center rounded-full bg-[#F2A03D] px-3 py-1 text-[11px] font-bold text-white">{p.badge}</span>
+                  ) : p.kicker ? (
+                    <span className="text-[11px] font-semibold text-[#C2410C]">{p.kicker}</span>
+                  ) : null}
                 </div>
+                <h3 className={`mt-3 text-[22px] ${p.featured ? "text-white" : "text-night"}`}>{p.name}</h3>
                 <p className={`mt-4 font-sans text-[30px] font-semibold tracking-[-0.02em] ${p.featured ? "text-white" : "text-night"}`}>{price}</p>
                 <p className={`mt-1 text-[13px] ${p.featured ? "text-haze" : "text-slate"}`}>{p.note}</p>
                 <ul className="mt-5 flex flex-1 flex-col gap-2.5">
@@ -67,11 +70,9 @@ export function StudioPricing() {
           })}
         </div>
 
-        <p className="mt-6 text-center text-[13px] text-mute">
-          Not sure? <SiteLink href={CALENDLY_URL} className="font-semibold text-night underline underline-offset-2">Start with a free growth audit →</SiteLink>
+        <p className="mt-6 text-center text-[11.5px] text-mute">
+          Prices per month, {currency === "inr" ? "plus GST" : "excluding applicable taxes"}. Ad spend is paid directly to the platforms, with no mark-up. Extra shoot days are an add-on.
         </p>
-        <p className="mt-2 text-center text-[11.5px] text-mute">Shoot days (product, food or store) are an add-on on any pack, quoted per day and scope.</p>
-        <p className="mt-2 text-center text-[11.5px] text-mute">Prices shown in the selected currency, excluding applicable taxes. Ad spend is paid directly to the platforms.</p>
       </div>
     </section>
   );
