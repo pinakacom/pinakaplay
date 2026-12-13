@@ -102,7 +102,7 @@ export const STUDIO_PAGE = {
       name: "Growth Plus",
       kicker: "",
       price: "₹49,999",
-      priceUsd: "Custom",
+      priceUsd: "$999",
       note: "per month",
       features: ["40 stills and 16 reels", "20+ ad variants tested weekly", "Meta, Google and marketplace ads", "Weekly report and a growth manager"],
       cta: { label: "Start with Growth Plus", path: CALENDLY_URL },
