@@ -99,7 +99,7 @@ const shopNavOrder = ["why-switch", "platform", "customer-insights", "compare", 
 assert.ok(shopNavOrder.every((at, i) => at > -1 && (i === 0 || at > shopNavOrder[i - 1])), "shop: header sections out of order");
 
 const studioHtml = readFileSync("out/studio/index.html", "utf8");
-for (const text of ["Content that stops the scroll.", "Campaigns that pay back.", "Built for brands that sell.", "Packs with no expiry.", "Where is your ad money leaking?", "Are your ads boring buyers?", "₹9,999", "₹19,999", "INR", "USD", "Free growth audit", "Campaign Studio", "Data-driven campaigns.", "A/B tests at scale", "Create with Pinaka Studio.", "Join as a partner"]) {
+for (const text of ["Content that stops the scroll.", "Campaigns that pay back.", "Built for brands that sell.", "Growth Pack: creative and performance, monthly.", "Where is your ad money leaking?", "Are your ads boring buyers?", "₹49,999", "₹19,999", "INR", "USD", "Free growth audit", "Campaign Studio", "Data-driven campaigns.", "A/B tests at scale", "Create with Pinaka Studio.", "Join as a partner"]) {
   assert.ok(studioHtml.includes(text), `studio: missing page content: ${text}`);
 }
 for (const id of ["growth-audit", "creative-audit", "pricing", "campaign-studio"]) {
