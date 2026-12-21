@@ -92,7 +92,7 @@ export function Nav({ site }: { site: SiteKey }) {
             <SiteLink href={resolve(meta.primaryCta.path, site)} className="btn-dark">
               {site === "studio" && <Icon name="calendar" className="size-4" />}
               <span className="hidden sm:inline">{meta.primaryCta.label}</span>
-              <span className="sm:hidden">Book</span>
+              <span className="sm:hidden">Book a call</span>
             </SiteLink>
           )}
           <button

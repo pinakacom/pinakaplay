@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 import { ArrowRight } from "lucide-react";
-import { resolve, SITES, CONTACT_EMAIL, type SiteKey } from "@/lib/sites";
+import { resolve, SITES, CONTACT_EMAIL, PARENT, type SiteKey } from "@/lib/sites";
 import { SiteLink } from "../SiteLink";
 
 /** Primary conversion. External destinations (Calendly, WhatsApp) render as a direct link; internal ones as an email capture form. */
@@ -19,6 +19,11 @@ export function LeadInline({ site, buttonLabel, mobileButtonLabel = "Start", dar
         <a href={`mailto:${CONTACT_EMAIL}`} className={`link-arrow text-[13px] ${dark ? "text-ice" : "text-night"}`}>
           Email us <ArrowRight className="size-3.5" aria-hidden="true" />
         </a>
+        {site === "books" && (
+          <a href={PARENT.whatsapp} className={`link-arrow text-[13px] ${dark ? "text-ice" : "text-night"}`}>
+            WhatsApp <ArrowRight className="size-3.5" aria-hidden="true" />
+          </a>
+        )}
       </div>
     );
   }

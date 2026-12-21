@@ -292,7 +292,7 @@ export function CtaBand({ title, sub, site }: { title: string; sub: string; site
         <div className="mx-auto mt-8 max-w-[520px]">
           <LeadInline site={site} buttonLabel={meta.primaryCta.label} dark />
         </div>
-        <SiteLink href={resolve(meta.secondaryCta.path, site)} className="btn-ice mt-5">{meta.secondaryCta.label}</SiteLink>
+        <SiteLink href={resolve(meta.secondaryCta.path, site)} className="btn mt-5 border border-white/35 bg-transparent text-white hover:border-white hover:bg-white/10">{meta.secondaryCta.label}</SiteLink>
       </div>
     </section>
   );
