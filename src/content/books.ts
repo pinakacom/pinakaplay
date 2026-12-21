@@ -131,7 +131,7 @@ export const books: SiteContent = {
           { icon: "layers", title: "Scenario models", text: "What happens if prices, costs or growth change." },
           { icon: "file-bar-chart", title: "Investor reporting", text: "Monthly updates and board-ready numbers." },
         ] },
-        { type: "callout", title: "See a sample dashboard", text: "Dummy data, real structure — exactly what you'd get each month.", cta: { label: "View sample reports", path: "/sample-reports" } },
+        { type: "callout", title: "See a sample dashboard", text: "Dummy data, real structure — exactly what you'd get each month.", cta: { label: "See sample reports", path: "/sample-reports" } },
       ],
     },
     {

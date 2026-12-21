@@ -197,7 +197,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
     ],
     primaryCta: { label: "Book a free call", path: CALENDLY_URL },
     secondaryCta: { label: "See sample reports", path: "books:/sample-reports" },
-    announcement: { text: "See exactly what you get each month before you sign.", label: "View sample reports", site: "books", path: "/sample-reports" },
+    announcement: { text: "See exactly what you get each month before you sign.", label: "See sample reports", site: "books", path: "/sample-reports" },
   },
 };
 
