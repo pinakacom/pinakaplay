@@ -2,7 +2,7 @@ import { ArrowRight, Check } from "lucide-react";
 import type { ServicePageContent } from "@/content/services";
 import { findLanding } from "@/content/services";
 import type { BusinessSite } from "@/lib/sites";
-import { CALENDLY_URL, CONTACT_EMAIL, PARENT, SITES, href } from "@/lib/sites";
+import { BOOKS_CALENDLY_URL, CALENDLY_URL, CONTACT_EMAIL, PARENT, SITES, href } from "@/lib/sites";
 import { productionUrl } from "@/lib/urls";
 import { SiteShell } from "../layout/SiteShell";
 import { SiteLink } from "../SiteLink";
@@ -75,7 +75,7 @@ export function ServicePage({ site, page }: { site: BusinessSite; page: ServiceP
           <h1 className="h-display mt-3 max-w-[820px] text-night">{page.h1}</h1>
           <p className="mt-5 max-w-[620px] text-[17px] text-slate">{page.intro}</p>
           <div className="mt-7 flex flex-wrap items-center gap-4">
-            <SiteLink href={CALENDLY_URL} className="btn-dark h-11 px-5">
+            <SiteLink href={site === "books" ? BOOKS_CALENDLY_URL : CALENDLY_URL} className="btn-dark h-11 px-5">
               Book a free call <ArrowRight className="size-4" />
             </SiteLink>
             <SiteLink href={href(site, "/")} className="link-arrow text-night">
