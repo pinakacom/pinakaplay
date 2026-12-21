@@ -121,7 +121,8 @@ for (const text of ["Free consultation", "₹7,999", "₹14,999", "INR", "USD", 
 }
 assert.ok(!booksHtml.includes("39,999") && !booksHtml.includes("1,299"), "books: old Scale price still present");
 assert.ok(booksHtml.includes("18% GST"), "books: GST note missing");
-assert.ok(booksHtml.includes("calendly.com/rs-pinakaintelligence/30min"), "books: Calendly CTA missing");
+assert.ok(booksHtml.includes("calendly.com/casujatakochar"), "books: Calendly CTA missing");
+assert.ok(!booksHtml.includes("calendly.com/rs-pinakaintelligence"), "books: legacy Calendly CTA still present");
 assert.ok(!booksHtml.includes("Custom quote"), "books: old custom-quote pricing still present");
 
 const groupHtml = readFileSync("out/index.html", "utf8");

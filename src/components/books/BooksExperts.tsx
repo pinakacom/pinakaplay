@@ -1,7 +1,7 @@
 import { ArrowRight, Check } from "lucide-react";
 import { SiteLink } from "../SiteLink";
 import { Icon } from "../Icon";
-import { CALENDLY_URL, CONTACT_EMAIL } from "@/lib/sites";
+import { BOOKS_CALENDLY_URL, CONTACT_EMAIL } from "@/lib/sites";
 
 const COUNTRIES = [
   {
@@ -115,7 +115,7 @@ export function BooksExperts() {
             <SiteLink href={`mailto:${CONTACT_EMAIL}?subject=Pinaka%20Books%20expert`} className="btn-ice h-11 px-5">
               Apply as an expert <ArrowRight className="size-4" />
             </SiteLink>
-            <SiteLink href={CALENDLY_URL} className="link-arrow text-ice">
+            <SiteLink href={BOOKS_CALENDLY_URL} className="link-arrow text-ice">
               Book a free call <ArrowRight className="size-4" />
             </SiteLink>
           </div>

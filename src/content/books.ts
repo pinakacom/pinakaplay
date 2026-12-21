@@ -1,6 +1,6 @@
 import type { SiteContent } from "./types";
 import { TRUST } from "./shared";
-import { CALENDLY_URL, PARENT } from "@/lib/sites";
+import { BOOKS_CALENDLY_URL, PARENT } from "@/lib/sites";
 
 export const books: SiteContent = {
   home: {
@@ -58,7 +58,7 @@ export const books: SiteContent = {
         { icon: "file-bar-chart", title: "Monthly MIS", text: "P&L, cash and unit economics on a few pages.", path: "/sample-reports" },
         { icon: "compass", title: "Decisions, not data", text: "A CFO view on what the numbers mean for you.", path: "/virtual-cfo" },
       ],
-      primary: { label: "Book a free call", path: CALENDLY_URL },
+      primary: { label: "Book a free call", path: BOOKS_CALENDLY_URL },
       secondary: { label: "See sample reports", path: "/sample-reports" },
     },
     steps: {
@@ -98,7 +98,7 @@ export const books: SiteContent = {
     {
       slug: "bookkeeping",
       meta: { title: "Bookkeeping — Pinaka Books", description: "Monthly bookkeeping: entries, reconciliation, payables, receivables and payroll entries, closed by a fixed date." },
-      hero: { eyebrow: "Bookkeeping", titleA: "Books closed on time,", titleB: "every month.", intro: "Every transaction recorded, every account reconciled, and your books closed by a fixed date.", primary: { label: "Book a free call", path: CALENDLY_URL } },
+      hero: { eyebrow: "Bookkeeping", titleA: "Books closed on time,", titleB: "every month.", intro: "Every transaction recorded, every account reconciled, and your books closed by a fixed date.", primary: { label: "Book a free call", path: BOOKS_CALENDLY_URL } },
       blocks: [
         { type: "checklist", title: "Included every month", items: ["Sales, purchase and expense entries", "Bank and card reconciliation", "Payment gateway and marketplace settlements", "Payables and receivables ledgers", "Payroll entries", "Fixed assets and depreciation"], aside: { title: "Fixed close date", text: "Documents in by day 2, books closed by day 5 — agreed in writing." } },
         { type: "features", title: "Monthly deliverables", cols: 3, items: [
@@ -137,7 +137,7 @@ export const books: SiteContent = {
     {
       slug: "virtual-cfo",
       meta: { title: "Virtual CFO — Pinaka Books", description: "Part-time CFO for growing and fundraising companies: strategy, cash, fundraising, board decks and finance teams." },
-      hero: { eyebrow: "Virtual CFO", titleA: "Senior finance leadership,", titleB: "a few days a month.", intro: "For growing and fundraising companies that need CFO judgement before they need a full-time CFO.", primary: { label: "Book a CFO call", path: CALENDLY_URL } },
+      hero: { eyebrow: "Virtual CFO", titleA: "Senior finance leadership,", titleB: "a few days a month.", intro: "For growing and fundraising companies that need CFO judgement before they need a full-time CFO.", primary: { label: "Book a CFO call", path: BOOKS_CALENDLY_URL } },
       blocks: [
         { type: "features", title: "What your CFO does", cols: 3, items: [
           { icon: "compass", title: "Strategy", text: "Pricing, margins and where to invest next." },
@@ -154,13 +154,13 @@ export const books: SiteContent = {
     {
       slug: "pricing",
       meta: { title: "Pricing — Pinaka Books", description: "Bookkeeping from ₹7,999/month, compliance from ₹14,999/month, and a custom Scale plan for FP&A and CFO advisory. Start with a free consultation." },
-      hero: { eyebrow: "Pricing", titleA: "Simple monthly plans.", titleB: "Start with a free call.", intro: "Clear monthly plans for bookkeeping and compliance, plus a custom Scale plan for FP&A and CFO advisory. INR + GST; USD for international clients.", primary: { label: "Book a free call", path: CALENDLY_URL } },
+      hero: { eyebrow: "Pricing", titleA: "Simple monthly plans.", titleB: "Start with a free call.", intro: "Clear monthly plans for bookkeeping and compliance, plus a custom Scale plan for FP&A and CFO advisory. INR + GST; USD for international clients.", primary: { label: "Book a free call", path: BOOKS_CALENDLY_URL } },
       blocks: [
-        { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then pick your level of support.", note: "INR prices exclude 18% GST; USD prices exclude applicable taxes.", talk: { label: "Talk to us", path: PARENT.whatsapp }, custom: { title: "Custom pack", text: "Need a different scope? Choose a shared finance pod or a dedicated team, priced by the number of hours after the free consultation.", cta: { label: "Book a free call", path: CALENDLY_URL } }, plans: [
-          { name: "Free consultation", price: "₹0", priceUsd: "$0", note: "No commitment", features: ["30-minute call with a finance expert", "Review of your current books and processes", "Recommendation on the right plan"], cta: { label: "Book a free call", path: CALENDLY_URL } },
-          { name: "Bookkeeping", price: "₹7,999", priceUsd: "$249", period: "/month", note: "For clean, current books", features: ["Monthly bookkeeping", "Bank reconciliation", "Monthly P&L and Balance Sheet"], cta: { label: "Book a free call", path: CALENDLY_URL } },
-          { name: "Bookkeeping + Compliance", price: "₹14,999", priceUsd: "$499", period: "/month", note: "For businesses that need to file", features: ["Everything in Bookkeeping", "GST and TDS filings, or sales tax filings internationally", "Compliance calendar and reminders"], cta: { label: "Book a free call", path: CALENDLY_URL }, featured: true, badge: "Most Popular" },
-          { name: "Scale", price: "Custom", note: "For a full finance function. INR or USD, priced to your scope after the free call.", features: ["Everything in Bookkeeping and Compliance", "Budgeting and forecasting", "Monthly MIS and KPI dashboard", "Monthly CFO advisory call"], cta: { label: "Book a free call", path: CALENDLY_URL } },
+        { type: "pricing", title: "Plans", cols: 2, intro: "Start with a free consultation, then pick your level of support.", note: "INR prices exclude 18% GST; USD prices exclude applicable taxes.", talk: { label: "Talk to us", path: PARENT.whatsapp }, custom: { title: "Custom pack", text: "Need a different scope? Choose a shared finance pod or a dedicated team, priced by the number of hours after the free consultation.", cta: { label: "Book a free call", path: BOOKS_CALENDLY_URL } }, plans: [
+          { name: "Free consultation", price: "₹0", priceUsd: "$0", note: "No commitment", features: ["30-minute call with a finance expert", "Review of your current books and processes", "Recommendation on the right plan"], cta: { label: "Book a free call", path: BOOKS_CALENDLY_URL } },
+          { name: "Bookkeeping", price: "₹7,999", priceUsd: "$249", period: "/month", note: "For clean, current books", features: ["Monthly bookkeeping", "Bank reconciliation", "Monthly P&L and Balance Sheet"], cta: { label: "Book a free call", path: BOOKS_CALENDLY_URL } },
+          { name: "Bookkeeping + Compliance", price: "₹14,999", priceUsd: "$499", period: "/month", note: "For businesses that need to file", features: ["Everything in Bookkeeping", "GST and TDS filings, or sales tax filings internationally", "Compliance calendar and reminders"], cta: { label: "Book a free call", path: BOOKS_CALENDLY_URL }, featured: true, badge: "Most Popular" },
+          { name: "Scale", price: "Custom", note: "For a full finance function. INR or USD, priced to your scope after the free call.", features: ["Everything in Bookkeeping and Compliance", "Budgeting and forecasting", "Monthly MIS and KPI dashboard", "Monthly CFO advisory call"], cta: { label: "Book a free call", path: BOOKS_CALENDLY_URL } },
         ] },
         { type: "faq", items: [
           { q: "What is included in the free consultation?", a: "A 30-minute call with a finance expert, a review of your current books and processes, and a recommendation for the right plan. No obligation." },
@@ -198,7 +198,7 @@ export const books: SiteContent = {
           { tag: "Quarterly", title: "Board pack", text: "Performance, cash, risks and decisions needed.", lines: ["Quarter revenue|₹3.7 Cr", "vs plan|+4%", "Cash runway|14 months", "Decisions|3"] },
           { tag: "Compliance", title: "Compliance tracker", text: "Every filing, due date and status for the month.", lines: ["GSTR-1|Ready", "GSTR-3B|Ready", "TDS|Paid", "PF / ESI|Paid"] },
         ] },
-        { type: "callout", title: "Get these for your business", text: "Start with a free consultation.", cta: { label: "Book a free call", path: CALENDLY_URL } },
+        { type: "callout", title: "Get these for your business", text: "Start with a free consultation.", cta: { label: "Book a free call", path: BOOKS_CALENDLY_URL } },
       ],
     },
   ],

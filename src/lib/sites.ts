@@ -16,6 +16,8 @@ const TRAILING = process.env.NEXT_PUBLIC_TRAILING_SLASH === "true";
 const slash = (u: string) => (TRAILING && !u.endsWith("/") && !u.includes("#") ? `${u}/` : u);
 export const CONTACT_EMAIL = "rs@pinakaintelligence.com";
 export const CALENDLY_URL = "https://calendly.com/rs-pinakaintelligence/30min";
+/** Pinaka Books uses its own booking link; other sites keep CALENDLY_URL. */
+export const BOOKS_CALENDLY_URL = "https://calendly.com/casujatakochar";
 /** Free audit intake form (Baserow). Used by Studio CTAs. */
 export const AUDIT_FORM_URL = "https://baserow.io/form/oOiS5prbUC_QeZ2C7idzd33KCTJ8IJJ5ZBSXb4q6muo";
 
@@ -195,7 +197,7 @@ export const SITES: Record<SiteKey, SiteMeta> = {
       { label: "Pricing", path: "books:/pricing" },
       { label: "Industries", path: "books:/industries" },
     ],
-    primaryCta: { label: "Book a free call", path: CALENDLY_URL },
+    primaryCta: { label: "Book a free call", path: BOOKS_CALENDLY_URL },
     secondaryCta: { label: "See sample reports", path: "books:/sample-reports" },
     announcement: { text: "See exactly what you get each month before you sign.", label: "See sample reports", site: "books", path: "/sample-reports" },
   },
